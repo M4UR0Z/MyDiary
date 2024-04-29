@@ -6,7 +6,7 @@ import java.sql.SQLException;
 import java.util.List;
 
 /**
- * The only reason to define a DAO interface, is give to you the opportunity to change the db vendor as you want.
+ * The only reason to define a DAO interface, is give to you the opportunity using a different dbase, if you want.
  * @author  EZIGGIMES
  * @version 202404.01
  */
@@ -20,11 +20,11 @@ public interface IDiaryDAO {
 
     /**
      * Inserts a new row in table <code>DAILYNOTE</code>
-     * @param dayNote
+     * @param record
      * @return
      * @throws SQLException 
      */
-    public DailyRecord insert(String dayNote) throws SQLException;
+    public DailyRecord insert(DailyRecord record) throws SQLException;
 
     /**
      * Updates a row in table <code>DAILYNOTE</code>
@@ -44,6 +44,15 @@ public interface IDiaryDAO {
     public int delete(DailyRecord record) throws SQLException;
 
 
+    /**
+     * Performs maintenance task on table. <br>
+     * For example, when application starts, this method deletes empty records on table DAILYNOTE
+     * @return
+     * @throws SQLException 
+     */
+    public int clean() throws SQLException;
+
+    
     /**
      * Returns the most recent row in table <code>DAILYNOTE</code>
      * @return

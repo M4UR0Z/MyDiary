@@ -48,6 +48,12 @@ public class RuntimeContext {
         return appPropertiesProperties.getProperty("app.laf");
     }
 
+    public boolean onStartCleanEmptyRecords() {
+        String watchProp = appPropertiesProperties.getProperty("app.cleanDBOnStart");
+        return watchProp.equalsIgnoreCase("true")
+                || watchProp.equalsIgnoreCase("yes")
+                || watchProp.equalsIgnoreCase("1");    }
+
 
     public boolean showWatch() {
         String watchProp = appPropertiesProperties.getProperty("app.watch");

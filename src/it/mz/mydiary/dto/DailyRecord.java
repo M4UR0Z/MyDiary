@@ -10,6 +10,12 @@ import java.util.Date;
  */
 public class DailyRecord implements Cloneable {
 
+    /** When MyDiary manages today and yestarday, the first ('0') record in the returned list is today      */
+    public static final int TODAY = 0;
+
+    /** When MyDiary manages today and yestarday, the second ('1') record in the returned list is yestarday */
+    public static final int YESTARDAY = 1;
+    
     private int id;
     private Date creationDate;
     private String noteText;

@@ -6,9 +6,10 @@ import it.mz.mydiary.dto.DailyRecord;
 import it.mz.mydiary.gui.DiaryFrame;
 import java.awt.event.ActionEvent;
 import java.sql.SQLException;
-import java.util.Calendar;
 import java.util.Date;
 import java.util.List;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 
 /**
  * @author  M4UR0Z
@@ -32,11 +33,8 @@ public class DiaryController implements java.awt.event.ActionListener {
                 break;
 
             case "SAVE":
+                _doSave();
                 diaryGui.status("SAVED");
-                break;
-
-            case "DELETE":
-                diaryGui.status("DELETED");
                 break;
 
             case "DO_SEARCH":
@@ -74,6 +72,11 @@ public class DiaryController implements java.awt.event.ActionListener {
     }
 
     
+    public int cleanDb() throws Exception {
+        int rowCleaned = dao.clean();
+        return rowCleaned;
+    }
+    
     private void _doSearch() {
         //diaryGui.getSearchFormData();
         //dao.
@@ -81,12 +84,35 @@ public class DiaryController implements java.awt.event.ActionListener {
 
 
     private void _doSave() {
-        //diaryGui.getViewDailyRecord();
-        //dao.
+        if (DiaryFrame.CONTENT_UPDATED) {
+            diaryGui.updateData();
+        }
+        List<DailyRecord> displayed = diaryGui.getViewDailyRecord();
+        try {
+            if (displayed.get(0).isNewRecord()) {
+                dao.insert(displayed.get(0));
+            } else {
+                dao.update(displayed.get(0));
+            }
+
+            if (displayed.get(1).isNewRecord()) {
+                dao.insert(displayed.get(1));
+            } else {
+                dao.update(displayed.get(1));
+            }
+
+        } catch (SQLException ex) {
+            Logger.getLogger(DiaryController.class.getName()).log(Level.SEVERE, null, ex);
+        }
     }
+
 
     
     private void _refreshGuiBySelectedDay() {
+        if(diaryGui.getSelectedDay() == null) {
+            // This occurs when 'clear' button is pressed on calendar panel
+            return;
+        }
         Date date = diaryGui.getSelectedDay().getTime();
         
         DailyRecord searchRecord = new DailyRecord().setCreationDate(date);

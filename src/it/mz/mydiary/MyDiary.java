@@ -26,12 +26,13 @@ public class MyDiary {
     public static void main(String[] args) {
         DiaryFrame df = null;
         try {
-            logInfo("Initializing controller...");
+            logInfo("Creating controller...");
             DiaryController controller = new DiaryController();
 
             logInfo("Initializing ui...");
             df = new DiaryFrame(VERSION, controller, RuntimeContext.getInstance().showWatch());
             try {
+                logDebug("Applying L&F to ui...");
                 UIManager.setLookAndFeel( RuntimeContext.getInstance().getLookAndFeel());
             }
             catch(ClassNotFoundException | IllegalAccessException | InstantiationException | UnsupportedLookAndFeelException cfe) {
@@ -45,11 +46,19 @@ public class MyDiary {
             }
             SwingUtilities.updateComponentTreeUI(df);
 
-            logInfo("Registering ui to controller instance...");
+            logInfo("Initializing controller: registering ui to controller instance, dao/db connection...");
             controller.setup(df);
 
-            logInfo("MyDiary ready.");
             df.setVisible(true);
+            if(RuntimeContext.getInstance().onStartCleanEmptyRecords()) {
+                logInfo("Cleaning database...");
+                int rowAffected = controller.cleanDb();
+                if(rowAffected > 0) {
+                    logInfo("Cleaning task has deleted [" + rowAffected + "] empty records.");
+                    df.showMessage("Cleaning task has deleted [" + rowAffected + "] empty records.");
+                }
+            }
+            logInfo(MyDiary.VERSION + " ready.");
         }
         catch(Exception _ex) {
             logError("Error: " + _ex.toString());
@@ -68,7 +77,6 @@ public class MyDiary {
     public static final void logInfo(String message) {
         System.out.println( DF.format(new Date() ) + " - [ INFO]: " + message);
     }
-    
 
     public static final void logWarn(String message) {
         System.out.println( DF.format(new Date() ) + " - [ WARN]: " + message);

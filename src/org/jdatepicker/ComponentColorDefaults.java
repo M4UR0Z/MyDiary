@@ -80,10 +80,12 @@ public final class ComponentColorDefaults {
         colors.put(Key.BG_GRID_NOT_SELECTABLE, new Color(240, 240, 240));
 
         colors.put(Key.FG_GRID_SELECTED, Color.WHITE);
-        colors.put(Key.BG_GRID_SELECTED, new Color(10, 36, 106));
+        // colors.put(Key.BG_GRID_SELECTED, new Color(10, 36, 106));
+        colors.put(Key.BG_GRID_SELECTED, new Color(99, 153, 219));   // M4UR0Z
 
         colors.put(Key.FG_GRID_TODAY_SELECTED, Color.RED);
-        colors.put(Key.BG_GRID_TODAY_SELECTED, new Color(10, 36, 106));
+        // colors.put(Key.BG_GRID_TODAY_SELECTED, new Color(10, 36, 106));
+        colors.put(Key.BG_GRID_TODAY_SELECTED, new Color(73, 114, 156)); // M4UR0Z
 
         colors.put(Key.FG_TODAY_SELECTOR_ENABLED, Color.BLACK);
         colors.put(Key.FG_TODAY_SELECTOR_DISABLED, Color.LIGHT_GRAY);

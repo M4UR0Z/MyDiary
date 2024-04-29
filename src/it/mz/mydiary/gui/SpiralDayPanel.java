@@ -1,5 +1,7 @@
 package it.mz.mydiary.gui;
 
+import java.awt.event.KeyListener;
+
 /**
  * @author M4UR0Z
  */
@@ -67,7 +69,11 @@ public class SpiralDayPanel extends javax.swing.JPanel {
     // End of variables declaration//GEN-END:variables
 
 
-    
+    public void setKeyListener(KeyListener keyListner) {
+        taDayText.addKeyListener(keyListner);
+    }
+
+
     public void setDay(String day) {
         labelDay.setText(day);
     }
@@ -75,8 +81,13 @@ public class SpiralDayPanel extends javax.swing.JPanel {
     public void setMonth(String month) {
         labelMonth.setText(month);
     }
+
     
-    public void setNote(String day) {
-        taDayText.setText(day);
+    public void setNote(String text) {
+        taDayText.setText(text);
+    }
+
+    public String getNote() {
+        return taDayText.getText();
     }
 }

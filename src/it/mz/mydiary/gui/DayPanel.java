@@ -1,5 +1,7 @@
 package it.mz.mydiary.gui;
 
+import java.awt.event.KeyListener;
+
 /**
  * @author M4UR0Z
  */
@@ -23,15 +25,13 @@ public class DayPanel extends javax.swing.JPanel {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        labelDay = new javax.swing.JLabel();
         jScrollPane1 = new javax.swing.JScrollPane();
         taDayText = new javax.swing.JTextArea();
+        panelDate = new javax.swing.JPanel();
+        labelMonth = new javax.swing.JLabel();
+        labelDay = new javax.swing.JLabel();
 
         setLayout(new java.awt.BorderLayout());
-
-        labelDay.setFont(new java.awt.Font("Tahoma", 0, 36)); // NOI18N
-        labelDay.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
-        add(labelDay, java.awt.BorderLayout.PAGE_START);
 
         taDayText.setColumns(20);
         taDayText.setFont(new java.awt.Font("Verdana", 0, 14)); // NOI18N
@@ -41,24 +41,48 @@ public class DayPanel extends javax.swing.JPanel {
 
         add(jScrollPane1, java.awt.BorderLayout.CENTER);
 
+        panelDate.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.RIGHT, 10, 5));
+
+        labelMonth.setFont(new java.awt.Font("Tahoma", 0, 18)); // NOI18N
+        panelDate.add(labelMonth);
+
+        labelDay.setFont(new java.awt.Font("Tahoma", 0, 36)); // NOI18N
+        labelDay.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
+        labelDay.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(153, 153, 255)));
+        panelDate.add(labelDay);
+
+        add(panelDate, java.awt.BorderLayout.NORTH);
     }// </editor-fold>//GEN-END:initComponents
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JLabel labelDay;
+    private javax.swing.JLabel labelMonth;
+    private javax.swing.JPanel panelDate;
     private javax.swing.JTextArea taDayText;
     // End of variables declaration//GEN-END:variables
 
+
+    public void setKeyListener(KeyListener keyListner) {
+        taDayText.addKeyListener(keyListner);
+    }
 
     
     public void setDay(String day) {
         labelDay.setText(day);
     }
     
+    public void setMonth(String month) {
+        labelMonth.setText(month);
+    }
 
+    
     public void setNote(String day) {
         taDayText.setText(day);
     }
     
+    public String getNote() {
+        return taDayText.getText();
+    }
 }

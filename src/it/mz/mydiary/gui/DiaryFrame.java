@@ -4,6 +4,8 @@ import it.mz.mydiary.MyDiary;
 import it.mz.mydiary.dto.DailyRecord;
 import it.mz.mydiary.gui.clock.DigitalWatch;
 import java.awt.event.ActionListener;
+import java.awt.event.KeyEvent;
+import java.awt.event.KeyListener;
 import java.text.SimpleDateFormat;
 import java.util.List;
 import javax.swing.JOptionPane;
@@ -13,10 +15,12 @@ import javax.swing.SwingUtilities;
  * @author  M4UR0Z
  * @version 202404.02
  */
-public class DiaryFrame extends javax.swing.JFrame {
+public class DiaryFrame extends javax.swing.JFrame implements KeyListener {
 
     private final SimpleDateFormat dayFormatter = new SimpleDateFormat("dd");
     private final SimpleDateFormat monthFormatter = new SimpleDateFormat("MMMM");
+    
+    public static boolean CONTENT_UPDATED = false;
 
     private List<DailyRecord> records;
 
@@ -28,13 +32,17 @@ public class DiaryFrame extends javax.swing.JFrame {
      * @param showWatch Shows watch (bottom, right corner) or hides it
      * @param uiListener 
      */
+    @SuppressWarnings("LeakingThisInConstructor")
     public DiaryFrame(String version, ActionListener uiListener, boolean showWatch) {
         this.guiListener = uiListener;
         initComponents();
         if(showWatch) {
             southPanel.add( new DigitalWatch(showWatch)) ;
         }
-        calendarPanel.setDoubleClickAction(false);
+        calendarPanel.setDoubleClickAction(false); //--> Issues are yet present in mouse management
+        todayPanel.setKeyListener(this);
+        yestardayPanel.setKeyListener(this);
+
         setTitle(version);
     }
 
@@ -59,6 +67,7 @@ public class DiaryFrame extends javax.swing.JFrame {
     
     /**
      * Sets the 2 DailyRecords currently displayed - if any -  in the note panel
+     * @param recordsToDisplay
      */
     public void setViewDailyRecord(List<DailyRecord> recordsToDisplay) {
         records = recordsToDisplay;
@@ -75,10 +84,17 @@ public class DiaryFrame extends javax.swing.JFrame {
         todayPanel.setNote(records.get(0).getNoteText());
 
         yestardayPanel.setDay( dayFormatter.format( records.get(1).getCreationDate() ));
+        yestardayPanel.setMonth( monthFormatter.format( records.get(1).getCreationDate() ));
         yestardayPanel.setNote(records.get(1).getNoteText());
     }
 
     
+    public void updateData() {
+        records.get(0).setNoteText(todayPanel.getNote());
+        records.get(1).setNoteText(yestardayPanel.getNote());
+    }
+
+
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -109,13 +125,13 @@ public class DiaryFrame extends javax.swing.JFrame {
         statusSeparator = new javax.swing.JSeparator();
         btSave = new javax.swing.JButton();
         btSave.addActionListener(guiListener);
-        btDelete = new javax.swing.JButton();
-        btDelete.addActionListener(guiListener);
         southButtonsSeparator = new javax.swing.JSeparator();
         btSearch = new javax.swing.JButton();
         southButtonsSeparator1 = new javax.swing.JSeparator();
         btSettings = new javax.swing.JButton();
+        southButtonsSeparator3 = new javax.swing.JSeparator();
         btAbout = new javax.swing.JButton();
+        southButtonsSeparator2 = new javax.swing.JSeparator();
         btExit = new javax.swing.JButton();
         btExit.addActionListener(guiListener);
         southWatchSeparator = new javax.swing.JSeparator();
@@ -257,16 +273,6 @@ public class DiaryFrame extends javax.swing.JFrame {
         btSave.setName(""); // NOI18N
         southPanel.add(btSave);
 
-        btDelete.setFont(new java.awt.Font("Tahoma", 1, 12)); // NOI18N
-        btDelete.setForeground(new java.awt.Color(255, 102, 102));
-        btDelete.setIcon(new javax.swing.ImageIcon(getClass().getResource("/icons/delete-128.png"))); // NOI18N
-        btDelete.setText("Delete");
-        btDelete.setActionCommand("DELETE");
-        btDelete.setMaximumSize(null);
-        btDelete.setMinimumSize(new java.awt.Dimension(70, 25));
-        btDelete.setPreferredSize(null);
-        southPanel.add(btDelete);
-
         southButtonsSeparator.setForeground(new java.awt.Color(0, 153, 204));
         southButtonsSeparator.setMinimumSize(new java.awt.Dimension(30, 3));
         southButtonsSeparator.setPreferredSize(new java.awt.Dimension(30, 3));
@@ -294,6 +300,11 @@ public class DiaryFrame extends javax.swing.JFrame {
         btSettings.setText("Settings");
         southPanel.add(btSettings);
 
+        southButtonsSeparator3.setForeground(new java.awt.Color(0, 153, 204));
+        southButtonsSeparator3.setMinimumSize(new java.awt.Dimension(30, 3));
+        southButtonsSeparator3.setPreferredSize(new java.awt.Dimension(30, 3));
+        southPanel.add(southButtonsSeparator3);
+
         btAbout.setFont(new java.awt.Font("Tahoma", 1, 12)); // NOI18N
         btAbout.setForeground(new java.awt.Color(102, 102, 102));
         btAbout.setIcon(new javax.swing.ImageIcon(getClass().getResource("/icons/about-us-icon-34422.png"))); // NOI18N
@@ -305,6 +316,11 @@ public class DiaryFrame extends javax.swing.JFrame {
             }
         });
         southPanel.add(btAbout);
+
+        southButtonsSeparator2.setForeground(new java.awt.Color(0, 153, 204));
+        southButtonsSeparator2.setMinimumSize(new java.awt.Dimension(30, 3));
+        southButtonsSeparator2.setPreferredSize(new java.awt.Dimension(30, 3));
+        southPanel.add(southButtonsSeparator2);
 
         btExit.setFont(new java.awt.Font("Tahoma", 1, 12)); // NOI18N
         btExit.setIcon(new javax.swing.ImageIcon(getClass().getResource("/icons/exit-64.png"))); // NOI18N
@@ -343,7 +359,6 @@ public class DiaryFrame extends javax.swing.JFrame {
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JPanel MainDiaryPanel;
     private javax.swing.JButton btAbout;
-    private javax.swing.JButton btDelete;
     private javax.swing.JButton btDoSearch;
     private javax.swing.JButton btExit;
     private javax.swing.JButton btSave;
@@ -360,6 +375,8 @@ public class DiaryFrame extends javax.swing.JFrame {
     private javax.swing.JDialog searchDialog;
     private javax.swing.JSeparator southButtonsSeparator;
     private javax.swing.JSeparator southButtonsSeparator1;
+    private javax.swing.JSeparator southButtonsSeparator2;
+    private javax.swing.JSeparator southButtonsSeparator3;
     private javax.swing.JPanel southPanel;
     private javax.swing.JSeparator southWatchSeparator;
     private javax.swing.JSeparator statusSeparator;
@@ -409,14 +426,34 @@ public class DiaryFrame extends javax.swing.JFrame {
     }
 
     
+    public void showMessage(String msg) {
+        JOptionPane.showMessageDialog(this, 
+                                            msg,
+                                            "Info", 
+                                        JOptionPane.INFORMATION_MESSAGE);
+    }
+
     private void _showInfoDialog() {
         JOptionPane.showMessageDialog(this, "<html><body>" + 
                                                 "<br><b>" + this.getTitle() + "</b>" +
                                                 "<br> by M4UR0Z, Rome - IT" +
                                                 "<hr>" +
                                                 "<br> Powered by: <b>H2 Database</b> 2.2.224" +
-                                                "<br> Icons: <a href=\"https://www.iconsdb.com/\"><b>IconsDb</b><a/>" +
+                                                "<br> Icons: <a href=\"https://www.iconsdb.com/\"><b>www.iconsdb.com/</b><a/>" +
                                             "</ul></body></html>");
+    }
+
+    @Override
+    public void keyTyped(KeyEvent e) {
+        CONTENT_UPDATED = true;        
+    }
+
+    @Override
+    public void keyPressed(KeyEvent e) {
+    }
+
+    @Override
+    public void keyReleased(KeyEvent e) {
     }
 
 }
