@@ -21,7 +21,7 @@ import java.util.List;
  */
 public class H2DiaryDAO implements IDiaryDAO {
     
-    private static final SimpleDateFormat SDF = new SimpleDateFormat("yyyy-mm-dd");
+    private static final SimpleDateFormat SDF = new SimpleDateFormat("yyyy-MM-dd");
     
     private static final String INSERT = "INSERT INTO PUBLIC.DAILYNOTE(CREATION_DATE, NOTE_TEXT, LAST_UPDATE) VALUES (?, ?, CURRENT_DATE)";
     private static final String UPDATE = "UPDATE PUBLIC.DAILYNOTE SET NOTE_TEXT = ?, LAST_UPDATE = CURRENT_DATE WHERE ID = ?";
@@ -124,9 +124,6 @@ public class H2DiaryDAO implements IDiaryDAO {
         Statement st = conn.createStatement();
         rowsAffected = st.executeUpdate(CLEAN);
 
-        System.out.print("Auto: " + conn.getAutoCommit());
-        // conn.commit();
-        
         return rowsAffected;
     }
 
@@ -246,29 +243,35 @@ public class H2DiaryDAO implements IDiaryDAO {
      * @throws SQLException 
      */
     @Override
-    public List<DailyRecord> getByRange(SearchDTO searchData) throws SQLException {
+    public List<DailyRecord> find(SearchDTO searchData) throws SQLException {
         StringBuilder query = new StringBuilder(256).append(BASE_SELECT);
         
         if(searchData.getNoteText() != null) {
             query.append(NEWLINE)
-                 .append("AND ")
-                 .append(COLUMN_NOTE_TEXT)
-                 .append("LIKE ")
-                 .append(searchData.isMatchWord() ? "" : "%")
+                 .append("AND UPPER(")
+                 .append(COLUMN_NOTE_TEXT).append(")")
+                 .append(" LIKE '")
+                 .append( (searchData.isMatchWord() ) ? "%" : "" )
                  .append(searchData.getNoteText().toUpperCase())
-                 .append(searchData.isMatchWord() ? "" : "%");
+                 .append(searchData.isMatchWord() ? "%" : "")
+                 .append("' ");
         }
         
         if(searchData.getCreationDateFrom() != null)  {
             query.append(NEWLINE)
                  .append("AND ")
-                 .append(COLUMN_CREATION_DATE).append(">=").append(searchData.getCreationDateFrom());
+                 .append(COLUMN_CREATION_DATE).append(">= '")
+                                                  .append(SDF.format(searchData.getCreationDateFrom()) )
+                                                  .append("'");
         }
 
         if(searchData.getCreationDateTo() != null)  {
             query.append(NEWLINE)
                  .append("AND ")
-                 .append(COLUMN_CREATION_DATE).append("<=").append(searchData.getCreationDateTo());
+                 .append(COLUMN_CREATION_DATE).append("<= '")
+                                                  .append(SDF.format(searchData.getCreationDateFrom()) )
+                                                  .append("'");
+
         }
 
         // BASE_SELECT = "SELECT * FROM DAILYNOTE WHERE 1 = 1
@@ -276,6 +279,7 @@ public class H2DiaryDAO implements IDiaryDAO {
         Statement st = conn.createStatement(ResultSet.TYPE_SCROLL_INSENSITIVE, ResultSet.CONCUR_READ_ONLY);
         String queryStr = query.toString();
 
+        MyDiary.logDebug("Executing query: \n" + queryStr);
         ResultSet cursor = st.executeQuery(queryStr);
         
         List<DailyRecord> records = fetchRows(cursor);
@@ -354,7 +358,7 @@ public class H2DiaryDAO implements IDiaryDAO {
             throw new IllegalStateException("fetchRows(): ResultSet is already closed.");
         }
         
-        cursor.afterLast();
+        cursor.last();
         int lastRow = cursor.getRow();
         
         List<DailyRecord> recordList = new ArrayList<>(lastRow);

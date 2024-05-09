@@ -1,12 +1,16 @@
 package it.mz.mydiary.gui;
 
 import it.mz.mydiary.MyDiary;
+import it.mz.mydiary.RuntimeContext;
 import it.mz.mydiary.dto.DailyRecord;
+import it.mz.mydiary.dto.SearchDTO;
 import it.mz.mydiary.gui.clock.DigitalWatch;
+import java.awt.Dimension;
 import java.awt.event.ActionListener;
 import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
 import java.text.SimpleDateFormat;
+import java.util.Date;
 import java.util.List;
 import javax.swing.JOptionPane;
 import javax.swing.SwingUtilities;
@@ -48,6 +52,19 @@ public class DiaryFrame extends javax.swing.JFrame implements KeyListener {
 
 
     /**
+     * Reads and returns the dimension to be set to main JFrame object
+     * @return 
+     */
+    public Dimension getFrameDimension() {
+        int w = RuntimeContext.getInstance().getFrameWidth();
+        int h = RuntimeContext.getInstance().getFrameHeight();
+        
+        return new Dimension(w, h);
+    }
+    
+    
+    
+    /**
      * Returns the selected day in DatePanel
      * @return 
      */
@@ -74,7 +91,17 @@ public class DiaryFrame extends javax.swing.JFrame implements KeyListener {
     }
 
 
+    /**
+     * Sets the DailyRecords found by search button
+     * @param records
+     */
+    public void setSearchResult(List<DailyRecord> records) {
+        DiaryTableDataModel tabModel = (DiaryTableDataModel) resultsTable.getModel();
+        tabModel.setDataModel(records);
+        resultsTable.repaint();
+    }
 
+    
     /**
      * Sets the 2 DailyRecords currently displayed - if any -  in the note panel
      */
@@ -105,12 +132,18 @@ public class DiaryFrame extends javax.swing.JFrame implements KeyListener {
     private void initComponents() {
 
         searchDialog = new javax.swing.JDialog();
-        labTextToFind = new javax.swing.JLabel();
         tfSearch = new javax.swing.JTextField();
         chkMatchWord = new javax.swing.JCheckBox();
         btDoSearch = new javax.swing.JButton();
+        btDoSearch.addActionListener(guiListener);
         tableScrollPane = new javax.swing.JScrollPane();
         resultsTable = new javax.swing.JTable();
+        labTextToFind1 = new javax.swing.JLabel();
+        datePanel = new javax.swing.JPanel();
+        labSearchFrom = new javax.swing.JLabel();
+        labSearchTo = new javax.swing.JLabel();
+        datePickerFrom = new org.jdatepicker.JDatePicker();
+        datePickerTo = new org.jdatepicker.JDatePicker();
         MainDiaryPanel = new javax.swing.JPanel();
         yestardayPanel = new it.mz.mydiary.gui.DayPanel();
         todayPanel = new it.mz.mydiary.gui.SpiralDayPanel();
@@ -137,21 +170,19 @@ public class DiaryFrame extends javax.swing.JFrame implements KeyListener {
         southWatchSeparator = new javax.swing.JSeparator();
 
         searchDialog.setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
-        searchDialog.setMinimumSize(new java.awt.Dimension(530, 470));
+        searchDialog.setTitle("Search");
+        searchDialog.setMinimumSize(new java.awt.Dimension(520, 450));
         searchDialog.setModal(true);
         searchDialog.setName("Search"); // NOI18N
+        searchDialog.setPreferredSize(new java.awt.Dimension(520, 450));
+        searchDialog.setResizable(false);
         searchDialog.getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
-
-        labTextToFind.setFont(new java.awt.Font("Verdana", 0, 12)); // NOI18N
-        labTextToFind.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        labTextToFind.setText("Text to find:  ");
-        searchDialog.getContentPane().add(labTextToFind, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 0, 110, 50));
 
         tfSearch.setAutoscrolls(false);
         tfSearch.setMaximumSize(new java.awt.Dimension(250, 20));
         tfSearch.setMinimumSize(new java.awt.Dimension(250, 20));
         tfSearch.setPreferredSize(new java.awt.Dimension(250, 20));
-        searchDialog.getContentPane().add(tfSearch, new org.netbeans.lib.awtextra.AbsoluteConstraints(130, 10, 320, 30));
+        searchDialog.getContentPane().add(tfSearch, new org.netbeans.lib.awtextra.AbsoluteConstraints(130, 10, 310, 30));
 
         chkMatchWord.setFont(new java.awt.Font("Verdana", 0, 12)); // NOI18N
         chkMatchWord.setText("Match exact word");
@@ -169,32 +200,7 @@ public class DiaryFrame extends javax.swing.JFrame implements KeyListener {
         btDoSearch.setActionCommand("DO_SEARCH");
         searchDialog.getContentPane().add(btDoSearch, new org.netbeans.lib.awtextra.AbsoluteConstraints(460, 10, 40, 40));
 
-        resultsTable.setModel(new javax.swing.table.DefaultTableModel(
-            new Object [][] {
-                {null, null},
-                {null, null},
-                {null, null},
-                {null, null}
-            },
-            new String [] {
-                "<html><b>Date</b></html>", "<html><b>Note</b></html>"
-            }
-        ) {
-            Class[] types = new Class [] {
-                java.lang.String.class, java.lang.String.class
-            };
-            boolean[] canEdit = new boolean [] {
-                false, false
-            };
-
-            public Class getColumnClass(int columnIndex) {
-                return types [columnIndex];
-            }
-
-            public boolean isCellEditable(int rowIndex, int columnIndex) {
-                return canEdit [columnIndex];
-            }
-        });
+        resultsTable.setModel(new DiaryTableDataModel());
         resultsTable.setColumnSelectionAllowed(true);
         resultsTable.setMaximumSize(new java.awt.Dimension(250, 400));
         resultsTable.setMinimumSize(new java.awt.Dimension(250, 400));
@@ -209,10 +215,29 @@ public class DiaryFrame extends javax.swing.JFrame implements KeyListener {
             resultsTable.getColumnModel().getColumn(1).setPreferredWidth(250);
         }
 
-        searchDialog.getContentPane().add(tableScrollPane, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 110, 500, 290));
+        searchDialog.getContentPane().add(tableScrollPane, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 220, 480, 160));
+
+        labTextToFind1.setFont(new java.awt.Font("Verdana", 0, 12)); // NOI18N
+        labTextToFind1.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        labTextToFind1.setText("Text to find:  ");
+        searchDialog.getContentPane().add(labTextToFind1, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 0, 110, 50));
+
+        datePanel.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Creation date", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Tahoma", 1, 12))); // NOI18N
+        datePanel.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        labSearchFrom.setText("From");
+        datePanel.add(labSearchFrom, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 20, -1, -1));
+
+        labSearchTo.setText("To:");
+        datePanel.add(labSearchTo, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 70, 150, 29));
+        datePanel.add(datePickerFrom, new org.netbeans.lib.awtextra.AbsoluteConstraints(60, 20, 280, 29));
+        datePanel.add(datePickerTo, new org.netbeans.lib.awtextra.AbsoluteConstraints(60, 70, 280, 29));
+
+        searchDialog.getContentPane().add(datePanel, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 100, 380, 110));
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
-        setPreferredSize(new java.awt.Dimension(1200, 750));
+        setPreferredSize(null);
+        setSize(new java.awt.Dimension(0, 0));
 
         MainDiaryPanel.setLayout(new java.awt.GridLayout(1, 2, 2, 2));
 
@@ -366,8 +391,13 @@ public class DiaryFrame extends javax.swing.JFrame implements KeyListener {
     private javax.swing.JButton btSettings;
     private org.jdatepicker.JDatePanel calendarPanel;
     private javax.swing.JCheckBox chkMatchWord;
+    private javax.swing.JPanel datePanel;
+    private org.jdatepicker.JDatePicker datePickerFrom;
+    private org.jdatepicker.JDatePicker datePickerTo;
     private javax.swing.JLabel labMiniLogo;
-    private javax.swing.JLabel labTextToFind;
+    private javax.swing.JLabel labSearchFrom;
+    private javax.swing.JLabel labSearchTo;
+    private javax.swing.JLabel labTextToFind1;
     private javax.swing.JPanel logoPanel;
     private javax.swing.Box.Filler northFiller;
     private javax.swing.JPanel northPanel;
@@ -394,13 +424,33 @@ public class DiaryFrame extends javax.swing.JFrame implements KeyListener {
         SwingUtilities.invokeLater(new Runnable() {
             public void run() {
                 try {
-                    Thread.sleep(2000);
+                    Thread.sleep(1500);
                 }
                 catch(Exception ex){
                 }
                 tfStatus.setText("");
             }
         });
+    }
+
+
+    public SearchDTO getSearchFormData() {
+        
+        SearchDTO searchDto = new SearchDTO();
+            searchDto.setNoteText( tfSearch.getText() );
+            searchDto.setMatchWord(chkMatchWord.isSelected());
+
+            if( datePickerFrom.getModel().getValue() != null ) {
+                Date from = ( (java.util.Calendar) datePickerFrom.getModel().getValue() ).getTime();
+                searchDto.setCreationDateFrom(from);
+            }
+
+            if( datePickerTo.getModel().getValue() != null ) {
+                Date from = ( (java.util.Calendar) datePickerTo.getModel().getValue() ).getTime();
+                searchDto.setCreationDateTo(from);
+            }
+        
+        return searchDto;
     }
 
     
@@ -433,15 +483,6 @@ public class DiaryFrame extends javax.swing.JFrame implements KeyListener {
                                         JOptionPane.INFORMATION_MESSAGE);
     }
 
-    private void _showInfoDialog() {
-        JOptionPane.showMessageDialog(this, "<html><body>" + 
-                                                "<br><b>" + this.getTitle() + "</b>" +
-                                                "<br> by M4UR0Z, Rome - IT" +
-                                                "<hr>" +
-                                                "<br> Powered by: <b>H2 Database</b> 2.2.224" +
-                                                "<br> Icons: <a href=\"https://www.iconsdb.com/\"><b>www.iconsdb.com/</b><a/>" +
-                                            "</ul></body></html>");
-    }
 
     @Override
     public void keyTyped(KeyEvent e) {
@@ -456,4 +497,14 @@ public class DiaryFrame extends javax.swing.JFrame implements KeyListener {
     public void keyReleased(KeyEvent e) {
     }
 
+
+    private void _showInfoDialog() {
+        JOptionPane.showMessageDialog(this, "<html><body>" + 
+                                                "<br><b>" + this.getTitle() + "</b>" +
+                                                "<br> by M4UR0Z, Rome - IT" +
+                                                "<hr>" +
+                                                "<br> Powered by: <b>H2 Database</b> 2.2.224" +
+                                                "<br> Icons: <a href=\"https://www.iconsdb.com/\"><b>www.iconsdb.com/</b><a/>" +
+                                            "</ul></body></html>");
+    }
 }

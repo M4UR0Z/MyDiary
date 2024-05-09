@@ -390,6 +390,7 @@ public class JDatePicker extends JComponent implements DatePicker {
             }
         }
 
+        @Override
         public void eventDispatched(AWTEvent event) {
             if (MouseEvent.MOUSE_CLICKED == event.getID() && event.getSource() != button) {
                 Set<Component> components = getAllComponents(datePanel);

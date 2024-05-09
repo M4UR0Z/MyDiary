@@ -93,7 +93,7 @@ public interface IDiaryDAO {
      * @return
      * @throws SQLException 
      */
-    public List<DailyRecord> getByRange(SearchDTO searchData) throws SQLException;
+    public List<DailyRecord> find(SearchDTO searchData) throws SQLException;
 
     
     /**

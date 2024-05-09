@@ -18,7 +18,7 @@ import javax.swing.UnsupportedLookAndFeelException;
 public class MyDiary {
     
     public static final String VERSION = "MyDiary 1.0 - Build 202404"; 
-    private static final SimpleDateFormat DF = new SimpleDateFormat("DD/MM/YYYY HH:mm");
+    private static final SimpleDateFormat DF = new SimpleDateFormat("dd/MM/yyyy HH:mm");
    
     /**
      * @param args the command line arguments
@@ -46,12 +46,12 @@ public class MyDiary {
             }
             SwingUtilities.updateComponentTreeUI(df);
 
-            logInfo("Initializing controller: registering ui to controller instance, dao/db connection...");
+            logDebug("Initializing controller: registering ui to controller instance, dao/db connection...");
             controller.setup(df);
 
             df.setVisible(true);
             if(RuntimeContext.getInstance().onStartCleanEmptyRecords()) {
-                logInfo("Cleaning database...");
+                logDebug("Cleaning database...");
                 int rowAffected = controller.cleanDb();
                 if(rowAffected > 0) {
                     logInfo("Cleaning task has deleted [" + rowAffected + "] empty records.");

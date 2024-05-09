@@ -3,8 +3,7 @@ package it.mz.mydiary.dto;
 import java.util.Date;
 
 /**
- * A simple Data Transfer Object representing a the search form single row in
- * diary table
+ * A simple Data Transfer Object representing a the search form single row in diary table.
  *
  * @author M4UR0Z
  */

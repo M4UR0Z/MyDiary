@@ -3,13 +3,12 @@ package it.mz.mydiary.controller;
 import it.mz.mydiary.MyDiary;
 import it.mz.mydiary.dao.H2DiaryDAO;
 import it.mz.mydiary.dto.DailyRecord;
+import it.mz.mydiary.dto.SearchDTO;
 import it.mz.mydiary.gui.DiaryFrame;
 import java.awt.event.ActionEvent;
 import java.sql.SQLException;
 import java.util.Date;
 import java.util.List;
-import java.util.logging.Level;
-import java.util.logging.Logger;
 
 /**
  * @author  M4UR0Z
@@ -66,6 +65,7 @@ public class DiaryController implements java.awt.event.ActionListener {
         this.diaryGui = gui;
         dao = new H2DiaryDAO();
         
+        diaryGui.setSize( diaryGui.getFrameDimension() );
         diaryGui.setViewDailyRecord( dao.getTodayAndYesterday() );
         diaryGui.updateView();
         return true;
@@ -78,8 +78,14 @@ public class DiaryController implements java.awt.event.ActionListener {
     }
     
     private void _doSearch() {
-        //diaryGui.getSearchFormData();
-        //dao.
+        SearchDTO searchData = diaryGui.getSearchFormData();
+        try {
+            List<DailyRecord> results = dao.find(searchData);
+            diaryGui.setSearchResult(results);
+        } 
+        catch (SQLException ex) {
+            MyDiary.logError("Error occurred in DiaryController: " + ex.getMessage());
+        }
     }
 
 
@@ -102,7 +108,7 @@ public class DiaryController implements java.awt.event.ActionListener {
             }
 
         } catch (SQLException ex) {
-            Logger.getLogger(DiaryController.class.getName()).log(Level.SEVERE, null, ex);
+            MyDiary.logError("Error occurred in DiaryController: " + ex.getMessage());
         }
     }
 
@@ -144,6 +150,7 @@ public class DiaryController implements java.awt.event.ActionListener {
         MyDiary.logInfo("Exiting...");
         diaryGui.setVisible(false);
         diaryGui.dispose();
+
         System.exit(0);
     }
 

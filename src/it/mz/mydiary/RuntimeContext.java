@@ -62,6 +62,31 @@ public class RuntimeContext {
                 || watchProp.equalsIgnoreCase("1");
     }
 
+
+    public int getFrameWidth() {
+        try {
+            String guiWidth = appPropertiesProperties.getProperty("app.frame.width");
+            return Integer.parseInt(guiWidth);
+        }
+        catch(NumberFormatException |  NullPointerException _nEx) {
+            MyDiary.logWarn("Wrong or missing value for property [app.frame.width]: " + _nEx.getMessage() + ". Using default: 1200");
+            return 1200;
+        }
+    }
+
+    
+    public int getFrameHeight() {
+        try {
+            String guiHeight = appPropertiesProperties.getProperty("app.frame.height");
+            return Integer.parseInt(guiHeight);
+        }
+        catch(NumberFormatException | NullPointerException _nEx) {
+            MyDiary.logWarn("Wrong or missing value for property [app.frame.height]: " + _nEx.getMessage() + ". Using default: 800");
+            return 800;
+        }
+
+    }
+    
     
     public int getLogLevel() {
         int logLevel = INFO_LEVEL;
