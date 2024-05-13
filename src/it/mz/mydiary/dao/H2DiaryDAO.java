@@ -119,7 +119,7 @@ public class H2DiaryDAO implements IDiaryDAO {
      */
     @Override
     public int clean() throws SQLException  {
-        MyDiary.logDebug("Querying for last record inserted...");
+        MyDiary.logDebug("Querying for cleaning ...");
         int rowsAffected;
         Statement st = conn.createStatement();
         rowsAffected = st.executeUpdate(CLEAN);
@@ -251,9 +251,9 @@ public class H2DiaryDAO implements IDiaryDAO {
                  .append("AND UPPER(")
                  .append(COLUMN_NOTE_TEXT).append(")")
                  .append(" LIKE '")
-                 .append( (searchData.isMatchWord() ) ? "%" : "" )
+                 .append( (searchData.isMatchWord() ) ? "" : "%" )
                  .append(searchData.getNoteText().toUpperCase())
-                 .append(searchData.isMatchWord() ? "%" : "")
+                 .append(searchData.isMatchWord() ? "" : "%")
                  .append("' ");
         }
         
@@ -269,13 +269,9 @@ public class H2DiaryDAO implements IDiaryDAO {
             query.append(NEWLINE)
                  .append("AND ")
                  .append(COLUMN_CREATION_DATE).append("<= '")
-                                                  .append(SDF.format(searchData.getCreationDateFrom()) )
+                                                  .append(SDF.format(searchData.getCreationDateTo()) )
                                                   .append("'");
-
         }
-
-        // BASE_SELECT = "SELECT * FROM DAILYNOTE WHERE 1 = 1
-        
         Statement st = conn.createStatement(ResultSet.TYPE_SCROLL_INSENSITIVE, ResultSet.CONCUR_READ_ONLY);
         String queryStr = query.toString();
 

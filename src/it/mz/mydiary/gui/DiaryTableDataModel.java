@@ -13,7 +13,7 @@ public class DiaryTableDataModel extends AbstractTableModel {
 
     private static final SimpleDateFormat SDF = new SimpleDateFormat("yyyy-MM-dd");
 
-    private static final String[] COLUMNS_NAMES = {"ID", "CREATIO DATE", "NOTE TEXT"};
+    private static final String[] COLUMNS_NAMES = {"ID", "CREATION DATE", "NOTE TEXT"};
     private List<DailyRecord> dataModel;
     
     public DiaryTableDataModel(List<DailyRecord> data) {
@@ -48,7 +48,7 @@ public class DiaryTableDataModel extends AbstractTableModel {
             
     @Override
     public Object getValueAt(int rowIndex, int columnIndex) {
-        if(dataModel != null || dataModel.size() == 0)  {
+        if(dataModel == null || dataModel.size() == 0)  {
             return null;
         }
 
@@ -57,7 +57,7 @@ public class DiaryTableDataModel extends AbstractTableModel {
             return null;
         }
         
-        switch(rowIndex) {
+        switch(columnIndex) {
             case 0:
                 return  String.valueOf( row.getId() );
                 
@@ -74,6 +74,7 @@ public class DiaryTableDataModel extends AbstractTableModel {
                 if(fulltext.length() > 30) {
                     return fulltext.substring(0, 30);
                 }
+                return fulltext;
                 
             default:
                 break;

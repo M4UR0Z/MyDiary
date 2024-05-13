@@ -48,6 +48,7 @@ public class RuntimeContext {
         return appPropertiesProperties.getProperty("app.laf");
     }
 
+
     public boolean onStartCleanEmptyRecords() {
         String watchProp = appPropertiesProperties.getProperty("app.cleanDBOnStart");
         return watchProp.equalsIgnoreCase("true")
@@ -89,7 +90,7 @@ public class RuntimeContext {
     
     
     public int getLogLevel() {
-        int logLevel = INFO_LEVEL;
+        int logLevel;
         switch(propLevel) {
             case "ERROR":
                 logLevel = ERROR_LEVEL;
@@ -106,8 +107,6 @@ public class RuntimeContext {
             default:
                 logLevel = INFO_LEVEL;
                 break;
-                            
-
         }
         
         return logLevel;

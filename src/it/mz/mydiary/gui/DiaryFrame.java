@@ -5,7 +5,9 @@ import it.mz.mydiary.RuntimeContext;
 import it.mz.mydiary.dto.DailyRecord;
 import it.mz.mydiary.dto.SearchDTO;
 import it.mz.mydiary.gui.clock.DigitalWatch;
+import java.awt.Color;
 import java.awt.Dimension;
+import java.awt.Font;
 import java.awt.event.ActionListener;
 import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
@@ -40,14 +42,8 @@ public class DiaryFrame extends javax.swing.JFrame implements KeyListener {
     public DiaryFrame(String version, ActionListener uiListener, boolean showWatch) {
         this.guiListener = uiListener;
         initComponents();
-        if(showWatch) {
-            southPanel.add( new DigitalWatch(showWatch)) ;
-        }
-        calendarPanel.setDoubleClickAction(false); //--> Issues are yet present in mouse management
-        todayPanel.setKeyListener(this);
-        yestardayPanel.setKeyListener(this);
-
-        setTitle(version);
+        postInit(showWatch);
+        setTitle(version);    
     }
 
 
@@ -98,6 +94,7 @@ public class DiaryFrame extends javax.swing.JFrame implements KeyListener {
     public void setSearchResult(List<DailyRecord> records) {
         DiaryTableDataModel tabModel = (DiaryTableDataModel) resultsTable.getModel();
         tabModel.setDataModel(records);
+        resultsTable.doLayout();
         resultsTable.repaint();
     }
 
@@ -132,18 +129,23 @@ public class DiaryFrame extends javax.swing.JFrame implements KeyListener {
     private void initComponents() {
 
         searchDialog = new javax.swing.JDialog();
+        jPanel2 = new javax.swing.JPanel();
+        filler3 = new javax.swing.Box.Filler(new java.awt.Dimension(0, 0), new java.awt.Dimension(0, 10), new java.awt.Dimension(0, 32767));
+        jPanel1 = new javax.swing.JPanel();
+        labTextToFind1 = new javax.swing.JLabel();
         tfSearch = new javax.swing.JTextField();
         chkMatchWord = new javax.swing.JCheckBox();
-        btDoSearch = new javax.swing.JButton();
-        btDoSearch.addActionListener(guiListener);
-        tableScrollPane = new javax.swing.JScrollPane();
-        resultsTable = new javax.swing.JTable();
-        labTextToFind1 = new javax.swing.JLabel();
+        filler1 = new javax.swing.Box.Filler(new java.awt.Dimension(0, 0), new java.awt.Dimension(0, 20), new java.awt.Dimension(0, 32767));
+        jPanel3 = new javax.swing.JPanel();
         datePanel = new javax.swing.JPanel();
         labSearchFrom = new javax.swing.JLabel();
         labSearchTo = new javax.swing.JLabel();
         datePickerFrom = new org.jdatepicker.JDatePicker();
         datePickerTo = new org.jdatepicker.JDatePicker();
+        btDoSearch = new javax.swing.JButton();
+        btDoSearch.addActionListener(guiListener);
+        tableScrollPane = new javax.swing.JScrollPane();
+        resultsTable = new javax.swing.JTable();
         MainDiaryPanel = new javax.swing.JPanel();
         yestardayPanel = new it.mz.mydiary.gui.DayPanel();
         todayPanel = new it.mz.mydiary.gui.SpiralDayPanel();
@@ -171,58 +173,47 @@ public class DiaryFrame extends javax.swing.JFrame implements KeyListener {
 
         searchDialog.setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         searchDialog.setTitle("Search");
-        searchDialog.setMinimumSize(new java.awt.Dimension(520, 450));
-        searchDialog.setModal(true);
+        searchDialog.setMinimumSize(new java.awt.Dimension(580, 450));
         searchDialog.setName("Search"); // NOI18N
-        searchDialog.setPreferredSize(new java.awt.Dimension(520, 450));
-        searchDialog.setResizable(false);
-        searchDialog.getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+        searchDialog.setPreferredSize(new java.awt.Dimension(580, 450));
 
+        jPanel2.setLayout(new javax.swing.BoxLayout(jPanel2, javax.swing.BoxLayout.PAGE_AXIS));
+        jPanel2.add(filler3);
+
+        jPanel1.setRequestFocusEnabled(false);
+        jPanel1.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT));
+
+        labTextToFind1.setFont(new java.awt.Font("Tahoma", 0, 12)); // NOI18N
+        labTextToFind1.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        labTextToFind1.setText("Text to find:  ");
+        jPanel1.add(labTextToFind1);
+
+        tfSearch.setColumns(30);
         tfSearch.setAutoscrolls(false);
-        tfSearch.setMaximumSize(new java.awt.Dimension(250, 20));
-        tfSearch.setMinimumSize(new java.awt.Dimension(250, 20));
-        tfSearch.setPreferredSize(new java.awt.Dimension(250, 20));
-        searchDialog.getContentPane().add(tfSearch, new org.netbeans.lib.awtextra.AbsoluteConstraints(130, 10, 310, 30));
+        tfSearch.setMaximumSize(null);
+        tfSearch.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyPressed(java.awt.event.KeyEvent evt) {
+                tfSearchKeyPressed(evt);
+            }
+        });
+        jPanel1.add(tfSearch);
 
-        chkMatchWord.setFont(new java.awt.Font("Verdana", 0, 12)); // NOI18N
-        chkMatchWord.setText("Match exact word");
+        chkMatchWord.setFont(new java.awt.Font("Tahoma", 0, 12)); // NOI18N
+        chkMatchWord.setText("Match  word");
+        chkMatchWord.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 153, 255)));
         chkMatchWord.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         chkMatchWord.setHorizontalTextPosition(javax.swing.SwingConstants.LEFT);
         chkMatchWord.setIconTextGap(10);
-        chkMatchWord.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                chkMatchWordActionPerformed(evt);
-            }
-        });
-        searchDialog.getContentPane().add(chkMatchWord, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 50, 240, 40));
+        chkMatchWord.setMargin(new java.awt.Insets(2, 5, 2, 2));
+        jPanel1.add(chkMatchWord);
 
-        btDoSearch.setIcon(new javax.swing.ImageIcon(getClass().getResource("/icons/active-search-2-128.gif"))); // NOI18N
-        btDoSearch.setActionCommand("DO_SEARCH");
-        searchDialog.getContentPane().add(btDoSearch, new org.netbeans.lib.awtextra.AbsoluteConstraints(460, 10, 40, 40));
+        jPanel2.add(jPanel1);
+        jPanel2.add(filler1);
 
-        resultsTable.setModel(new DiaryTableDataModel());
-        resultsTable.setColumnSelectionAllowed(true);
-        resultsTable.setMaximumSize(new java.awt.Dimension(250, 400));
-        resultsTable.setMinimumSize(new java.awt.Dimension(250, 400));
-        resultsTable.setPreferredSize(new java.awt.Dimension(250, 400));
-        resultsTable.getTableHeader().setReorderingAllowed(false);
-        tableScrollPane.setViewportView(resultsTable);
-        resultsTable.getColumnModel().getSelectionModel().setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
-        if (resultsTable.getColumnModel().getColumnCount() > 0) {
-            resultsTable.getColumnModel().getColumn(0).setResizable(false);
-            resultsTable.getColumnModel().getColumn(0).setPreferredWidth(80);
-            resultsTable.getColumnModel().getColumn(1).setResizable(false);
-            resultsTable.getColumnModel().getColumn(1).setPreferredWidth(250);
-        }
-
-        searchDialog.getContentPane().add(tableScrollPane, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 220, 480, 160));
-
-        labTextToFind1.setFont(new java.awt.Font("Verdana", 0, 12)); // NOI18N
-        labTextToFind1.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        labTextToFind1.setText("Text to find:  ");
-        searchDialog.getContentPane().add(labTextToFind1, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 0, 110, 50));
+        jPanel3.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT));
 
         datePanel.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Creation date", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Tahoma", 1, 12))); // NOI18N
+        datePanel.setPreferredSize(new java.awt.Dimension(475, 100));
         datePanel.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         labSearchFrom.setText("From");
@@ -233,7 +224,44 @@ public class DiaryFrame extends javax.swing.JFrame implements KeyListener {
         datePanel.add(datePickerFrom, new org.netbeans.lib.awtextra.AbsoluteConstraints(60, 20, 280, 29));
         datePanel.add(datePickerTo, new org.netbeans.lib.awtextra.AbsoluteConstraints(60, 70, 280, 29));
 
-        searchDialog.getContentPane().add(datePanel, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 100, 380, 110));
+        jPanel3.add(datePanel);
+
+        btDoSearch.setIcon(new javax.swing.ImageIcon(getClass().getResource("/icons/active-search-2-128.gif"))); // NOI18N
+        btDoSearch.setActionCommand("DO_SEARCH");
+        btDoSearch.setMargin(new java.awt.Insets(2, 2, 2, 2));
+        btDoSearch.setMaximumSize(null);
+        jPanel3.add(btDoSearch);
+
+        jPanel2.add(jPanel3);
+
+        searchDialog.getContentPane().add(jPanel2, java.awt.BorderLayout.NORTH);
+
+        tableScrollPane.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Results", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Tahoma", 1, 12))); // NOI18N
+        tableScrollPane.setHorizontalScrollBarPolicy(javax.swing.ScrollPaneConstants.HORIZONTAL_SCROLLBAR_ALWAYS);
+        tableScrollPane.setMinimumSize(new java.awt.Dimension(800, 600));
+        tableScrollPane.setPreferredSize(new java.awt.Dimension(800, 600));
+
+        resultsTable.setModel(new DiaryTableDataModel());
+        resultsTable.setFocusable(false);
+        resultsTable.setMaximumSize(new java.awt.Dimension(800, 400));
+        resultsTable.setMinimumSize(new java.awt.Dimension(550, 400));
+        resultsTable.setPreferredSize(new java.awt.Dimension(800, 400));
+        resultsTable.getTableHeader().setReorderingAllowed(false);
+        resultsTable.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                resultsTableMouseClicked(evt);
+            }
+        });
+        tableScrollPane.setViewportView(resultsTable);
+        resultsTable.getColumnModel().getSelectionModel().setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
+        if (resultsTable.getColumnModel().getColumnCount() > 0) {
+            resultsTable.getColumnModel().getColumn(0).setResizable(false);
+            resultsTable.getColumnModel().getColumn(0).setPreferredWidth(80);
+            resultsTable.getColumnModel().getColumn(1).setResizable(false);
+            resultsTable.getColumnModel().getColumn(1).setPreferredWidth(250);
+        }
+
+        searchDialog.getContentPane().add(tableScrollPane, java.awt.BorderLayout.CENTER);
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setPreferredSize(null);
@@ -376,9 +404,17 @@ public class DiaryFrame extends javax.swing.JFrame implements KeyListener {
         searchDialog.setVisible(true);
     }//GEN-LAST:event_btSearchActionPerformed
 
-    private void chkMatchWordActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_chkMatchWordActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_chkMatchWordActionPerformed
+    private void resultsTableMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_resultsTableMouseClicked
+        if(resultsTable.getSelectedRow() != -1) {
+            
+        }
+    }//GEN-LAST:event_resultsTableMouseClicked
+
+    private void tfSearchKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_tfSearchKeyPressed
+        if(evt.getKeyCode() == KeyEvent.VK_ENTER) {
+            btDoSearch.doClick();
+        }
+    }//GEN-LAST:event_tfSearchKeyPressed
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
@@ -394,6 +430,11 @@ public class DiaryFrame extends javax.swing.JFrame implements KeyListener {
     private javax.swing.JPanel datePanel;
     private org.jdatepicker.JDatePicker datePickerFrom;
     private org.jdatepicker.JDatePicker datePickerTo;
+    private javax.swing.Box.Filler filler1;
+    private javax.swing.Box.Filler filler3;
+    private javax.swing.JPanel jPanel1;
+    private javax.swing.JPanel jPanel2;
+    private javax.swing.JPanel jPanel3;
     private javax.swing.JLabel labMiniLogo;
     private javax.swing.JLabel labSearchFrom;
     private javax.swing.JLabel labSearchTo;
@@ -506,5 +547,21 @@ public class DiaryFrame extends javax.swing.JFrame implements KeyListener {
                                                 "<br> Powered by: <b>H2 Database</b> 2.2.224" +
                                                 "<br> Icons: <a href=\"https://www.iconsdb.com/\"><b>www.iconsdb.com/</b><a/>" +
                                             "</ul></body></html>");
+    }
+
+    private void postInit(boolean showWatch) {
+        if(showWatch) {
+            southPanel.add( new DigitalWatch(showWatch)) ;
+        }
+        calendarPanel.setDoubleClickAction(false); //--> Issues are yet present in mouse management
+        todayPanel.setKeyListener(this);
+        yestardayPanel.setKeyListener(this);
+        
+        resultsTable.getTableHeader().setForeground(Color.BLUE.darker());
+        MyDiary.logInfo( resultsTable.getTableHeader().getFont().toString() );
+        resultsTable.getTableHeader().setFont( new Font("tahoma", Font.BOLD, 11) );
+        //resultsTable.getColumnModel().getColumn(0).setMinWidth(15);
+        resultsTable.getColumnModel().getColumn(1).setMinWidth(90);
+        resultsTable.getColumnModel().getColumn(2).setMinWidth(400);
     }
 }
