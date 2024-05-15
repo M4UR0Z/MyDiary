@@ -2,13 +2,13 @@ package it.mz.mydiary.gui;
 
 import it.mz.mydiary.MyDiary;
 import it.mz.mydiary.RuntimeContext;
+import it.mz.mydiary.controller.DiaryController;
 import it.mz.mydiary.dto.DailyRecord;
 import it.mz.mydiary.dto.SearchDTO;
 import it.mz.mydiary.gui.clock.DigitalWatch;
 import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.Font;
-import java.awt.event.ActionListener;
 import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
 import java.text.SimpleDateFormat;
@@ -16,21 +16,22 @@ import java.util.Date;
 import java.util.List;
 import javax.swing.JOptionPane;
 import javax.swing.SwingUtilities;
+import org.jdatepicker.AbstractDateModel;
 
 /**
  * @author  M4UR0Z
- * @version 202404.02
+ * @version 202405.01
  */
 public class DiaryFrame extends javax.swing.JFrame implements KeyListener {
 
     private final SimpleDateFormat dayFormatter = new SimpleDateFormat("dd");
-    private final SimpleDateFormat monthFormatter = new SimpleDateFormat("MMMM");
+    private final SimpleDateFormat monthFormatter = new SimpleDateFormat("E, MMMM");
     
     public static boolean CONTENT_UPDATED = false;
 
     private List<DailyRecord> records;
 
-    private final ActionListener guiListener; 
+    private final DiaryController guiListener; 
     
     /**
      * Creates the main frame for MyDiary
@@ -39,7 +40,7 @@ public class DiaryFrame extends javax.swing.JFrame implements KeyListener {
      * @param uiListener 
      */
     @SuppressWarnings("LeakingThisInConstructor")
-    public DiaryFrame(String version, ActionListener uiListener, boolean showWatch) {
+    public DiaryFrame(String version, DiaryController uiListener, boolean showWatch) {
         this.guiListener = uiListener;
         initComponents();
         postInit(showWatch);
@@ -51,13 +52,12 @@ public class DiaryFrame extends javax.swing.JFrame implements KeyListener {
      * Reads and returns the dimension to be set to main JFrame object
      * @return 
      */
-    public Dimension getFrameDimension() {
+    public Dimension getFrameDimensionProperties() {
         int w = RuntimeContext.getInstance().getFrameWidth();
         int h = RuntimeContext.getInstance().getFrameHeight();
         
         return new Dimension(w, h);
     }
-    
     
     
     /**
@@ -69,6 +69,22 @@ public class DiaryFrame extends javax.swing.JFrame implements KeyListener {
     }
 
 
+    /**
+     * Returns the selected record clicked in Search dialog, if any
+     * @return 
+     */
+    public DailyRecord getSelectedRecordInSearchDialog() {
+        if(resultsTable.getSelectedRow() != -1) {
+            int selected = resultsTable.getSelectedRow();
+            
+            DiaryTableDataModel model = (DiaryTableDataModel) resultsTable.getModel();
+            return model.getRowAt(selected);
+        }
+        
+        return null;
+    }
+
+    
     /**
      * Returns the 2 DailyRecords currently displayed - if any -  in the note panel
      * @return 
@@ -87,6 +103,18 @@ public class DiaryFrame extends javax.swing.JFrame implements KeyListener {
     }
 
 
+    /**
+     * Sets the 2 DailyRecords currently displayed - if any -  in the note panel
+     * @param newDate
+     */
+    public void setDateForCalendarPanel(java.util.Date newDate) {
+        java.util.Calendar newCal = java.util.Calendar.getInstance();
+        newCal.setTime(newDate);
+        
+        ( (AbstractDateModel) calendarPanel.getModel() ).setValue(newCal);
+    }
+
+    
     /**
      * Sets the DailyRecords found by search button
      * @param records
@@ -146,6 +174,7 @@ public class DiaryFrame extends javax.swing.JFrame implements KeyListener {
         btDoSearch.addActionListener(guiListener);
         tableScrollPane = new javax.swing.JScrollPane();
         resultsTable = new javax.swing.JTable();
+        resultsTable.addMouseListener(guiListener);
         MainDiaryPanel = new javax.swing.JPanel();
         yestardayPanel = new it.mz.mydiary.gui.DayPanel();
         todayPanel = new it.mz.mydiary.gui.SpiralDayPanel();
@@ -175,7 +204,6 @@ public class DiaryFrame extends javax.swing.JFrame implements KeyListener {
         searchDialog.setTitle("Search");
         searchDialog.setMinimumSize(new java.awt.Dimension(580, 450));
         searchDialog.setName("Search"); // NOI18N
-        searchDialog.setPreferredSize(new java.awt.Dimension(580, 450));
 
         jPanel2.setLayout(new javax.swing.BoxLayout(jPanel2, javax.swing.BoxLayout.PAGE_AXIS));
         jPanel2.add(filler3);
@@ -247,11 +275,6 @@ public class DiaryFrame extends javax.swing.JFrame implements KeyListener {
         resultsTable.setMinimumSize(new java.awt.Dimension(550, 400));
         resultsTable.setPreferredSize(new java.awt.Dimension(800, 400));
         resultsTable.getTableHeader().setReorderingAllowed(false);
-        resultsTable.addMouseListener(new java.awt.event.MouseAdapter() {
-            public void mouseClicked(java.awt.event.MouseEvent evt) {
-                resultsTableMouseClicked(evt);
-            }
-        });
         tableScrollPane.setViewportView(resultsTable);
         resultsTable.getColumnModel().getSelectionModel().setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
         if (resultsTable.getColumnModel().getColumnCount() > 0) {
@@ -404,12 +427,6 @@ public class DiaryFrame extends javax.swing.JFrame implements KeyListener {
         searchDialog.setVisible(true);
     }//GEN-LAST:event_btSearchActionPerformed
 
-    private void resultsTableMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_resultsTableMouseClicked
-        if(resultsTable.getSelectedRow() != -1) {
-            
-        }
-    }//GEN-LAST:event_resultsTableMouseClicked
-
     private void tfSearchKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_tfSearchKeyPressed
         if(evt.getKeyCode() == KeyEvent.VK_ENTER) {
             btDoSearch.doClick();
@@ -546,7 +563,7 @@ public class DiaryFrame extends javax.swing.JFrame implements KeyListener {
                                                 "<hr>" +
                                                 "<br> Powered by: <b>H2 Database</b> 2.2.224" +
                                                 "<br> Icons: <a href=\"https://www.iconsdb.com/\"><b>www.iconsdb.com/</b><a/>" +
-                                            "</ul></body></html>");
+                                            "</body></html>");
     }
 
     private void postInit(boolean showWatch) {
@@ -560,8 +577,14 @@ public class DiaryFrame extends javax.swing.JFrame implements KeyListener {
         resultsTable.getTableHeader().setForeground(Color.BLUE.darker());
         MyDiary.logInfo( resultsTable.getTableHeader().getFont().toString() );
         resultsTable.getTableHeader().setFont( new Font("tahoma", Font.BOLD, 11) );
-        //resultsTable.getColumnModel().getColumn(0).setMinWidth(15);
+
         resultsTable.getColumnModel().getColumn(1).setMinWidth(90);
         resultsTable.getColumnModel().getColumn(2).setMinWidth(400);
+        
+        resultsTable.setToolTipText("Double click on row to load result in diary");
+
+        int x = getSize().width - (searchDialog.getWidth() / 2);
+
+        searchDialog.setLocation(x, 40);
     }
 }

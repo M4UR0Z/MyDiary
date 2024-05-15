@@ -27,6 +27,23 @@ public class DiaryTableDataModel extends AbstractTableModel {
         this.dataModel = dataModel;
     }
     
+
+    /**
+     * Returns the {@link DailyRecord} at <code>row</code> position, or null if:
+     * <UL>
+     *   <LI> dataModel is null or empty </LI>
+     *   <LI> no records exist at specified position </LI>
+     * </UL>
+     * @param row
+     * @return 
+     */
+    public DailyRecord getRowAt(int row) {
+        if(dataModel != null && dataModel.size() > row) { // datamodel must contains at least 'row' records
+            return dataModel.get(row);
+        }
+
+        return null;
+    }
     
     @Override
     public int getRowCount() {

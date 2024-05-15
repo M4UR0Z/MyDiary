@@ -1,19 +1,20 @@
 package it.mz.mydiary.controller;
 
 import it.mz.mydiary.MyDiary;
+import it.mz.mydiary.RuntimeContext;
 import it.mz.mydiary.dao.H2DiaryDAO;
 import it.mz.mydiary.dto.DailyRecord;
 import it.mz.mydiary.dto.SearchDTO;
 import it.mz.mydiary.gui.DiaryFrame;
 import java.awt.event.ActionEvent;
-import java.sql.SQLException;
-import java.util.Date;
+import java.awt.event.MouseEvent;
+import java.awt.event.MouseListener;
 import java.util.List;
 
 /**
  * @author  M4UR0Z
  */
-public class DiaryController implements java.awt.event.ActionListener {
+public class DiaryController implements java.awt.event.ActionListener, MouseListener {
 
     private DiaryFrame diaryGui;
     private H2DiaryDAO dao;
@@ -65,7 +66,7 @@ public class DiaryController implements java.awt.event.ActionListener {
         this.diaryGui = gui;
         dao = new H2DiaryDAO();
         
-        diaryGui.setSize( diaryGui.getFrameDimension() );
+        diaryGui.setSize( diaryGui.getFrameDimensionProperties() );
         diaryGui.setViewDailyRecord( dao.getTodayAndYesterday() );
         diaryGui.updateView();
         return true;
@@ -73,9 +74,20 @@ public class DiaryController implements java.awt.event.ActionListener {
 
     
     public int cleanDb() throws Exception {
-        int rowCleaned = dao.clean();
+        int rowCleaned = 0;
+        if (RuntimeContext.getInstance().onStartCleanEmptyRecords()) {
+                MyDiary.logDebug("Cleaning database...");
+                rowCleaned = dao.clean();
+
+                if (rowCleaned > 0) {
+                    MyDiary.logInfo("Cleaning task has deleted [" + rowCleaned + "] empty records.");
+                    diaryGui.showMessage("Cleaning task has deleted [" + rowCleaned + "] empty records.");
+                }
+            }
+
         return rowCleaned;
     }
+
     
     private void _doSearch() {
         SearchDTO searchData = diaryGui.getSearchFormData();
@@ -83,7 +95,7 @@ public class DiaryController implements java.awt.event.ActionListener {
             List<DailyRecord> results = dao.find(searchData);
             diaryGui.setSearchResult(results);
         } 
-        catch (SQLException ex) {
+        catch (java.sql.SQLException ex) {
             MyDiary.logError("Error occurred in DiaryController: " + ex.getMessage());
         }
     }
@@ -107,19 +119,20 @@ public class DiaryController implements java.awt.event.ActionListener {
                 dao.update(displayed.get(1));
             }
 
-        } catch (SQLException ex) {
+        } catch (java.sql.SQLException ex) {
             MyDiary.logError("Error occurred in DiaryController: " + ex.getMessage());
         }
     }
 
 
     
+    @SuppressWarnings("UseSpecificCatch")
     private void _refreshGuiBySelectedDay() {
         if(diaryGui.getSelectedDay() == null) {
             // This occurs when 'clear' button is pressed on calendar panel
             return;
         }
-        Date date = diaryGui.getSelectedDay().getTime();
+        java.util.Date date = diaryGui.getSelectedDay().getTime();
         
         DailyRecord searchRecord = new DailyRecord().setCreationDate(date);
         
@@ -130,8 +143,7 @@ public class DiaryController implements java.awt.event.ActionListener {
         }
         catch(Exception ex) {
             diaryGui.showError( ex.getMessage() );
-            MyDiary.logError("Error occurred in DiaryController: " + ex.getMessage());
-            ex.printStackTrace();
+            MyDiary.logError("Error occurred in DiaryController: " + ex.getMessage() + ". Details:\n" + MyDiary.getStackTrace(ex));
         }
     }
     
@@ -143,7 +155,7 @@ public class DiaryController implements java.awt.event.ActionListener {
         try {
             dao.close();
         }
-        catch(SQLException _sqlEx) {
+        catch(java.sql.SQLException _sqlEx) {
             MyDiary.logWarn("Error occurred while attempt to close DB connection: " + _sqlEx.getMessage());
         }
         
@@ -154,4 +166,47 @@ public class DiaryController implements java.awt.event.ActionListener {
         System.exit(0);
     }
 
+    
+
+    /* ########################################################################################## */
+    /* ##    These methods manage the user selection in result table created by Search Dialog   ## */
+    /* ########################################################################################## */
+    
+    @Override
+    public void mouseClicked(MouseEvent e) {
+        if(e.getClickCount() < 2) {
+            return;
+        }
+
+        try {
+            DailyRecord foundRec = diaryGui.getSelectedRecordInSearchDialog();
+            if(foundRec != null) {
+                List<DailyRecord> recList = dao.getByDay(foundRec);
+                diaryGui.setViewDailyRecord(recList);
+                diaryGui.updateView();
+                
+                diaryGui.setDateForCalendarPanel(foundRec.getCreationDate());
+            }
+        }
+        catch(java.sql.SQLException _sqlEx) {
+            MyDiary.logError("SQL Error occurred while querying db: " + _sqlEx.getMessage() + ". Details:\n" + MyDiary.getStackTrace(_sqlEx) );
+            diaryGui.showError("SQL Error occurred: " + _sqlEx.getMessage()) ;
+        }
+        catch(Exception _ex) {
+            MyDiary.logError("Error occurred: " + _ex.getMessage() + ". Details:\n" + MyDiary.getStackTrace(_ex));
+            diaryGui.showError("Error occurred: " + _ex.getMessage() );
+        }
+    }
+
+    @Override
+    public void mousePressed(MouseEvent e) {}
+
+    @Override
+    public void mouseReleased(MouseEvent e) {}
+
+    @Override
+    public void mouseEntered(MouseEvent e) {}
+
+    @Override
+    public void mouseExited(MouseEvent e) {}
 }

@@ -30,12 +30,13 @@ public class H2DiaryDAO implements IDiaryDAO {
 
     private static final String SELECT_BY_DAY = "SELECT * FROM DAILYNOTE WHERE CREATION_DATE = ? ";
     private static final String SELECT_BY_ID = "SELECT * FROM DAILYNOTE WHERE ID = ?";
-    private static final String SELECT_LAST_WEEK = "SELECT * FROM DAILYNOTE WHERE CREATION_DATE <= CURRENT_DATE-7 ";
-
     private static final String SELECT_LAST  = "SELECT * FROM DAILYNOTE WHERE ID = (SELECT MAX(ID) FROM DAILYNOTE)";
     
     private static final String BASE_SELECT = "SELECT * FROM DAILYNOTE WHERE 1 = 1";
-    
+
+    // Future use, for example to pre-load first week o start-up
+    // private static final String SELECT_LAST_WEEK = "SELECT * FROM DAILYNOTE WHERE CREATION_DATE <= CURRENT_DATE-7 ";
+
     private Connection conn;
     
 
@@ -95,7 +96,8 @@ public class H2DiaryDAO implements IDiaryDAO {
     
 
     /**
-     * Deletes a records
+     * Deletes a records. <br>
+     * Currently never used. Present just for standard DAO contract.
      * @param record
      * @return
      * @throws SQLException 
@@ -105,6 +107,8 @@ public class H2DiaryDAO implements IDiaryDAO {
         int rowsAffected;
         try (PreparedStatement ps = conn.prepareStatement(DELETE)) {
             ps.setInt(1, record.getId() );
+
+            MyDiary.logDebug("Executing: " + DELETE );
             rowsAffected = ps.executeUpdate();
         }
 
@@ -122,6 +126,8 @@ public class H2DiaryDAO implements IDiaryDAO {
         MyDiary.logDebug("Querying for cleaning ...");
         int rowsAffected;
         Statement st = conn.createStatement();
+
+        MyDiary.logDebug("Executing: " + CLEAN );
         rowsAffected = st.executeUpdate(CLEAN);
 
         return rowsAffected;
@@ -139,6 +145,7 @@ public class H2DiaryDAO implements IDiaryDAO {
 
         DailyRecord record;
         try (Statement st = conn.createStatement()) {
+            MyDiary.logDebug("Executing: " + SELECT_LAST );
             ResultSet cursor = st.executeQuery(SELECT_LAST);
             record = fetchSingleRow(cursor, null);
         }
