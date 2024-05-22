@@ -1,8 +1,11 @@
 package it.mz.mydiary;
 
+import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.util.Base64;
+import java.util.HashMap;
+import java.util.Map;
 import java.util.Properties;
 
 /**
@@ -12,30 +15,44 @@ import java.util.Properties;
 public class RuntimeContext {
 
     public static final int DEBUG_LEVEL = 0;
-    public static final int INFO_LEVEL  = 10;
-    public static final int ERROR_LEVEL = 20;
-    
+    public static final int INFO_LEVEL = 10;
+    public static final int WARN_LEVEL = 30;
+    public static final int ERROR_LEVEL = 40;
+
     private static final RuntimeContext INSTANCE = new RuntimeContext();
     private static final String CONFIGURATION = "configuration.properties";
-    
+    private static final String PROP_HEADER = "#################################################################\n" +
+                                              " MyDiary configuration properties file - ver. 1.0 | Build 202405 \n" +
+                                              "#################################################################\n";
+
     private final Properties appPropertiesProperties;
-    
+
     private String propLevel = "INFO"; // Assume INFO as default
 
+    private final Map<String, String> LAF = new HashMap<>(10);
 
+    
     private RuntimeContext() {
+        LAF.put("Metal", "javax.swing.plaf.metal.MetalLookAndFeel");
+        LAF.put("Nimbus", "javax.swing.plaf.nimbus.NimbusLookAndFeel");
+        LAF.put("Motif", "com.sun.java.swing.plaf.motif.MotifLookAndFeel");
+        LAF.put("Windows", "com.sun.java.swing.plaf.windows.WindowsLookAndFeel");
+        LAF.put("WindowsClassic", "com.sun.java.swing.plaf.windows.WindowsClassicLookAndFeel");
+
         appPropertiesProperties = new Properties();
         _loadProperties();
     }
 
+    
     public static RuntimeContext getInstance() {
         return INSTANCE;
     }
 
+    
     public String getDbUrl() {
         return appPropertiesProperties.getProperty("app.db.url");
     }
-    
+
     public String getDbPassword() {
         return new String(Base64.getDecoder().decode(appPropertiesProperties.getProperty("app.db.pwd")));
     }
@@ -44,32 +61,38 @@ public class RuntimeContext {
         return appPropertiesProperties.getProperty("app.db.username");
     }
 
+    /**
+     * Returns the (logical) name of configured LAF
+     * @return 
+     */
     public String getLookAndFeel() {
         return appPropertiesProperties.getProperty("app.laf");
     }
 
-
+   
     public boolean onStartCleanEmptyRecords() {
         String watchProp = appPropertiesProperties.getProperty("app.cleanDBOnStart");
+
         return watchProp.equalsIgnoreCase("true")
-                || watchProp.equalsIgnoreCase("yes")
-                || watchProp.equalsIgnoreCase("1");    }
+            || watchProp.equalsIgnoreCase("yes")
+            || watchProp.equalsIgnoreCase("1");
+    }
 
-
+    
     public boolean showWatch() {
         String watchProp = appPropertiesProperties.getProperty("app.watch");
         return watchProp.equalsIgnoreCase("true")
-                || watchProp.equalsIgnoreCase("yes")
-                || watchProp.equalsIgnoreCase("1");
+            || watchProp.equalsIgnoreCase("yes")
+            || watchProp.equalsIgnoreCase("1");
     }
 
-
+    
     public int getFrameWidth() {
         try {
             String guiWidth = appPropertiesProperties.getProperty("app.frame.width");
             return Integer.parseInt(guiWidth);
-        }
-        catch(NumberFormatException |  NullPointerException _nEx) {
+        } 
+        catch (NumberFormatException | NullPointerException _nEx) {
             MyDiary.logWarn("Wrong or missing value for property [app.frame.width]: " + _nEx.getMessage() + ". Using default: 1200");
             return 1200;
         }
@@ -81,17 +104,16 @@ public class RuntimeContext {
             String guiHeight = appPropertiesProperties.getProperty("app.frame.height");
             return Integer.parseInt(guiHeight);
         }
-        catch(NumberFormatException | NullPointerException _nEx) {
+        catch (NumberFormatException | NullPointerException _nEx) {
             MyDiary.logWarn("Wrong or missing value for property [app.frame.height]: " + _nEx.getMessage() + ". Using default: 800");
             return 800;
         }
-
     }
-    
+
     
     public int getLogLevel() {
         int logLevel;
-        switch(propLevel) {
+        switch (propLevel) {
             case "ERROR":
                 logLevel = ERROR_LEVEL;
                 break;
@@ -103,33 +125,105 @@ public class RuntimeContext {
             case "DEBUG":
                 logLevel = DEBUG_LEVEL;
                 break;
-            
+
             default:
                 logLevel = INFO_LEVEL;
                 break;
         }
-        
+
         return logLevel;
     }
 
     
+    /**
+     * Returns the concrete class name identified by provided logical name defined in properties
+     * @param propValue
+     * @return 
+     */
+    public String getLafClassName(String propValue) {
+        return LAF.get(propValue);
+    }
+
     
+    /**
+     * The public API to (re)loads properties file.
+     */
+    public void reloadProperties() {
+        _loadProperties();
+    }
+
+    
+    /**
+     * Writes to properties file
+     * @param newValuesMap
+     */
+    public void saveProperties(Properties newValuesMap) {
+        // these values cames from OptionDialog gui, when the user press the butto 'Save'
+        if(newValuesMap != null && !newValuesMap.isEmpty()) {
+            appPropertiesProperties.putAll(newValuesMap);
+        }
+        try (FileOutputStream propStream = new FileOutputStream(Thread.currentThread().getContextClassLoader().getResource(CONFIGURATION).getFile())) {
+            appPropertiesProperties.store(propStream, 
+                                     String.format(PROP_HEADER, 
+                                                            MyDiary.DATE_FORMAT.format( new java.util.Date())) 
+                                    );
+        } 
+        catch (IOException ioEx) {
+            MyDiary.logError("Cannot save app properties: " + ioEx.toString());
+        }
+    }
+
+    
+    /**
+     * Overrides the current properties with these embedded factory values
+     */
+    public void defaults() {
+        appPropertiesProperties.put("app.db.url", "jdbc:h2:file:./data/mydiary;CIPHER=FOG");
+        appPropertiesProperties.put("app.db.username", "sa");
+        appPropertiesProperties.put("app.db.pwd", "czNjcjN0IGYwZw");
+        appPropertiesProperties.put("app.cleanDBOnStart", "true");
+        appPropertiesProperties.put("app.laf", "Windows");
+        appPropertiesProperties.put("app.logLevel", "INFO");
+        appPropertiesProperties.put("app.watch", "1");
+        appPropertiesProperties.put("app.frame.width", "1200");
+        appPropertiesProperties.put("app.frame.height", "800");
+    }
+
+
+    /**
+     * Returns a copy of current properties, used to up
+     * @return A copy of application properties
+     */
+    public Properties currentProps() {
+        Properties props = new Properties();
+        props.putAll(appPropertiesProperties);
+        return props;
+    }
+
+    
+    /**
+     * Loads the cofiguration file
+     */
     private void _loadProperties() {
         InputStream propStream = Thread.currentThread().getContextClassLoader().getResourceAsStream(CONFIGURATION);
 
         try {
             appPropertiesProperties.load(propStream);
-            
+            if(appPropertiesProperties.isEmpty()) {
+                MyDiary.logWarn("File properties is empty. Restoring with embedded defaults...");
+                defaults();
+                saveProperties(null);
+            }
+
             // This property needs to be read immediately
             propLevel = appPropertiesProperties.getProperty("app.logLevel");
-        }
-        catch (IOException ex) {
-            System.err.println("Cannot load app properties: " + ex.toString());
+        } 
+        catch (IOException ioEx) {
+            MyDiary.logError("Cannot load app properties: " + ioEx.toString());
         }
     }
 
-/*
-    Bill Pugh Singleton Implementation; may be useless in a standalone context
-    static class ContextInstance {...}
-*/
+
+    /* Bill Pugh Singleton Implementation; may be useless in a standalone context */
+    // static class ContextInstance {...}
 }

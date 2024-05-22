@@ -6,6 +6,7 @@ import it.mz.mydiary.dao.H2DiaryDAO;
 import it.mz.mydiary.dto.DailyRecord;
 import it.mz.mydiary.dto.SearchDTO;
 import it.mz.mydiary.gui.DiaryFrame;
+import it.mz.mydiary.gui.OptionsDialog;
 import java.awt.event.ActionEvent;
 import java.awt.event.MouseEvent;
 import java.awt.event.MouseListener;
@@ -17,6 +18,7 @@ import java.util.List;
 public class DiaryController implements java.awt.event.ActionListener, MouseListener {
 
     private DiaryFrame diaryGui;
+    private OptionsDialog optionsGui;
     private H2DiaryDAO dao;
     
     public DiaryController() {
@@ -39,6 +41,10 @@ public class DiaryController implements java.awt.event.ActionListener, MouseList
 
             case "DO_SEARCH":
                 _doSearch();
+                break;
+
+            case "Settings":
+                optionsGui.setVisible(true);
                 break;
 
             case "EXIT":
@@ -65,6 +71,7 @@ public class DiaryController implements java.awt.event.ActionListener, MouseList
     public boolean setup(DiaryFrame gui) throws Exception {
         this.diaryGui = gui;
         dao = new H2DiaryDAO();
+        optionsGui = new OptionsDialog(diaryGui, true);
         
         diaryGui.setSize( diaryGui.getFrameDimensionProperties() );
         diaryGui.setViewDailyRecord( dao.getTodayAndYesterday() );

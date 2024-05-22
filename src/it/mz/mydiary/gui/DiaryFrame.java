@@ -193,6 +193,7 @@ public class DiaryFrame extends javax.swing.JFrame implements KeyListener {
         btSearch = new javax.swing.JButton();
         southButtonsSeparator1 = new javax.swing.JSeparator();
         btSettings = new javax.swing.JButton();
+        btSettings.addActionListener(guiListener);
         southButtonsSeparator3 = new javax.swing.JSeparator();
         btAbout = new javax.swing.JButton();
         southButtonsSeparator2 = new javax.swing.JSeparator();
@@ -568,14 +569,13 @@ public class DiaryFrame extends javax.swing.JFrame implements KeyListener {
 
     private void postInit(boolean showWatch) {
         if(showWatch) {
-            southPanel.add( new DigitalWatch(showWatch)) ;
+            southPanel.add(new DigitalWatch()) ;
         }
         calendarPanel.setDoubleClickAction(false); //--> Issues are yet present in mouse management
         todayPanel.setKeyListener(this);
         yestardayPanel.setKeyListener(this);
         
         resultsTable.getTableHeader().setForeground(Color.BLUE.darker());
-        MyDiary.logInfo( resultsTable.getTableHeader().getFont().toString() );
         resultsTable.getTableHeader().setFont( new Font("tahoma", Font.BOLD, 11) );
 
         resultsTable.getColumnModel().getColumn(1).setMinWidth(90);

@@ -527,6 +527,9 @@
             </Property>
             <Property name="text" type="java.lang.String" value="Settings"/>
           </Properties>
+          <AuxValues>
+            <AuxValue name="JavaCodeGenerator_CreateCodePost" type="java.lang.String" value="btSettings.addActionListener(guiListener);"/>
+          </AuxValues>
         </Component>
         <Component class="javax.swing.JSeparator" name="southButtonsSeparator3">
           <Properties>

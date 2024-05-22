@@ -21,7 +21,7 @@ import javax.swing.UnsupportedLookAndFeelException;
 public class MyDiary {
 
     public static final String VERSION = "MyDiary 1.0 - Build 202405";
-    private static final SimpleDateFormat DF = new SimpleDateFormat("dd/MM/yyyy HH:mm");
+    public static final SimpleDateFormat DATE_FORMAT = new SimpleDateFormat("dd/MM/yyyy HH:mm");
 
     /**
      * @param args the command line arguments
@@ -55,19 +55,27 @@ public class MyDiary {
     }
 
     public static final void logDebug(String message) {
-        System.out.println(DF.format(new Date()) + " - [DEBUG]: " + message);
+        if(RuntimeContext.getInstance().getLogLevel() <= RuntimeContext.DEBUG_LEVEL) {
+            System.out.println(DATE_FORMAT.format(new Date()) + " - [DEBUG]: " + message);
+        }
     }
 
     public static final void logInfo(String message) {
-        System.out.println(DF.format(new Date()) + " - [ INFO]: " + message);
+        if(RuntimeContext.getInstance().getLogLevel() <= RuntimeContext.INFO_LEVEL) {
+            System.out.println(DATE_FORMAT.format(new Date()) + " - [ INFO]: " + message);
+        }
     }
 
     public static final void logWarn(String message) {
-        System.out.println(DF.format(new Date()) + " - [ WARN]: " + message);
+        if(RuntimeContext.getInstance().getLogLevel() <= RuntimeContext.WARN_LEVEL) {
+            System.out.println(DATE_FORMAT.format(new Date()) + " - [ WARN]: " + message);
+        }
     }
 
     public static final void logError(String message) {
-        System.out.println(DF.format(new Date()) + " - [ERROR]: " + message);
+        if(RuntimeContext.getInstance().getLogLevel() <= RuntimeContext.INFO_LEVEL) {
+        System.out.println(DATE_FORMAT.format(new Date()) + " - [ERROR]: " + message);
+        }
     }
 
 
@@ -89,13 +97,15 @@ public class MyDiary {
 
 
     private static void applyLaf(DiaryFrame df) {
+        String logicalLaf = RuntimeContext.getInstance().getLookAndFeel();
         try {
-            logDebug("Applying L&F to ui...");
-            UIManager.setLookAndFeel(RuntimeContext.getInstance().getLookAndFeel());
+            logDebug("Applying L&F to ui: ");
+            UIManager.setLookAndFeel(RuntimeContext.getInstance().getLafClassName(logicalLaf));
         } 
         catch (ClassNotFoundException | IllegalAccessException | InstantiationException | UnsupportedLookAndFeelException cfe) {
-            logWarn("Cannot apply laf: " + RuntimeContext.getInstance().getLookAndFeel());
+            logWarn("Cannot apply laf: " + logicalLaf);
             try {
+                logInfo("Applying default Look 'n feel... " );
                 UIManager.setLookAndFeel(UIManager.getSystemLookAndFeelClassName());
             } 
             catch (ClassNotFoundException | IllegalAccessException | InstantiationException | UnsupportedLookAndFeelException ex) {
