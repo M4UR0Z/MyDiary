@@ -43,14 +43,56 @@ public class H2DiaryDAO implements IDiaryDAO {
     public H2DiaryDAO() throws SQLException {
         _init();
     }
+
+    
+    /**
+     * This method, at first run, return '0' because the database is empty and table DAILYNOTE does not exist.
+     * @return
+     * @throws SQLException 
+     */
+    @Override
+    public boolean verifyDb() throws SQLException {
+        String verifyDb = "SELECT count(TABLE_NAME) FROM INFORMATION_SCHEMA.TABLES WHERE TABLE_NAME = 'DAILYNOTE'";
+        int countTable;
+        try (Statement stat = conn.createStatement()) {
+            ResultSet rs = stat.executeQuery(verifyDb);
+            rs.next();
+            countTable = rs.getInt(1);
+            rs.close();
+        }
+        
+        return countTable == 1;
+    }
     
     
+    @Override
+    public void initDb() throws SQLException {
+        String createDb = "CREATE TABLE PUBLIC.DAILYNOTE (\n" +
+                            " ID INTEGER NOT NULL AUTO_INCREMENT,\n" +
+                            " CREATION_DATE DATE DEFAULT CURRENT_DATE NOT NULL,\n" +
+                            " NOTE_TEXT CHARACTER VARYING(16000),\n" +
+                            " LAST_UPDATE DATE DEFAULT CURRENT_DATE,\n" +
+                            " CONSTRAINT DAILYNOTE_PK PRIMARY KEY (ID)\n" +
+                            ") ";
+        String comment = "COMMENT ON COLUMN PUBLIC.DAILYNOTE.ID IS 'PRIMARY KEY' ";
+
+        try (Statement stat = conn.createStatement()) {
+            stat.addBatch(createDb);
+            stat.addBatch(comment);
+            stat.executeBatch();
+        }
+        
+        MyDiary.logInfo("MyDiary has successfully inited the database.");
+    }
+    
+
     /**
      * Creates a new record and returns the row just created within a new {@link DailyRecord}
      * @param record
      * @return
      * @throws SQLException 
      */
+    @Override
     public DailyRecord insert(DailyRecord record) throws SQLException  {
         MyDiary.logDebug("Inserting new record ...");
         int rowsAffected;

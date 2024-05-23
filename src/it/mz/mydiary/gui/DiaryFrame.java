@@ -141,6 +141,9 @@ public class DiaryFrame extends javax.swing.JFrame implements KeyListener {
     }
 
     
+    /**
+     * Updates current {@link DailyRecord} (today and yesterday) with the current note text
+     */
     public void updateData() {
         records.get(0).setNoteText(todayPanel.getNote());
         records.get(1).setNoteText(yestardayPanel.getNote());
@@ -287,7 +290,6 @@ public class DiaryFrame extends javax.swing.JFrame implements KeyListener {
 
         searchDialog.getContentPane().add(tableScrollPane, java.awt.BorderLayout.CENTER);
 
-        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setPreferredSize(null);
         setSize(new java.awt.Dimension(0, 0));
 
@@ -477,22 +479,26 @@ public class DiaryFrame extends javax.swing.JFrame implements KeyListener {
     // End of variables declaration//GEN-END:variables
 
 
-
+    /**
+     * Writes a msg in status texfield (lower left corner); after 1.5 secs the tf is automatically cleared.
+     * @param msg 
+     */
     public void status(String msg) {
         tfStatus.setText(msg);
-        SwingUtilities.invokeLater(new Runnable() {
-            public void run() {
-                try {
-                    Thread.sleep(1500);
-                }
-                catch(Exception ex){
-                }
-                tfStatus.setText("");
+        SwingUtilities.invokeLater(() -> {
+            try {
+                Thread.sleep(1500);
             }
+            catch(Exception ex){}
+            tfStatus.setText("");
         });
     }
 
 
+    /**
+     * Returns an instance of {@link SearchDTO}, containing the values to be used for querying the dbsae.
+     * @return 
+     */
     public SearchDTO getSearchFormData() {
         
         SearchDTO searchDto = new SearchDTO();
@@ -527,14 +533,20 @@ public class DiaryFrame extends javax.swing.JFrame implements KeyListener {
     public void showError(String msg) {
         JOptionPane.showMessageDialog(this, "<html><body>" + 
                                                 "Error occurred:" +
-                                                "<br> <b>" + 
-                                                msg + 
-                                                "</b></body></html>",
+                                                "<br>"+ 
+                                                  "<b>" + 
+                                                  msg + 
+                                                  "</b>"+
+                                                "</body></html>",
                                       "Error", 
                                       JOptionPane.ERROR_MESSAGE);
     }
 
     
+    /**
+     * Shows a tipycal info message dialog
+     * @param msg 
+     */
     public void showMessage(String msg) {
         JOptionPane.showMessageDialog(this, 
                                             msg,
@@ -574,7 +586,7 @@ public class DiaryFrame extends javax.swing.JFrame implements KeyListener {
         calendarPanel.setDoubleClickAction(false); //--> Issues are yet present in mouse management
         todayPanel.setKeyListener(this);
         yestardayPanel.setKeyListener(this);
-        
+
         resultsTable.getTableHeader().setForeground(Color.BLUE.darker());
         resultsTable.getTableHeader().setFont( new Font("tahoma", Font.BOLD, 11) );
 

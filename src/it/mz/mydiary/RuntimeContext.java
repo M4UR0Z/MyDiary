@@ -21,7 +21,7 @@ public class RuntimeContext {
 
     private static final RuntimeContext INSTANCE = new RuntimeContext();
     private static final String CONFIGURATION = "configuration.properties";
-    private static final String PROP_HEADER = "#################################################################\n" +
+    private static final String PROP_HEADER = "################################################################\n" +
                                               " MyDiary configuration properties file - ver. 1.0 | Build 202405 \n" +
                                               "#################################################################\n";
 
@@ -71,22 +71,23 @@ public class RuntimeContext {
 
    
     public boolean onStartCleanEmptyRecords() {
-        String watchProp = appPropertiesProperties.getProperty("app.cleanDBOnStart");
-
-        return watchProp.equalsIgnoreCase("true")
-            || watchProp.equalsIgnoreCase("yes")
-            || watchProp.equalsIgnoreCase("1");
+        String prop = appPropertiesProperties.getProperty("app.cleanDBOnStart");
+        return evaluateBoolean(prop);
     }
 
     
     public boolean showWatch() {
-        String watchProp = appPropertiesProperties.getProperty("app.watch");
-        return watchProp.equalsIgnoreCase("true")
-            || watchProp.equalsIgnoreCase("yes")
-            || watchProp.equalsIgnoreCase("1");
+        String prop = appPropertiesProperties.getProperty("app.watch");
+        return evaluateBoolean(prop);
     }
 
     
+    public boolean logStackTrace() {
+        String prop = appPropertiesProperties.getProperty("app.log.stacktrace");
+        return evaluateBoolean(prop);
+    }
+
+
     public int getFrameWidth() {
         try {
             String guiWidth = appPropertiesProperties.getProperty("app.frame.width");
@@ -152,13 +153,13 @@ public class RuntimeContext {
         _loadProperties();
     }
 
-    
+
     /**
      * Writes to properties file
      * @param newValuesMap
      */
     public void saveProperties(Properties newValuesMap) {
-        // these values cames from OptionDialog gui, when the user press the butto 'Save'
+        // these values comes from OptionDialog gui, when the user press the butto 'Save'
         if(newValuesMap != null && !newValuesMap.isEmpty()) {
             appPropertiesProperties.putAll(newValuesMap);
         }
@@ -169,7 +170,7 @@ public class RuntimeContext {
                                     );
         } 
         catch (IOException ioEx) {
-            MyDiary.logError("Cannot save app properties: " + ioEx.toString());
+            MyDiary.logError("Cannot save app properties: " + ioEx.toString(), ioEx);
         }
     }
 
@@ -183,7 +184,7 @@ public class RuntimeContext {
         appPropertiesProperties.put("app.db.pwd", "czNjcjN0IGYwZw");
         appPropertiesProperties.put("app.cleanDBOnStart", "true");
         appPropertiesProperties.put("app.laf", "Windows");
-        appPropertiesProperties.put("app.logLevel", "INFO");
+        appPropertiesProperties.put("app.log.level", "INFO");
         appPropertiesProperties.put("app.watch", "1");
         appPropertiesProperties.put("app.frame.width", "1200");
         appPropertiesProperties.put("app.frame.height", "800");
@@ -216,13 +217,23 @@ public class RuntimeContext {
             }
 
             // This property needs to be read immediately
-            propLevel = appPropertiesProperties.getProperty("app.logLevel");
+            propLevel = appPropertiesProperties.getProperty("app.log.level");
         } 
         catch (IOException ioEx) {
-            MyDiary.logError("Cannot load app properties: " + ioEx.toString());
+            MyDiary.logError("Cannot load app properties: " + ioEx.toString(), ioEx);
         }
     }
 
+    /**
+     * Tries to evaluate provided <code>value</code> as a boolean ('YES', 'yes', '1', 'true'..)
+     * @param value
+     * @return 
+     */
+    private boolean evaluateBoolean(String value) {
+        return value.equalsIgnoreCase("true")
+            || value.equalsIgnoreCase("yes")
+            || value.equalsIgnoreCase("1");        
+    }
 
     /* Bill Pugh Singleton Implementation; may be useless in a standalone context */
     // static class ContextInstance {...}

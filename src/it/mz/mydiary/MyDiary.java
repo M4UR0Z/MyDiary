@@ -49,8 +49,7 @@ public class MyDiary {
             if (df != null) {
                 df.showError(_ex.getMessage());
             }
-            logError("Error: " + _ex.toString());
-            logError("Error details: " + getStackTrace(_ex));
+            logError("Error: " + _ex.toString(), _ex);
         }
     }
 
@@ -72,11 +71,17 @@ public class MyDiary {
         }
     }
 
-    public static final void logError(String message) {
+   
+    public static final void logError(String message, Exception ex) {
         if(RuntimeContext.getInstance().getLogLevel() <= RuntimeContext.INFO_LEVEL) {
-        System.out.println(DATE_FORMAT.format(new Date()) + " - [ERROR]: " + message);
+            System.out.println(DATE_FORMAT.format(new Date()) + " - [ERROR]: " + message);
+        }
+        
+        if(ex != null && RuntimeContext.getInstance().logStackTrace()) {
+            System.out.println(DATE_FORMAT.format(new Date()) + " - [ERROR]: Stack trace: " + getStackTrace(ex) );
         }
     }
+
 
 
     /**
@@ -109,7 +114,7 @@ public class MyDiary {
                 UIManager.setLookAndFeel(UIManager.getSystemLookAndFeelClassName());
             } 
             catch (ClassNotFoundException | IllegalAccessException | InstantiationException | UnsupportedLookAndFeelException ex) {
-                logError("Error applying L&F: " + ex.toString());
+                logError("Error applying L&F: " + ex.toString(), ex);
             }
         }
         SwingUtilities.updateComponentTreeUI(df);

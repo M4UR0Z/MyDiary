@@ -3,7 +3,6 @@ package it.mz.mydiary.gui;
 import it.mz.mydiary.MyDiary;
 import it.mz.mydiary.RuntimeContext;
 import java.awt.Dimension;
-import java.awt.Point;
 import java.util.Properties;
 import javax.swing.JOptionPane;
 
@@ -187,7 +186,7 @@ public class OptionsDialog extends javax.swing.JDialog {
         Properties props = RuntimeContext.getInstance().currentProps();
             props.put("app.cleanDBOnStart", (chkCleanDbOnStartup.isSelected() ? "1": "0") );
             props.put("app.laf", (String) cmbLaf.getSelectedItem() );
-            props.put("app.logLevel", (String) cmbLogLevel.getSelectedItem() );
+            props.put("app.log.level", (String) cmbLogLevel.getSelectedItem() );
             props.put("app.watch", (chkShowWatch.isSelected() ? "1": "0") );
             props.put("app.frame.width", tfFrameWidth.getText() );
             props.put("app.frame.height", tfFrameHeight.getText() );
@@ -252,12 +251,15 @@ public class OptionsDialog extends javax.swing.JDialog {
         chkCleanDbOnStartup.setSelected( RuntimeContext.getInstance().onStartCleanEmptyRecords() );
         chkShowWatch.setSelected( RuntimeContext.getInstance().showWatch() );
 
-        cmbLaf.setSelectedItem( RuntimeContext.getInstance().getLookAndFeel());
+        cmbLaf.setSelectedItem( RuntimeContext.getInstance().getLookAndFeel() );
+        cmbLogLevel.setSelectedItem(RuntimeContext.getInstance().getLogLevel() );
     }
+
     
-    
+    /**
+     * Performs few finalizations
+     */
     private void postInit() {
-        Point parentLocation = getParent().getLocation();
         Dimension parentSize = getParent().getSize();
         
         int x = (int) (parentSize.getWidth()  - getWidth() ) /2;

@@ -39,8 +39,8 @@ public class DigitalWatch extends JLabel implements Runnable {
 
                 printTime();
             }
-        } catch (InterruptedException e) {
-            MyDiary.logError("Error occurred in DigitalSwatch: " + e.getMessage());
+        } catch (InterruptedException ex) {
+            MyDiary.logError("Error occurred in DigitalSwatch: " + ex.getMessage(), ex);
         }
     }
 
@@ -49,6 +49,7 @@ public class DigitalWatch extends JLabel implements Runnable {
         Thread.sleep(1000);
 
     }
+
 
     /**
      * Test purpose only

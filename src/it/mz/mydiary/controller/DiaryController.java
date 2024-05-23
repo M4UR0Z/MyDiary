@@ -19,6 +19,7 @@ public class DiaryController implements java.awt.event.ActionListener, MouseList
 
     private DiaryFrame diaryGui;
     private OptionsDialog optionsGui;
+    private TrayController trayCtrl;
     private H2DiaryDAO dao;
     
     public DiaryController() {
@@ -47,7 +48,12 @@ public class DiaryController implements java.awt.event.ActionListener, MouseList
                 optionsGui.setVisible(true);
                 break;
 
+            case "TRAY_SHOW":
+                diaryGui.setVisible(true);
+                break;
+
             case "EXIT":
+            case "TRAY_CLOSE":
                 if(diaryGui.exitRequest()) {
                     _exit();
                 }
@@ -71,11 +77,19 @@ public class DiaryController implements java.awt.event.ActionListener, MouseList
     public boolean setup(DiaryFrame gui) throws Exception {
         this.diaryGui = gui;
         dao = new H2DiaryDAO();
+        if(!dao.verifyDb()) {
+            dao.initDb();
+        }
+
         optionsGui = new OptionsDialog(diaryGui, true);
-        
+        trayCtrl = new TrayController(this);
+
         diaryGui.setSize( diaryGui.getFrameDimensionProperties() );
         diaryGui.setViewDailyRecord( dao.getTodayAndYesterday() );
         diaryGui.updateView();
+        
+        trayCtrl.setupSystemTray();
+        
         return true;
     }
 
@@ -103,7 +117,7 @@ public class DiaryController implements java.awt.event.ActionListener, MouseList
             diaryGui.setSearchResult(results);
         } 
         catch (java.sql.SQLException ex) {
-            MyDiary.logError("Error occurred in DiaryController: " + ex.getMessage());
+            MyDiary.logError("Error (SQL) occurred in DiaryController: " + ex.getMessage(), ex);
         }
     }
 
@@ -126,8 +140,8 @@ public class DiaryController implements java.awt.event.ActionListener, MouseList
                 dao.update(displayed.get(1));
             }
 
-        } catch (java.sql.SQLException ex) {
-            MyDiary.logError("Error occurred in DiaryController: " + ex.getMessage());
+        } catch (java.sql.SQLException sqlEx) {
+            MyDiary.logError("Error (SQL) occurred in DiaryController: " + sqlEx.getMessage(), sqlEx);
         }
     }
 
@@ -150,7 +164,7 @@ public class DiaryController implements java.awt.event.ActionListener, MouseList
         }
         catch(Exception ex) {
             diaryGui.showError( ex.getMessage() );
-            MyDiary.logError("Error occurred in DiaryController: " + ex.getMessage() + ". Details:\n" + MyDiary.getStackTrace(ex));
+            MyDiary.logError("Error occurred in DiaryController: " + ex.getMessage(), ex);
         }
     }
     
@@ -196,15 +210,16 @@ public class DiaryController implements java.awt.event.ActionListener, MouseList
             }
         }
         catch(java.sql.SQLException _sqlEx) {
-            MyDiary.logError("SQL Error occurred while querying db: " + _sqlEx.getMessage() + ". Details:\n" + MyDiary.getStackTrace(_sqlEx) );
+            MyDiary.logError("SQL Error occurred while querying db: " + _sqlEx.getMessage(), _sqlEx);
             diaryGui.showError("SQL Error occurred: " + _sqlEx.getMessage()) ;
         }
         catch(Exception _ex) {
-            MyDiary.logError("Error occurred: " + _ex.getMessage() + ". Details:\n" + MyDiary.getStackTrace(_ex));
+            MyDiary.logError("Error occurred: " + _ex.getMessage() , _ex);
             diaryGui.showError("Error occurred: " + _ex.getMessage() );
         }
     }
 
+    
     @Override
     public void mousePressed(MouseEvent e) {}
 

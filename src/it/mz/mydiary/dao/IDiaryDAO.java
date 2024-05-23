@@ -6,9 +6,10 @@ import java.sql.SQLException;
 import java.util.List;
 
 /**
- * The only reason to define a DAO interface, is give to you the opportunity using a different dbase, if you want.
- * @author  EZIGGIMES
- * @version 202404.01
+ * The only reason to define a DAO interface for a such simple application <br>
+ * is to give you the ability to use other dbases, if you want.
+ * @author  M4UR0Z
+ * @version 202405.01
  */
 public interface IDiaryDAO {
     static final String NEWLINE = System.getProperty("line.separator");
@@ -18,6 +19,20 @@ public interface IDiaryDAO {
     static final String COLUMN_NOTE_TEXT     = "NOTE_TEXT";
     static final String COLUMN_LAST_UPDATE   = "LAST_UPDATE";
 
+    /**
+     * Method should check if database is inited or not (example: DAILYNOTE table exists).
+     * @return
+     * @throws SQLException 
+     */
+    public boolean verifyDb() throws SQLException;
+
+
+    /**
+     * This method should init the database (e.g. creating needed table(s) is they don't exist)
+     * @throws SQLException 
+     */
+    public void initDb() throws SQLException;
+    
     /**
      * Inserts a new row in table <code>DAILYNOTE</code>
      * @param record
