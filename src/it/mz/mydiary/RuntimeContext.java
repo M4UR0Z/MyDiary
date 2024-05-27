@@ -71,7 +71,13 @@ public class RuntimeContext {
 
    
     public boolean onStartCleanEmptyRecords() {
-        String prop = appPropertiesProperties.getProperty("app.cleanDBOnStart");
+        String prop = appPropertiesProperties.getProperty("app.db.cleanOnStart");
+        return evaluateBoolean(prop);
+    }
+
+
+    public boolean onExitBackupDB() {
+        String prop = appPropertiesProperties.getProperty("app.db.backupOnExit");
         return evaluateBoolean(prop);
     }
 
@@ -179,15 +185,17 @@ public class RuntimeContext {
      * Overrides the current properties with these embedded factory values
      */
     public void defaults() {
+        appPropertiesProperties.put("app.db.backupOnExit", "1");
+        appPropertiesProperties.put("app.db.cleanOnStart", "1");
+        appPropertiesProperties.put("app.db.pwd", "czNjcjN0IGYwZw");
         appPropertiesProperties.put("app.db.url", "jdbc:h2:file:./data/mydiary;CIPHER=FOG");
         appPropertiesProperties.put("app.db.username", "sa");
-        appPropertiesProperties.put("app.db.pwd", "czNjcjN0IGYwZw");
-        appPropertiesProperties.put("app.cleanDBOnStart", "true");
-        appPropertiesProperties.put("app.laf", "Windows");
-        appPropertiesProperties.put("app.log.level", "INFO");
-        appPropertiesProperties.put("app.watch", "1");
         appPropertiesProperties.put("app.frame.width", "1200");
         appPropertiesProperties.put("app.frame.height", "800");
+        appPropertiesProperties.put("app.laf", "Windows");
+        appPropertiesProperties.put("app.log.level", "INFO");
+        appPropertiesProperties.put("app.log.stacktrace", "1");
+        appPropertiesProperties.put("app.watch", "1");
     }
 
 

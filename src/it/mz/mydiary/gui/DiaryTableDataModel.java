@@ -1,7 +1,7 @@
 package it.mz.mydiary.gui;
 
+import it.mz.mydiary.MyDiary;
 import it.mz.mydiary.dto.DailyRecord;
-import java.text.SimpleDateFormat;
 import java.util.List;
 import javax.swing.table.AbstractTableModel;
 
@@ -10,8 +10,6 @@ import javax.swing.table.AbstractTableModel;
  * @version 20240508.1
  */
 public class DiaryTableDataModel extends AbstractTableModel {
-
-    private static final SimpleDateFormat SDF = new SimpleDateFormat("yyyy-MM-dd");
 
     private static final String[] COLUMNS_NAMES = {"ID", "CREATION DATE", "NOTE TEXT"};
     private List<DailyRecord> dataModel;
@@ -79,7 +77,7 @@ public class DiaryTableDataModel extends AbstractTableModel {
                 return  String.valueOf( row.getId() );
                 
             case 1:
-                return SDF.format( row.getCreationDate() );
+                return MyDiary.SMART_DF.format( row.getCreationDate() );
                 
             case 2:
                 String fulltext = row.getNoteText();

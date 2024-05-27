@@ -10,7 +10,10 @@ import it.mz.mydiary.gui.OptionsDialog;
 import java.awt.event.ActionEvent;
 import java.awt.event.MouseEvent;
 import java.awt.event.MouseListener;
+import java.io.FileInputStream;
+import java.io.IOException;
 import java.util.List;
+import java.util.zip.ZipInputStream;
 
 /**
  * @author  M4UR0Z
@@ -183,8 +186,24 @@ public class DiaryController implements java.awt.event.ActionListener, MouseList
         MyDiary.logInfo("Exiting...");
         diaryGui.setVisible(false);
         diaryGui.dispose();
-
+        
+        if(RuntimeContext.getInstance().onExitBackupDB()) {
+            try {
+                BackupController.doBackup();
+            }
+            catch(IOException ioEx) {
+                MyDiary.logWarn("Error occurred while attempt to backup database: " + ioEx.getMessage());
+            }
+        }
         System.exit(0);
+    }
+
+    
+    /**
+     * Performs Database backup by zippig db folder
+     */
+    private void _doBackup() throws IOException {
+        ZipInputStream zIn = new ZipInputStream(new FileInputStream("data/mydiary.mv.db"));
     }
 
     

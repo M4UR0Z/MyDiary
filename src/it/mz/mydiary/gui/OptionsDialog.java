@@ -45,8 +45,12 @@ public class OptionsDialog extends javax.swing.JDialog {
         optionsPanel = new javax.swing.JPanel();
         labCleanDb = new javax.swing.JLabel();
         chkCleanDbOnStartup = new javax.swing.JCheckBox();
+        labBackupDb = new javax.swing.JLabel();
+        chkBackupDb = new javax.swing.JCheckBox();
         labShowWatch = new javax.swing.JLabel();
         chkShowWatch = new javax.swing.JCheckBox();
+        labLogStacktrace = new javax.swing.JLabel();
+        chkLogStackTrace = new javax.swing.JCheckBox();
         labLaf = new javax.swing.JLabel();
         cmbLaf = new javax.swing.JComboBox<>();
         labLogLevel = new javax.swing.JLabel();
@@ -62,25 +66,36 @@ public class OptionsDialog extends javax.swing.JDialog {
         btClose = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
-        setMaximumSize(new java.awt.Dimension(400, 240));
-        setMinimumSize(new java.awt.Dimension(400, 240));
+        setMaximumSize(null);
+        setMinimumSize(new java.awt.Dimension(400, 260));
         setName("OptionDialog"); // NOI18N
-        setPreferredSize(new java.awt.Dimension(400, 240));
-        setSize(new java.awt.Dimension(400, 240));
+        setSize(new java.awt.Dimension(400, 280));
 
         optionsPanel.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Options", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Tahoma", 1, 12))); // NOI18N
-        optionsPanel.setPreferredSize(new java.awt.Dimension(700, 520));
-        optionsPanel.setLayout(new java.awt.GridLayout(6, 2, 0, 5));
+        optionsPanel.setMaximumSize(new java.awt.Dimension(270, 270));
+        optionsPanel.setMinimumSize(new java.awt.Dimension(270, 270));
+        optionsPanel.setPreferredSize(null);
+        optionsPanel.setLayout(new java.awt.GridLayout(8, 2, 0, 5));
 
         labCleanDb.setFont(new java.awt.Font("Tahoma", 0, 14)); // NOI18N
         labCleanDb.setText("Clean db on start-up");
         optionsPanel.add(labCleanDb);
         optionsPanel.add(chkCleanDbOnStartup);
 
+        labBackupDb.setFont(new java.awt.Font("Tahoma", 0, 14)); // NOI18N
+        labBackupDb.setText("Backup db on exit");
+        optionsPanel.add(labBackupDb);
+        optionsPanel.add(chkBackupDb);
+
         labShowWatch.setFont(new java.awt.Font("Tahoma", 0, 14)); // NOI18N
         labShowWatch.setText("Show watch");
         optionsPanel.add(labShowWatch);
         optionsPanel.add(chkShowWatch);
+
+        labLogStacktrace.setFont(new java.awt.Font("Tahoma", 0, 14)); // NOI18N
+        labLogStacktrace.setText("Log stack trace");
+        optionsPanel.add(labLogStacktrace);
+        optionsPanel.add(chkLogStackTrace);
 
         labLaf.setFont(new java.awt.Font("Tahoma", 0, 14)); // NOI18N
         labLaf.setText("Look and Feel");
@@ -173,23 +188,28 @@ public class OptionsDialog extends javax.swing.JDialog {
         updateGuiWithProperties();
     }//GEN-LAST:event_btDefaultsActionPerformed
 
+    
     private void btCloseActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btCloseActionPerformed
         setVisible(false);
     }//GEN-LAST:event_btCloseActionPerformed
 
+    
     private void btReloadCurrentActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btReloadCurrentActionPerformed
         _reloadProperties();
         updateGuiWithProperties();
     }//GEN-LAST:event_btReloadCurrentActionPerformed
 
+    
     private void btSaveActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btSaveActionPerformed
         Properties props = RuntimeContext.getInstance().currentProps();
-            props.put("app.cleanDBOnStart", (chkCleanDbOnStartup.isSelected() ? "1": "0") );
-            props.put("app.laf", (String) cmbLaf.getSelectedItem() );
-            props.put("app.log.level", (String) cmbLogLevel.getSelectedItem() );
-            props.put("app.watch", (chkShowWatch.isSelected() ? "1": "0") );
+            props.put("app.db.backupOnExit", (chkBackupDb.isSelected() ? "1" :"0") );
+            props.put("app.db.cleanOnStart", (chkCleanDbOnStartup.isSelected() ? "1" :"0") );
             props.put("app.frame.width", tfFrameWidth.getText() );
             props.put("app.frame.height", tfFrameHeight.getText() );
+            props.put("app.laf", (String) cmbLaf.getSelectedItem() );
+            props.put("app.log.level", (String) cmbLogLevel.getSelectedItem() );
+            props.put("app.log.stacktrace", (chkLogStackTrace.isSelected() ? "1" :"0") );
+            props.put("app.watch", (chkShowWatch.isSelected() ? "1" :"0") );
             
             RuntimeContext.getInstance().saveProperties(props);
 
@@ -197,21 +217,26 @@ public class OptionsDialog extends javax.swing.JDialog {
     }//GEN-LAST:event_btSaveActionPerformed
 
 
+
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btClose;
     private javax.swing.JButton btDefaults;
     private javax.swing.JButton btReloadCurrent;
     private javax.swing.JButton btSave;
+    private javax.swing.JCheckBox chkBackupDb;
     private javax.swing.JCheckBox chkCleanDbOnStartup;
+    private javax.swing.JCheckBox chkLogStackTrace;
     private javax.swing.JCheckBox chkShowWatch;
     private javax.swing.JComboBox<String> cmbLaf;
     private javax.swing.JComboBox<String> cmbLogLevel;
     private javax.swing.JPanel jPanel2;
+    private javax.swing.JLabel labBackupDb;
     private javax.swing.JLabel labCleanDb;
     private javax.swing.JLabel labFrameH;
     private javax.swing.JLabel labFrameW;
     private javax.swing.JLabel labLaf;
     private javax.swing.JLabel labLogLevel;
+    private javax.swing.JLabel labLogStacktrace;
     private javax.swing.JLabel labShowWatch;
     private javax.swing.JPanel optionsPanel;
     private javax.swing.JTextField tfFrameHeight;
@@ -249,6 +274,8 @@ public class OptionsDialog extends javax.swing.JDialog {
         tfFrameHeight.setText( String.valueOf(RuntimeContext.getInstance().getFrameHeight()) );
 
         chkCleanDbOnStartup.setSelected( RuntimeContext.getInstance().onStartCleanEmptyRecords() );
+        chkBackupDb.setSelected( RuntimeContext.getInstance().onExitBackupDB() );
+        chkLogStackTrace.setSelected( RuntimeContext.getInstance().logStackTrace() );
         chkShowWatch.setSelected( RuntimeContext.getInstance().showWatch() );
 
         cmbLaf.setSelectedItem( RuntimeContext.getInstance().getLookAndFeel() );
