@@ -24,7 +24,6 @@ public class MyDiary {
     public static final SimpleDateFormat DATE_FORMAT = new SimpleDateFormat("dd/MM/yyyy HH:mm");
     public static final SimpleDateFormat SMART_DF = new SimpleDateFormat("yyyy-MM-dd");
 
-
     /**
      * @param args the command line arguments
      */
@@ -47,7 +46,8 @@ public class MyDiary {
             controller.cleanDb();
             
             logInfo(MyDiary.VERSION + " ready.");
-        } catch (Exception _ex) {
+        }
+        catch (Exception _ex) {
             if (df != null) {
                 df.showError(_ex.getMessage());
             }
@@ -55,6 +55,7 @@ public class MyDiary {
         }
     }
 
+    
     public static final void logDebug(String message) {
         if(RuntimeContext.getInstance().getLogLevel() <= RuntimeContext.DEBUG_LEVEL) {
             System.out.println(DATE_FORMAT.format(new Date()) + " - [DEBUG]: " + message);
@@ -122,5 +123,5 @@ public class MyDiary {
         SwingUtilities.updateComponentTreeUI(df);
     }
 
-    
+   
 }

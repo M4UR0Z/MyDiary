@@ -32,7 +32,7 @@ public class TrayController {
                 Image diaryIcon = ImageIO.read(new ByteArrayInputStream(IconRepository.trayIcon));
 
                 PopupMenu popup = new PopupMenu();
-                popup.setFont(new java.awt.Font("Tahoma", 1, 11));
+                //popup.setFont(new java.awt.Font("Tahoma", 1, 11));
                 
 
                 MenuItem titleItem = new MenuItem("MyDiary 1.0");
@@ -42,7 +42,7 @@ public class TrayController {
                 MenuItem defaultItem = new MenuItem("Show MyDiary");
                     defaultItem.setActionCommand("TRAY_SHOW");
                     defaultItem.addActionListener(diaryController);
-                    defaultItem.setFont(new java.awt.Font("Tahoma", 0, 11));
+                    defaultItem.setFont(new java.awt.Font("Verdana", 0, 11));
 
                 MenuItem exitItem = new MenuItem("Close MyDiary");
                     exitItem.setActionCommand("TRAY_CLOSE");
@@ -61,10 +61,12 @@ public class TrayController {
                 tray.add(trayIcon);
 
                 MyDiary.logInfo("TrayController ready.");
-            } else {
+            } 
+            else {
                 MyDiary.logWarn("System tray is not supported");
             }
-        } catch (IOException | AWTException ex) {
+        } 
+        catch (IOException | AWTException ex) {
             MyDiary.logError("Error occurred while set-up Traybar: " + ex.getMessage(), ex);
         }
     }

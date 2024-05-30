@@ -10,24 +10,22 @@ import it.mz.mydiary.gui.OptionsDialog;
 import java.awt.event.ActionEvent;
 import java.awt.event.MouseEvent;
 import java.awt.event.MouseListener;
-import java.io.FileInputStream;
+import java.io.File;
 import java.io.IOException;
+import java.io.PrintStream;
 import java.util.List;
-import java.util.zip.ZipInputStream;
 
 /**
  * @author  M4UR0Z
+ * @version 1.0 - 202405
  */
 public class DiaryController implements java.awt.event.ActionListener, MouseListener {
 
     private DiaryFrame diaryGui;
     private OptionsDialog optionsGui;
-    private TrayController trayCtrl;
     private H2DiaryDAO dao;
-    
-    public DiaryController() {
-    }
-    
+    private PrintStream consoleRedirect;
+
     
     @Override
     public void actionPerformed(ActionEvent e) {
@@ -79,13 +77,17 @@ public class DiaryController implements java.awt.event.ActionListener, MouseList
      */
     public boolean setup(DiaryFrame gui) throws Exception {
         this.diaryGui = gui;
+        if(RuntimeContext.getInstance().isLogRedirected()) {
+            _redirectConsole();
+        }
+
         dao = new H2DiaryDAO();
         if(!dao.verifyDb()) {
             dao.initDb();
         }
 
         optionsGui = new OptionsDialog(diaryGui, true);
-        trayCtrl = new TrayController(this);
+        TrayController trayCtrl = new TrayController(this);
 
         diaryGui.setSize( diaryGui.getFrameDimensionProperties() );
         diaryGui.setViewDailyRecord( dao.getTodayAndYesterday() );
@@ -97,6 +99,12 @@ public class DiaryController implements java.awt.event.ActionListener, MouseList
     }
 
     
+    /**
+     * Cleans the db by deleting empty records. <br>
+     * A record is empty if its note_txt is null or zero-length.
+     * @return
+     * @throws Exception 
+     */
     public int cleanDb() throws Exception {
         int rowCleaned = 0;
         if (RuntimeContext.getInstance().onStartCleanEmptyRecords()) {
@@ -195,23 +203,34 @@ public class DiaryController implements java.awt.event.ActionListener, MouseList
                 MyDiary.logWarn("Error occurred while attempt to backup database: " + ioEx.getMessage());
             }
         }
+        
+        if(consoleRedirect != null) {
+            consoleRedirect.flush();
+            consoleRedirect.close();
+        }
+        
         System.exit(0);
     }
 
     
     /**
-     * Performs Database backup by zippig db folder
+     * If the related property is enabled, this method redirects console to a file named 'mydiary.log'
+     * @throws IOException 
      */
-    private void _doBackup() throws IOException {
-        ZipInputStream zIn = new ZipInputStream(new FileInputStream("data/mydiary.mv.db"));
+    private void _redirectConsole() throws IOException {
+        File logPath = new File("log", "mydiary.log");
+        if(!logPath.getParentFile().exists()) {
+            logPath.getParentFile().mkdir();
+        }
+        consoleRedirect = new PrintStream(logPath);
+        System.setOut(consoleRedirect);
+        System.setErr(consoleRedirect);
     }
-
     
 
     /* ########################################################################################## */
     /* ##    These methods manage the user selection in result table created by Search Dialog   ## */
     /* ########################################################################################## */
-    
     @Override
     public void mouseClicked(MouseEvent e) {
         if(e.getClickCount() < 2) {

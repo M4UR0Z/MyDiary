@@ -32,7 +32,8 @@ public class OptionsDialog extends javax.swing.JDialog {
         }
         super.setVisible(visible);
     }
-    
+
+
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -51,6 +52,8 @@ public class OptionsDialog extends javax.swing.JDialog {
         chkShowWatch = new javax.swing.JCheckBox();
         labLogStacktrace = new javax.swing.JLabel();
         chkLogStackTrace = new javax.swing.JCheckBox();
+        labLogToFile = new javax.swing.JLabel();
+        chkLogToFile = new javax.swing.JCheckBox();
         labLaf = new javax.swing.JLabel();
         cmbLaf = new javax.swing.JComboBox<>();
         labLogLevel = new javax.swing.JLabel();
@@ -67,24 +70,30 @@ public class OptionsDialog extends javax.swing.JDialog {
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setMaximumSize(null);
-        setMinimumSize(new java.awt.Dimension(400, 260));
+        setMinimumSize(new java.awt.Dimension(420, 320));
         setName("OptionDialog"); // NOI18N
-        setSize(new java.awt.Dimension(400, 280));
+        setPreferredSize(new java.awt.Dimension(420, 320));
+        setSize(new java.awt.Dimension(420, 300));
 
         optionsPanel.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Options", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Tahoma", 1, 12))); // NOI18N
         optionsPanel.setMaximumSize(new java.awt.Dimension(270, 270));
         optionsPanel.setMinimumSize(new java.awt.Dimension(270, 270));
-        optionsPanel.setPreferredSize(null);
-        optionsPanel.setLayout(new java.awt.GridLayout(8, 2, 0, 5));
+        optionsPanel.setLayout(new java.awt.GridLayout(9, 2, 0, 5));
 
         labCleanDb.setFont(new java.awt.Font("Tahoma", 0, 14)); // NOI18N
         labCleanDb.setText("Clean db on start-up");
+        labCleanDb.setToolTipText("On starting application, empty records will be deleted.");
         optionsPanel.add(labCleanDb);
+
+        chkCleanDbOnStartup.setToolTipText("On starting application, empty records will be deleted.");
         optionsPanel.add(chkCleanDbOnStartup);
 
         labBackupDb.setFont(new java.awt.Font("Tahoma", 0, 14)); // NOI18N
         labBackupDb.setText("Backup db on exit");
+        labBackupDb.setToolTipText("On exit,  a copy of db files are zipped and moved to backup folder");
         optionsPanel.add(labBackupDb);
+
+        chkBackupDb.setToolTipText("On exit,  a copy of db files are zipped and moved to backup folder");
         optionsPanel.add(chkBackupDb);
 
         labShowWatch.setFont(new java.awt.Font("Tahoma", 0, 14)); // NOI18N
@@ -94,8 +103,19 @@ public class OptionsDialog extends javax.swing.JDialog {
 
         labLogStacktrace.setFont(new java.awt.Font("Tahoma", 0, 14)); // NOI18N
         labLogStacktrace.setText("Log stack trace");
+        labLogStacktrace.setToolTipText("Adds stack trace in log message, when an error occurs");
         optionsPanel.add(labLogStacktrace);
+
+        chkLogStackTrace.setToolTipText("Adds stack trace in log message, when an error occurs");
         optionsPanel.add(chkLogStackTrace);
+
+        labLogToFile.setFont(new java.awt.Font("Tahoma", 0, 14)); // NOI18N
+        labLogToFile.setText("Log to file");
+        labLogToFile.setToolTipText("Redirect console log to a file (mydiary.log)");
+        optionsPanel.add(labLogToFile);
+
+        chkLogToFile.setToolTipText("Redirect console log to a file (mydiary.log)");
+        optionsPanel.add(chkLogToFile);
 
         labLaf.setFont(new java.awt.Font("Tahoma", 0, 14)); // NOI18N
         labLaf.setText("Look and Feel");
@@ -226,6 +246,7 @@ public class OptionsDialog extends javax.swing.JDialog {
     private javax.swing.JCheckBox chkBackupDb;
     private javax.swing.JCheckBox chkCleanDbOnStartup;
     private javax.swing.JCheckBox chkLogStackTrace;
+    private javax.swing.JCheckBox chkLogToFile;
     private javax.swing.JCheckBox chkShowWatch;
     private javax.swing.JComboBox<String> cmbLaf;
     private javax.swing.JComboBox<String> cmbLogLevel;
@@ -237,6 +258,7 @@ public class OptionsDialog extends javax.swing.JDialog {
     private javax.swing.JLabel labLaf;
     private javax.swing.JLabel labLogLevel;
     private javax.swing.JLabel labLogStacktrace;
+    private javax.swing.JLabel labLogToFile;
     private javax.swing.JLabel labShowWatch;
     private javax.swing.JPanel optionsPanel;
     private javax.swing.JTextField tfFrameHeight;
@@ -275,11 +297,14 @@ public class OptionsDialog extends javax.swing.JDialog {
 
         chkCleanDbOnStartup.setSelected( RuntimeContext.getInstance().onStartCleanEmptyRecords() );
         chkBackupDb.setSelected( RuntimeContext.getInstance().onExitBackupDB() );
+        
         chkLogStackTrace.setSelected( RuntimeContext.getInstance().logStackTrace() );
+        chkLogToFile.setSelected( RuntimeContext.getInstance().isLogRedirected() );
+        cmbLogLevel.setSelectedItem(RuntimeContext.getInstance().getLogLevel() );
+        
         chkShowWatch.setSelected( RuntimeContext.getInstance().showWatch() );
 
         cmbLaf.setSelectedItem( RuntimeContext.getInstance().getLookAndFeel() );
-        cmbLogLevel.setSelectedItem(RuntimeContext.getInstance().getLogLevel() );
     }
 
     

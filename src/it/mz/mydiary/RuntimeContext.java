@@ -10,7 +10,7 @@ import java.util.Properties;
 
 /**
  * @author M4UR0Z
- * @version 202404.02 (Bill Pugh implemetation removed)
+ * @version 202405.01 (Bill Pugh implemetation removed)
  */
 public class RuntimeContext {
 
@@ -94,6 +94,11 @@ public class RuntimeContext {
     }
 
 
+    public boolean isLogRedirected() {
+        String prop = appPropertiesProperties.getProperty("app.log.redirectToFile");
+        return evaluateBoolean(prop);
+    }
+    
     public int getFrameWidth() {
         try {
             String guiWidth = appPropertiesProperties.getProperty("app.frame.width");
@@ -195,6 +200,7 @@ public class RuntimeContext {
         appPropertiesProperties.put("app.laf", "Windows");
         appPropertiesProperties.put("app.log.level", "INFO");
         appPropertiesProperties.put("app.log.stacktrace", "1");
+        appPropertiesProperties.put("app.log.redirectToFile", "1");
         appPropertiesProperties.put("app.watch", "1");
     }
 

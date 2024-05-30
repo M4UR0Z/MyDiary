@@ -77,15 +77,6 @@ public interface IDiaryDAO {
 
 
     /**
-     * Returns the record identified by provided <code>id<code>
-     * @param id    The record pKey
-     * @return
-     * @throws SQLException 
-     */
-    public DailyRecord getById(String id) throws SQLException;
-    
-
-    /**
      * Returns the records identified by provided <code>id<code>
      * @return
      * @throws SQLException 
