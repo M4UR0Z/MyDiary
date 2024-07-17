@@ -22,7 +22,7 @@ import java.util.List;
  */
 public class H2DiaryDAO implements IDiaryDAO {
     
-    private static final SimpleDateFormat SDF = new SimpleDateFormat("yyyy-MM-dd");
+    private final SimpleDateFormat SDF = new SimpleDateFormat("yyyy-MM-dd");
     
     private static final String INSERT = "INSERT INTO PUBLIC.DAILYNOTE(CREATION_DATE, NOTE_TEXT, LAST_UPDATE) VALUES (?, ?, CURRENT_DATE)";
     private static final String UPDATE = "UPDATE PUBLIC.DAILYNOTE SET NOTE_TEXT = ?, LAST_UPDATE = CURRENT_DATE WHERE ID = ?";
@@ -88,23 +88,22 @@ public class H2DiaryDAO implements IDiaryDAO {
 
     /**
      * Creates a new record and returns the row just created within a new {@link DailyRecord}
-     * @param record
+     * @param aRecord
      * @return
      * @throws SQLException 
      */
     @Override
-    public DailyRecord insert(DailyRecord record) throws SQLException  {
+    public DailyRecord insert(DailyRecord aRecord) throws SQLException  {
         MyDiary.logDebug("Inserting new record ...");
         int rowsAffected;
         try (PreparedStatement ps = conn.prepareStatement(INSERT)) {
-            ps.setDate(1, toSqlDate( record.getCreationDate() ));
-            ps.setString(2, record.getNoteText());
+            ps.setDate(1, toSqlDate( aRecord.getCreationDate() ));
+            ps.setString(2, aRecord.getNoteText());
             rowsAffected = ps.executeUpdate();
         }
 
         if(rowsAffected == 1) {
-            DailyRecord newRec = getLastRecord();
-            return newRec;
+            return getLastRecord();
         }
         
         return null;
@@ -113,24 +112,25 @@ public class H2DiaryDAO implements IDiaryDAO {
 
     /**
      * Updates a records
-     * @param record
+     * @param aRecord
      * @return
      * @throws SQLException 
      */
     @Override
-    public DailyRecord update(DailyRecord record) throws SQLException  {
-        MyDiary.logDebug("Updating record with ID: " + record.getId() );
-        PreparedStatement ps = conn.prepareStatement(UPDATE);
-            ps.setString(1, record.getNoteText());
-            ps.setInt(2,  record.getId());
+    public DailyRecord update(DailyRecord aRecord) throws SQLException  {
+        MyDiary.logDebug("Updating record with ID: " + aRecord.getId() );
+        int rowsAffected;
+
+        try (PreparedStatement ps = conn.prepareStatement(UPDATE)) {
+
+            ps.setString(1, aRecord.getNoteText());
+            ps.setInt(2,  aRecord.getId());
         
-        int rowsAffected = ps.executeUpdate();
-        
-        ps.close();
+            rowsAffected = ps.executeUpdate();
+        }
 
         if(rowsAffected == 1) {
-            DailyRecord newRec = getLastRecord();
-            return newRec;
+            return getLastRecord();
         }
         
         return null;
@@ -140,15 +140,15 @@ public class H2DiaryDAO implements IDiaryDAO {
     /**
      * Deletes a records. <br>
      * Currently never used. Present just for standard DAO contract.
-     * @param record
+     * @param aRecord
      * @return
      * @throws SQLException 
      */
     @Override
-    public int delete(DailyRecord record) throws SQLException  {
+    public int delete(DailyRecord aRecord) throws SQLException  {
         int rowsAffected;
         try (PreparedStatement ps = conn.prepareStatement(DELETE)) {
-            ps.setInt(1, record.getId() );
+            ps.setInt(1, aRecord.getId() );
 
             MyDiary.logDebug("Executing: " + DELETE );
             rowsAffected = ps.executeUpdate();
@@ -167,10 +167,10 @@ public class H2DiaryDAO implements IDiaryDAO {
     public int clean() throws SQLException  {
         MyDiary.logDebug("Querying for cleaning ...");
         int rowsAffected;
-        Statement st = conn.createStatement();
-
-        MyDiary.logDebug("Executing: " + CLEAN );
-        rowsAffected = st.executeUpdate(CLEAN);
+        try (Statement st = conn.createStatement()) {
+            MyDiary.logDebug("Executing: " + CLEAN );
+            rowsAffected = st.executeUpdate(CLEAN);
+        }
 
         return rowsAffected;
     }
@@ -185,13 +185,13 @@ public class H2DiaryDAO implements IDiaryDAO {
     public DailyRecord getLastRecord() throws SQLException {
         MyDiary.logDebug("Querying for last record inserted...");
 
-        DailyRecord record;
+        DailyRecord lastRecord;
         try (Statement st = conn.createStatement()) {
             MyDiary.logDebug("Executing: " + SELECT_LAST );
             ResultSet cursor = st.executeQuery(SELECT_LAST);
-            record = fetchSingleRow(cursor, null);
+            lastRecord = fetchSingleRow(cursor, null);
         }
-        return record;
+        return lastRecord;
     }
 
 
@@ -218,7 +218,6 @@ public class H2DiaryDAO implements IDiaryDAO {
         }
         cursor.close();
         
-        //ps = conn.prepareStatement(SELECT_BY_DAY);
         creationDate = toSqlDate(records.get(1).getCreationDate());
         ps.setDate(1, creationDate);
         cursor = ps.executeQuery();
@@ -245,23 +244,23 @@ public class H2DiaryDAO implements IDiaryDAO {
     @Override
     public List<DailyRecord> getByDay(DailyRecord input) throws SQLException {
         
-        List<DailyRecord> records = new ArrayList<>();
-        PreparedStatement ps = conn.prepareStatement(SELECT_BY_DAY);
-
-        ps.setDate(1, toSqlDate( input.getCreationDate() ));
-        ResultSet cursor = ps.executeQuery();
+        List<DailyRecord> recordsList = new ArrayList<>();
+        try (PreparedStatement ps = conn.prepareStatement(SELECT_BY_DAY)) 
+        {
+            ps.setDate(1, toSqlDate( input.getCreationDate() ));
+            ResultSet cursor = ps.executeQuery();
+            
+            DailyRecord aRecord = fetchSingleRow(cursor, input);
+            recordsList.add(aRecord);
+            
+            DailyRecord previous = aRecord.previous();
+            ps.setDate(1, toSqlDate( previous.getCreationDate() ));
+            cursor = ps.executeQuery();
+            previous = fetchSingleRow(cursor, previous);
+            recordsList.add(previous);
+        }
         
-        DailyRecord record = fetchSingleRow(cursor, input);
-        records.add(record);
-
-        DailyRecord previous = record.previous();
-        ps.setDate(1, toSqlDate( previous.getCreationDate() ));
-        cursor = ps.executeQuery();
-        previous = fetchSingleRow(cursor, previous);
-        records.add(previous);
-        
-        ps.close();
-        return records;
+        return recordsList;
     }
 
      
@@ -302,16 +301,17 @@ public class H2DiaryDAO implements IDiaryDAO {
                                                   .append(SDF.format(searchData.getCreationDateTo()) )
                                                   .append("'");
         }
-        Statement st = conn.createStatement(ResultSet.TYPE_SCROLL_INSENSITIVE, ResultSet.CONCUR_READ_ONLY);
-        String queryStr = query.toString();
-
-        MyDiary.logDebug("Executing query: \n" + queryStr);
-        ResultSet cursor = st.executeQuery(queryStr);
         
-        List<DailyRecord> records = fetchRows(cursor);
-        st.close();
+        List<DailyRecord> recordsList;
+        try(Statement st = conn.createStatement(ResultSet.TYPE_SCROLL_INSENSITIVE, ResultSet.CONCUR_READ_ONLY) ) {
+            String queryStr = query.toString();
 
-        return records;
+            MyDiary.logDebug("Executing query: \n" + queryStr);
+            ResultSet cursor = st.executeQuery(queryStr);
+        
+            recordsList = fetchRows(cursor);
+        }
+        return recordsList;
     }
 
     
@@ -334,7 +334,7 @@ public class H2DiaryDAO implements IDiaryDAO {
         String url = RuntimeContext.getInstance().getDbUrl();
         String usr = RuntimeContext.getInstance().getDbUsername();
         String pwd = RuntimeContext.getInstance().getDbPassword();
-        
+
         MyDiary.logDebug("Connecting to H2 Database...");
         conn = DriverManager.getConnection(url, usr, pwd);
         MyDiary.logInfo("Connected to " + url);
@@ -351,25 +351,25 @@ public class H2DiaryDAO implements IDiaryDAO {
      * @return
      * @throws SQLException 
      */
-    private DailyRecord fetchSingleRow(ResultSet cursor, DailyRecord record)  throws SQLException {
+    private DailyRecord fetchSingleRow(ResultSet cursor, DailyRecord aRecord)  throws SQLException {
         if( cursor.isClosed() ) {
             throw new IllegalStateException("fetchSingleRow(): ResultSet is already closed.");
         }
         
-        if(record == null) {
-            record = new DailyRecord();
+        if(aRecord == null) {
+            aRecord = new DailyRecord();
         }
         
         if(cursor.next()) {
-            record.setId( cursor.getInt(COLUMN_ID) );
-            record.setCreationDate( cursor.getDate(COLUMN_CREATION_DATE) );
-            record.setNoteText( cursor.getString(COLUMN_NOTE_TEXT) );
-            record.setLastUpdate( cursor.getDate(COLUMN_LAST_UPDATE) ) ;
+            aRecord.setId( cursor.getInt(COLUMN_ID) );
+            aRecord.setCreationDate( cursor.getDate(COLUMN_CREATION_DATE) );
+            aRecord.setNoteText( cursor.getString(COLUMN_NOTE_TEXT) );
+            aRecord.setLastUpdate( cursor.getDate(COLUMN_LAST_UPDATE) ) ;
             
-            record.setNewRecord(false);
+            aRecord.setNewRecord(false);
         }
                
-        return record;
+        return aRecord;
     }
     
 
@@ -391,14 +391,14 @@ public class H2DiaryDAO implements IDiaryDAO {
         
         cursor.beforeFirst();
         while(cursor.next()) {
-            DailyRecord record = new DailyRecord();
-                record.setId( cursor.getInt(COLUMN_ID) );
-                record.setCreationDate( cursor.getDate(COLUMN_CREATION_DATE) );
-                record.setNoteText( cursor.getString(COLUMN_NOTE_TEXT) );
-                record.setLastUpdate( cursor.getDate(COLUMN_LAST_UPDATE) ) ;
-                record.setNewRecord(false);
+            DailyRecord aRecord = new DailyRecord();
+                aRecord.setId( cursor.getInt(COLUMN_ID) );
+                aRecord.setCreationDate( cursor.getDate(COLUMN_CREATION_DATE) );
+                aRecord.setNoteText( cursor.getString(COLUMN_NOTE_TEXT) );
+                aRecord.setLastUpdate( cursor.getDate(COLUMN_LAST_UPDATE) ) ;
+                aRecord.setNewRecord(false);
                 
-            recordList.add(record);
+            recordList.add(aRecord);
         }
                
         return recordList;

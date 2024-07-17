@@ -9,114 +9,124 @@ import it.mz.mydiary.gui.clock.DigitalWatch;
 import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.Font;
+import java.awt.GridLayout;
+import java.awt.event.ActionEvent;
+import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
 import java.text.SimpleDateFormat;
 import java.util.Date;
 import java.util.List;
+import javax.swing.BorderFactory;
+import javax.swing.JDialog;
+import javax.swing.JLabel;
 import javax.swing.JOptionPane;
+import javax.swing.JPasswordField;
 import javax.swing.SwingUtilities;
 import org.jdatepicker.AbstractDateModel;
 
 /**
- * @author  M4UR0Z
+ * @author M4UR0Z
  * @version 202405.01
  */
 public class DiaryFrame extends javax.swing.JFrame implements KeyListener {
 
     private final SimpleDateFormat dayFormatter = new SimpleDateFormat("dd");
     private final SimpleDateFormat monthFormatter = new SimpleDateFormat("E, MMMM");
-    
-    public static boolean CONTENT_UPDATED = false;
+
+    public  static volatile boolean CONTENT_UPDATED = false;
 
     private List<DailyRecord> records;
 
-    private final DiaryController guiListener; 
-    
+    private final DiaryController guiListener;
+
     /**
      * Creates the main frame for MyDiary
-     * @param version   The software version, passed from main class   {@link MyDiary}
+     *
+     * @param version The software version, passed from main class
+     * {@link MyDiary}
      * @param showWatch Shows watch (bottom, right corner) or hides it
-     * @param uiListener 
+     * @param uiListener
      */
     @SuppressWarnings("LeakingThisInConstructor")
     public DiaryFrame(String version, DiaryController uiListener, boolean showWatch) {
         this.guiListener = uiListener;
         initComponents();
         postInit(showWatch);
-        setTitle(version);    
+        setTitle(version);
     }
-
 
     /**
      * Reads and returns the dimension to be set to main JFrame object
-     * @return 
+     *
+     * @return
      */
     public Dimension getFrameDimensionProperties() {
         int w = RuntimeContext.getInstance().getFrameWidth();
         int h = RuntimeContext.getInstance().getFrameHeight();
-        
+
         return new Dimension(w, h);
     }
-    
-    
+
     /**
      * Returns the selected day in DatePanel
-     * @return 
+     *
+     * @return
      */
     public java.util.Calendar getSelectedDay() {
-        return (java.util.Calendar) calendarPanel.getModel().getValue();    
+        return (java.util.Calendar) calendarPanel.getModel().getValue();
     }
-
 
     /**
      * Returns the selected record clicked in Search dialog, if any
-     * @return 
+     *
+     * @return
      */
     public DailyRecord getSelectedRecordInSearchDialog() {
-        if(resultsTable.getSelectedRow() != -1) {
+        if (resultsTable.getSelectedRow() != -1) {
             int selected = resultsTable.getSelectedRow();
-            
+
             DiaryTableDataModel model = (DiaryTableDataModel) resultsTable.getModel();
             return model.getRowAt(selected);
         }
-        
+
         return null;
     }
 
-    
     /**
-     * Returns the 2 DailyRecords currently displayed - if any -  in the note panel
-     * @return 
+     * Returns the 2 DailyRecords currently displayed - if any - in the note
+     * panel
+     *
+     * @return
      */
     public List<DailyRecord> getViewDailyRecord() {
         return records;
     }
-    
-    
+
     /**
-     * Sets the 2 DailyRecords currently displayed - if any -  in the note panel
+     * Sets the 2 DailyRecords currently displayed - if any - in the note panel
+     *
      * @param recordsToDisplay
      */
     public void setViewDailyRecord(List<DailyRecord> recordsToDisplay) {
         records = recordsToDisplay;
     }
 
-
     /**
-     * Sets the 2 DailyRecords currently displayed - if any -  in the note panel
+     * Sets the 2 DailyRecords currently displayed - if any - in the note panel
+     *
      * @param newDate
      */
     public void setDateForCalendarPanel(java.util.Date newDate) {
         java.util.Calendar newCal = java.util.Calendar.getInstance();
         newCal.setTime(newDate);
-        
-        ( (AbstractDateModel) calendarPanel.getModel() ).setValue(newCal);
+
+        ((AbstractDateModel) calendarPanel.getModel()).setValue(newCal);
     }
 
-    
     /**
      * Sets the DailyRecords found by search button
+     *
      * @param records
      */
     public void setSearchResult(List<DailyRecord> records) {
@@ -126,29 +136,27 @@ public class DiaryFrame extends javax.swing.JFrame implements KeyListener {
         resultsTable.repaint();
     }
 
-    
     /**
-     * Sets the 2 DailyRecords currently displayed - if any -  in the note panel
+     * Sets the 2 DailyRecords currently displayed - if any - in the note panel
      */
     public void updateView() {
-        todayPanel.setDay( dayFormatter.format( records.get(0).getCreationDate() ));
-        todayPanel.setMonth( monthFormatter.format( records.get(0).getCreationDate() ));
+        todayPanel.setDay(dayFormatter.format(records.get(0).getCreationDate()));
+        todayPanel.setMonth(monthFormatter.format(records.get(0).getCreationDate()));
         todayPanel.setNote(records.get(0).getNoteText());
 
-        yestardayPanel.setDay( dayFormatter.format( records.get(1).getCreationDate() ));
-        yestardayPanel.setMonth( monthFormatter.format( records.get(1).getCreationDate() ));
+        yestardayPanel.setDay(dayFormatter.format(records.get(1).getCreationDate()));
+        yestardayPanel.setMonth(monthFormatter.format(records.get(1).getCreationDate()));
         yestardayPanel.setNote(records.get(1).getNoteText());
     }
 
-    
     /**
-     * Updates current {@link DailyRecord} (today and yesterday) with the current note text
+     * Updates current {@link DailyRecord} (today and yesterday) with the
+     * current note text
      */
     public void updateData() {
         records.get(0).setNoteText(todayPanel.getNote());
         records.get(1).setNoteText(yestardayPanel.getNote());
     }
-
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -431,7 +439,7 @@ public class DiaryFrame extends javax.swing.JFrame implements KeyListener {
     }//GEN-LAST:event_btSearchActionPerformed
 
     private void tfSearchKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_tfSearchKeyPressed
-        if(evt.getKeyCode() == KeyEvent.VK_ENTER) {
+        if (evt.getKeyCode() == KeyEvent.VK_ENTER) {
             btDoSearch.doClick();
         }
     }//GEN-LAST:event_tfSearchKeyPressed
@@ -478,50 +486,51 @@ public class DiaryFrame extends javax.swing.JFrame implements KeyListener {
     private it.mz.mydiary.gui.DayPanel yestardayPanel;
     // End of variables declaration//GEN-END:variables
 
-
     /**
-     * Writes a msg in status texfield (lower left corner); after 1.5 secs the tf is automatically cleared.
-     * @param msg 
+     * Writes a msg in status texfield (lower left corner); after 1.5 secs the
+     * tf is automatically cleared.
+     *
+     * @param msg
      */
     public void status(String msg) {
         tfStatus.setText(msg);
         SwingUtilities.invokeLater(() -> {
             try {
                 Thread.sleep(1500);
+            } catch (InterruptedException ex) {
             }
-            catch(Exception ex){}
             tfStatus.setText("");
         });
     }
 
-
     /**
-     * Returns an instance of {@link SearchDTO}, containing the values to be used for querying the dbsae.
-     * @return 
+     * Returns an instance of {@link SearchDTO}, containing the values to be
+     * used for querying the dbsae.
+     *
+     * @return
      */
     public SearchDTO getSearchFormData() {
-        
+
         SearchDTO searchDto = new SearchDTO();
-            searchDto.setNoteText( tfSearch.getText() );
-            searchDto.setMatchWord(chkMatchWord.isSelected());
+        searchDto.setNoteText(tfSearch.getText());
+        searchDto.setMatchWord(chkMatchWord.isSelected());
 
-            if( datePickerFrom.getModel().getValue() != null ) {
-                Date from = ( (java.util.Calendar) datePickerFrom.getModel().getValue() ).getTime();
-                searchDto.setCreationDateFrom(from);
-            }
+        if (datePickerFrom.getModel().getValue() != null) {
+            Date from = ((java.util.Calendar) datePickerFrom.getModel().getValue()).getTime();
+            searchDto.setCreationDateFrom(from);
+        }
 
-            if( datePickerTo.getModel().getValue() != null ) {
-                Date from = ( (java.util.Calendar) datePickerTo.getModel().getValue() ).getTime();
-                searchDto.setCreationDateTo(from);
-            }
-        
+        if (datePickerTo.getModel().getValue() != null) {
+            Date from = ((java.util.Calendar) datePickerTo.getModel().getValue()).getTime();
+            searchDto.setCreationDateTo(from);
+        }
+
         return searchDto;
     }
 
-    
     /**
      * Yes/No dialogs for close app.
-     * 
+     *
      * @return If user pressed YES
      */
     public boolean exitRequest() {
@@ -529,74 +538,109 @@ public class DiaryFrame extends javax.swing.JFrame implements KeyListener {
         return response == JOptionPane.YES_OPTION;
     }
 
-
     public void showError(String msg) {
-        JOptionPane.showMessageDialog(this, "<html><body>" + 
-                                                "Error occurred:" +
-                                                "<br>"+ 
-                                                  "<b>" + 
-                                                  msg + 
-                                                  "</b>"+
-                                                "</body></html>",
-                                      "Error", 
-                                      JOptionPane.ERROR_MESSAGE);
+        JOptionPane.showMessageDialog(this, "<html><body>"
+            + "Error occurred:"
+            + "<br>"
+            + "<b>"
+            + msg
+            + "</b>"
+            + "</body></html>",
+            "Error",
+            JOptionPane.ERROR_MESSAGE);
     }
 
-    
     /**
      * Shows a tipycal info message dialog
-     * @param msg 
+     *
+     * @param msg
      */
     public void showMessage(String msg) {
-        JOptionPane.showMessageDialog(this, 
-                                            msg,
-                                            "Info", 
-                                        JOptionPane.INFORMATION_MESSAGE);
+        JOptionPane.showMessageDialog(this,
+            msg,
+            "Info",
+            JOptionPane.INFORMATION_MESSAGE);
     }
-
 
     @Override
     public void keyTyped(KeyEvent e) {
-        CONTENT_UPDATED = true;        
+        CONTENT_UPDATED = true;
     }
 
     @Override
-    public void keyPressed(KeyEvent e) {
-    }
+    public void keyPressed(KeyEvent e) { }
 
     @Override
     public void keyReleased(KeyEvent e) {
+        if(e.isControlDown() && e.getKeyCode() == KeyEvent.VK_S ) {
+            CONTENT_UPDATED = false;
+            ActionEvent saveEvt = new ActionEvent(btSave, ActionEvent.ACTION_PERFORMED, "SAVE");
+            guiListener.actionPerformed(saveEvt);
+        }
     }
 
 
     private void _showInfoDialog() {
-        JOptionPane.showMessageDialog(this, "<html><body>" + 
-                                                "<br><b>" + this.getTitle() + "</b>" +
-                                                "<br> by M4UR0Z, Rome - IT" +
-                                                "<hr>" +
-                                                "<br> Powered by: <b>H2 Database</b> 2.2.224" +
-                                                "<br> Icons: <a href=\"https://www.iconsdb.com/\"><b>www.iconsdb.com/</b><a/>" +
-                                            "</body></html>");
+        JOptionPane.showMessageDialog(this, "<html><body>"
+            + "<br><b>" + this.getTitle() + "</b>"
+            + "<br> by M4UR0Z, Rome - IT"
+            + "<hr>"
+            + "<br> Powered by: <b>H2 Database</b> 2.2.224"
+            + "<br> Icons: <a href=\"https://www.iconsdb.com/\"><b>www.iconsdb.com/</b><a/>"
+            + "</body></html>");
     }
 
     private void postInit(boolean showWatch) {
-        if(showWatch) {
-            southPanel.add(new DigitalWatch()) ;
+        if (showWatch) {
+            southPanel.add(new DigitalWatch());
         }
         calendarPanel.setDoubleClickAction(false); //--> Issues are yet present in mouse management
         todayPanel.setKeyListener(this);
         yestardayPanel.setKeyListener(this);
 
         resultsTable.getTableHeader().setForeground(Color.BLUE.darker());
-        resultsTable.getTableHeader().setFont( new Font("tahoma", Font.BOLD, 11) );
+        resultsTable.getTableHeader().setFont(new Font("tahoma", Font.BOLD, 11));
 
         resultsTable.getColumnModel().getColumn(1).setMinWidth(90);
         resultsTable.getColumnModel().getColumn(2).setMinWidth(400);
-        
+
         resultsTable.setToolTipText("Double click on row to load result in diary");
 
         int x = getSize().width - (searchDialog.getWidth() / 2);
 
         searchDialog.setLocation(x, 40);
+    }
+
+    
+    public static String askForDBPassword() {
+        JDialog pwdDialog = new JDialog();
+        pwdDialog.setModal(true);
+        pwdDialog.setTitle("DB Password");
+        
+        JPasswordField passwordField = new JPasswordField();
+        
+        JLabel label = new JLabel("Input db password, then press ENTER.");
+        label.setFont(new java.awt.Font("Tahoma", Font.BOLD, 12));
+
+        pwdDialog.getContentPane().setLayout(new GridLayout(2, 1));
+        passwordField.setBorder(BorderFactory.createLineBorder(Color.blue));
+        passwordField.setMinimumSize(new Dimension(100, 25));
+
+        passwordField.setMaximumSize(new Dimension(250, 25));
+        passwordField.addKeyListener(new KeyAdapter() {
+            @Override
+            public void keyPressed(KeyEvent e) {
+                if (e.getKeyCode() == KeyEvent.VK_ENTER) {
+                    pwdDialog.dispose();
+                }
+            }
+        });
+        pwdDialog.add(label); // line 18
+        pwdDialog.add(passwordField);
+        pwdDialog.setSize(250, 80);
+        pwdDialog.setLocationRelativeTo(null);
+        pwdDialog.setVisible(true);
+
+        return new String(passwordField.getPassword());
     }
 }

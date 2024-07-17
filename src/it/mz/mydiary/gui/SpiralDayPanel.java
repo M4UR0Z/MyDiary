@@ -49,13 +49,14 @@ public class SpiralDayPanel extends javax.swing.JPanel {
         taDayText.setFont(new java.awt.Font("Verdana", 0, 14)); // NOI18N
         taDayText.setRows(20);
         taDayText.setTabSize(4);
+        taDayText.setToolTipText("CTRL-S to save");
         jScrollPane1.setViewportView(taDayText);
 
         add(jScrollPane1, java.awt.BorderLayout.CENTER);
 
         labSpirale.setIcon(new javax.swing.ImageIcon(getClass().getResource("/icons/spirale.jpg")));
     
-        add(labSpirale, java.awt.BorderLayout.LINE_START);
+		add(labSpirale, java.awt.BorderLayout.LINE_START);
     }// </editor-fold>//GEN-END:initComponents
 
 

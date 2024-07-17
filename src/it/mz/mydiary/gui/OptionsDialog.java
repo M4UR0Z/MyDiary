@@ -297,13 +297,10 @@ public class OptionsDialog extends javax.swing.JDialog {
 
         chkCleanDbOnStartup.setSelected( RuntimeContext.getInstance().onStartCleanEmptyRecords() );
         chkBackupDb.setSelected( RuntimeContext.getInstance().onExitBackupDB() );
-        
         chkLogStackTrace.setSelected( RuntimeContext.getInstance().logStackTrace() );
         chkLogToFile.setSelected( RuntimeContext.getInstance().isLogRedirected() );
-        cmbLogLevel.setSelectedItem(RuntimeContext.getInstance().getLogLevel() );
-        
+        cmbLogLevel.setSelectedItem(RuntimeContext.getInstance().getLogLevelName() );
         chkShowWatch.setSelected( RuntimeContext.getInstance().showWatch() );
-
         cmbLaf.setSelectedItem( RuntimeContext.getInstance().getLookAndFeel() );
     }
 

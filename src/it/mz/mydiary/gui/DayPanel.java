@@ -37,6 +37,7 @@ public class DayPanel extends javax.swing.JPanel {
         taDayText.setFont(new java.awt.Font("Verdana", 0, 14)); // NOI18N
         taDayText.setRows(20);
         taDayText.setTabSize(4);
+        taDayText.setToolTipText("Press CTRL-S to save");
         jScrollPane1.setViewportView(taDayText);
 
         add(jScrollPane1, java.awt.BorderLayout.CENTER);

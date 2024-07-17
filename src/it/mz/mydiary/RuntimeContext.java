@@ -1,5 +1,6 @@
 package it.mz.mydiary;
 
+import it.mz.mydiary.gui.DiaryFrame;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
@@ -27,7 +28,7 @@ public class RuntimeContext {
 
     private final Properties appPropertiesProperties;
 
-    private String propLevel = "INFO"; // Assume INFO as default
+    private String logLevelName = "INFO"; // Assume INFO as default
 
     private final Map<String, String> LAF = new HashMap<>(10);
 
@@ -54,7 +55,14 @@ public class RuntimeContext {
     }
 
     public String getDbPassword() {
-        return new String(Base64.getDecoder().decode(appPropertiesProperties.getProperty("app.db.pwd")));
+        String pwd =  appPropertiesProperties.getProperty("app.db.pwd");
+        if(pwd == null || pwd.length() == 0) {
+            pwd = _requirePwd();
+            return pwd;
+        }
+        else {
+            return new String(Base64.getDecoder().decode(pwd));
+        }
     }
 
     public String getDbUsername() {
@@ -125,7 +133,7 @@ public class RuntimeContext {
     
     public int getLogLevel() {
         int logLevel;
-        switch (propLevel) {
+        switch (logLevelName) {
             case "ERROR":
                 logLevel = ERROR_LEVEL;
                 break;
@@ -146,6 +154,10 @@ public class RuntimeContext {
         return logLevel;
     }
 
+    
+    public String getLogLevelName() {
+        return logLevelName;
+    }
     
     /**
      * Returns the concrete class name identified by provided logical name defined in properties
@@ -231,7 +243,7 @@ public class RuntimeContext {
             }
 
             // This property needs to be read immediately
-            propLevel = appPropertiesProperties.getProperty("app.log.level");
+            logLevelName = appPropertiesProperties.getProperty("app.log.level");
         } 
         catch (IOException ioEx) {
             MyDiary.logError("Cannot load app properties: " + ioEx.toString(), ioEx);
@@ -249,6 +261,12 @@ public class RuntimeContext {
             || value.equalsIgnoreCase("1");        
     }
 
+    
+    private String _requirePwd() {
+        return DiaryFrame.askForDBPassword();
+    }
+    
     /* Bill Pugh Singleton Implementation; may be useless in a standalone context */
     // static class ContextInstance {...}
+
 }

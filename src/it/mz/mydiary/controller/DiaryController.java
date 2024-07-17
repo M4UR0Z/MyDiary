@@ -39,6 +39,7 @@ public class DiaryController implements java.awt.event.ActionListener, MouseList
             case "SAVE":
                 _doSave();
                 diaryGui.status("SAVED");
+                DiaryFrame.CONTENT_UPDATED = false;
                 break;
 
             case "DO_SEARCH":
