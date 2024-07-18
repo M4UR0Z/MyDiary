@@ -74,6 +74,7 @@ public class H2DiaryDAO implements IDiaryDAO {
                             " LAST_UPDATE DATE DEFAULT CURRENT_DATE,\n" +
                             " CONSTRAINT DAILYNOTE_PK PRIMARY KEY (ID)\n" +
                             ") ";
+        
         String comment = "COMMENT ON COLUMN PUBLIC.DAILYNOTE.ID IS 'PRIMARY KEY' ";
 
         try (Statement stat = conn.createStatement()) {

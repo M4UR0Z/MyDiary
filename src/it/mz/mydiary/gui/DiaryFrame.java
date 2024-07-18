@@ -573,7 +573,6 @@ public class DiaryFrame extends javax.swing.JFrame implements KeyListener {
     @Override
     public void keyReleased(KeyEvent e) {
         if(e.isControlDown() && e.getKeyCode() == KeyEvent.VK_S ) {
-            CONTENT_UPDATED = false;
             ActionEvent saveEvt = new ActionEvent(btSave, ActionEvent.ACTION_PERFORMED, "SAVE");
             guiListener.actionPerformed(saveEvt);
         }
