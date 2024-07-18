@@ -104,7 +104,8 @@ public class H2DiaryDAO implements IDiaryDAO {
         }
 
         if(rowsAffected == 1) {
-            return getLastRecord();
+            aRecord = getLastRecord();
+            return aRecord;
         }
         
         return null;
