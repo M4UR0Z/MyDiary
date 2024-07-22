@@ -54,6 +54,10 @@ public class DiaryController implements java.awt.event.ActionListener, MouseList
                 diaryGui.setVisible(true);
                 break;
 
+            case "ON_TRAY":
+                diaryGui.setVisible(false);
+                break;
+
             case "EXIT":
             case "TRAY_CLOSE":
                 if(diaryGui.exitRequest()) {

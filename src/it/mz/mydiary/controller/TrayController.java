@@ -18,6 +18,7 @@ import javax.imageio.ImageIO;
 public class TrayController {
 
     private final DiaryController diaryController;
+    private final java.awt.Font defaultTrayFont = new java.awt.Font("Verdana", 0, 11);
 
     public TrayController(DiaryController dc) {
         diaryController = dc;
@@ -32,26 +33,31 @@ public class TrayController {
                 Image diaryIcon = ImageIO.read(new ByteArrayInputStream(IconRepository.trayIcon));
 
                 PopupMenu popup = new PopupMenu();
-                //popup.setFont(new java.awt.Font("Tahoma", 1, 11));
-                
-
+             
                 MenuItem titleItem = new MenuItem("MyDiary 1.0");
                     titleItem.setEnabled(false);
-                    titleItem.setFont(new java.awt.Font("Tahoma", 1, 11));
+                    titleItem.setFont(new java.awt.Font("Verdana", 1, 11));
                     
                 MenuItem defaultItem = new MenuItem("Show MyDiary");
                     defaultItem.setActionCommand("TRAY_SHOW");
                     defaultItem.addActionListener(diaryController);
-                    defaultItem.setFont(new java.awt.Font("Verdana", 0, 11));
+                    defaultItem.setFont(defaultTrayFont);
+
+                MenuItem trayItem = new MenuItem("Tray MyDiary");
+                    trayItem.setActionCommand("ON_TRAY");
+                    trayItem.addActionListener(diaryController);
+                    trayItem.setFont(defaultTrayFont);
 
                 MenuItem exitItem = new MenuItem("Close MyDiary");
                     exitItem.setActionCommand("TRAY_CLOSE");
                     exitItem.addActionListener(diaryController);
-                    exitItem.setFont(new java.awt.Font("Tahoma", 0, 11));
+                    exitItem.setFont(defaultTrayFont.deriveFont(1));
 
                 popup.add(titleItem);
                 popup.addSeparator();
                 popup.add(defaultItem);
+                popup.add(trayItem);
+                popup.addSeparator();
                 popup.add(exitItem);
 
                 TrayIcon trayIcon = new TrayIcon(diaryIcon, "MyDiary", popup);
