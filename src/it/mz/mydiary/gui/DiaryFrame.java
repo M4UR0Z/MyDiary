@@ -15,6 +15,7 @@ import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
 import java.text.SimpleDateFormat;
+import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 import javax.swing.BorderFactory;
@@ -136,6 +137,18 @@ public class DiaryFrame extends javax.swing.JFrame implements KeyListener {
         resultsTable.repaint();
     }
 
+
+    /**
+     * Cleans the search form
+     */
+    public void clearSearchResult() {
+        tfSearch.setText("");
+        datePickerFrom.getModel().setValue(null);
+        datePickerTo.getModel().setValue(null);
+        setSearchResult(new ArrayList<>(0));
+    }
+
+    
     /**
      * Sets the 2 DailyRecords currently displayed - if any - in the note panel
      */
@@ -168,21 +181,25 @@ public class DiaryFrame extends javax.swing.JFrame implements KeyListener {
     private void initComponents() {
 
         searchDialog = new javax.swing.JDialog();
-        jPanel2 = new javax.swing.JPanel();
+        searchInputPanel = new javax.swing.JPanel();
         filler3 = new javax.swing.Box.Filler(new java.awt.Dimension(0, 0), new java.awt.Dimension(0, 10), new java.awt.Dimension(0, 32767));
-        jPanel1 = new javax.swing.JPanel();
+        textToFindPanel = new javax.swing.JPanel();
         labTextToFind1 = new javax.swing.JLabel();
         tfSearch = new javax.swing.JTextField();
         chkMatchWord = new javax.swing.JCheckBox();
         filler1 = new javax.swing.Box.Filler(new java.awt.Dimension(0, 0), new java.awt.Dimension(0, 20), new java.awt.Dimension(0, 32767));
-        jPanel3 = new javax.swing.JPanel();
+        dateRangeSearchPanel = new javax.swing.JPanel();
         datePanel = new javax.swing.JPanel();
         labSearchFrom = new javax.swing.JLabel();
         labSearchTo = new javax.swing.JLabel();
         datePickerFrom = new org.jdatepicker.JDatePicker();
         datePickerTo = new org.jdatepicker.JDatePicker();
+        searchCmdPanel = new javax.swing.JPanel();
         btDoSearch = new javax.swing.JButton();
         btDoSearch.addActionListener(guiListener);
+        searchBtFiller = new javax.swing.Box.Filler(new java.awt.Dimension(0, 0), new java.awt.Dimension(0, 10), new java.awt.Dimension(0, 32767));
+        btClearSearch = new javax.swing.JButton();
+        btClearSearch.addActionListener(guiListener);
         tableScrollPane = new javax.swing.JScrollPane();
         resultsTable = new javax.swing.JTable();
         resultsTable.addMouseListener(guiListener);
@@ -217,16 +234,16 @@ public class DiaryFrame extends javax.swing.JFrame implements KeyListener {
         searchDialog.setMinimumSize(new java.awt.Dimension(580, 450));
         searchDialog.setName("Search"); // NOI18N
 
-        jPanel2.setLayout(new javax.swing.BoxLayout(jPanel2, javax.swing.BoxLayout.PAGE_AXIS));
-        jPanel2.add(filler3);
+        searchInputPanel.setLayout(new javax.swing.BoxLayout(searchInputPanel, javax.swing.BoxLayout.PAGE_AXIS));
+        searchInputPanel.add(filler3);
 
-        jPanel1.setRequestFocusEnabled(false);
-        jPanel1.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT));
+        textToFindPanel.setRequestFocusEnabled(false);
+        textToFindPanel.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT));
 
         labTextToFind1.setFont(new java.awt.Font("Tahoma", 0, 12)); // NOI18N
         labTextToFind1.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         labTextToFind1.setText("Text to find:  ");
-        jPanel1.add(labTextToFind1);
+        textToFindPanel.add(labTextToFind1);
 
         tfSearch.setColumns(30);
         tfSearch.setAutoscrolls(false);
@@ -236,7 +253,7 @@ public class DiaryFrame extends javax.swing.JFrame implements KeyListener {
                 tfSearchKeyPressed(evt);
             }
         });
-        jPanel1.add(tfSearch);
+        textToFindPanel.add(tfSearch);
 
         chkMatchWord.setFont(new java.awt.Font("Tahoma", 0, 12)); // NOI18N
         chkMatchWord.setText("Match  word");
@@ -245,12 +262,12 @@ public class DiaryFrame extends javax.swing.JFrame implements KeyListener {
         chkMatchWord.setHorizontalTextPosition(javax.swing.SwingConstants.LEFT);
         chkMatchWord.setIconTextGap(10);
         chkMatchWord.setMargin(new java.awt.Insets(2, 5, 2, 2));
-        jPanel1.add(chkMatchWord);
+        textToFindPanel.add(chkMatchWord);
 
-        jPanel2.add(jPanel1);
-        jPanel2.add(filler1);
+        searchInputPanel.add(textToFindPanel);
+        searchInputPanel.add(filler1);
 
-        jPanel3.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT));
+        dateRangeSearchPanel.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT));
 
         datePanel.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Creation date", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Tahoma", 1, 12))); // NOI18N
         datePanel.setPreferredSize(new java.awt.Dimension(475, 100));
@@ -264,17 +281,29 @@ public class DiaryFrame extends javax.swing.JFrame implements KeyListener {
         datePanel.add(datePickerFrom, new org.netbeans.lib.awtextra.AbsoluteConstraints(60, 20, 280, 29));
         datePanel.add(datePickerTo, new org.netbeans.lib.awtextra.AbsoluteConstraints(60, 70, 280, 29));
 
-        jPanel3.add(datePanel);
+        dateRangeSearchPanel.add(datePanel);
+
+        searchCmdPanel.setLayout(new javax.swing.BoxLayout(searchCmdPanel, javax.swing.BoxLayout.Y_AXIS));
 
         btDoSearch.setIcon(new javax.swing.ImageIcon(getClass().getResource("/icons/active-search-2-128.gif"))); // NOI18N
         btDoSearch.setActionCommand("DO_SEARCH");
         btDoSearch.setMargin(new java.awt.Insets(2, 2, 2, 2));
         btDoSearch.setMaximumSize(null);
-        jPanel3.add(btDoSearch);
+        searchCmdPanel.add(btDoSearch);
 
-        jPanel2.add(jPanel3);
+        searchBtFiller.setFocusable(false);
+        searchCmdPanel.add(searchBtFiller);
 
-        searchDialog.getContentPane().add(jPanel2, java.awt.BorderLayout.NORTH);
+        btClearSearch.setIcon(new javax.swing.ImageIcon(getClass().getResource("/icons/x-mark-24.png"))); // NOI18N
+        btClearSearch.setToolTipText("Clear search form");
+        btClearSearch.setActionCommand("CLEAR_SEARCH");
+        searchCmdPanel.add(btClearSearch);
+
+        dateRangeSearchPanel.add(searchCmdPanel);
+
+        searchInputPanel.add(dateRangeSearchPanel);
+
+        searchDialog.getContentPane().add(searchInputPanel, java.awt.BorderLayout.NORTH);
 
         tableScrollPane.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Results", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Tahoma", 1, 12))); // NOI18N
         tableScrollPane.setHorizontalScrollBarPolicy(javax.swing.ScrollPaneConstants.HORIZONTAL_SCROLLBAR_ALWAYS);
@@ -448,6 +477,7 @@ public class DiaryFrame extends javax.swing.JFrame implements KeyListener {
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JPanel MainDiaryPanel;
     private javax.swing.JButton btAbout;
+    private javax.swing.JButton btClearSearch;
     private javax.swing.JButton btDoSearch;
     private javax.swing.JButton btExit;
     private javax.swing.JButton btSave;
@@ -458,11 +488,9 @@ public class DiaryFrame extends javax.swing.JFrame implements KeyListener {
     private javax.swing.JPanel datePanel;
     private org.jdatepicker.JDatePicker datePickerFrom;
     private org.jdatepicker.JDatePicker datePickerTo;
+    private javax.swing.JPanel dateRangeSearchPanel;
     private javax.swing.Box.Filler filler1;
     private javax.swing.Box.Filler filler3;
-    private javax.swing.JPanel jPanel1;
-    private javax.swing.JPanel jPanel2;
-    private javax.swing.JPanel jPanel3;
     private javax.swing.JLabel labMiniLogo;
     private javax.swing.JLabel labSearchFrom;
     private javax.swing.JLabel labSearchTo;
@@ -471,7 +499,10 @@ public class DiaryFrame extends javax.swing.JFrame implements KeyListener {
     private javax.swing.Box.Filler northFiller;
     private javax.swing.JPanel northPanel;
     private javax.swing.JTable resultsTable;
+    private javax.swing.Box.Filler searchBtFiller;
+    private javax.swing.JPanel searchCmdPanel;
     private javax.swing.JDialog searchDialog;
+    private javax.swing.JPanel searchInputPanel;
     private javax.swing.JSeparator southButtonsSeparator;
     private javax.swing.JSeparator southButtonsSeparator1;
     private javax.swing.JSeparator southButtonsSeparator2;
@@ -480,6 +511,7 @@ public class DiaryFrame extends javax.swing.JFrame implements KeyListener {
     private javax.swing.JSeparator southWatchSeparator;
     private javax.swing.JSeparator statusSeparator;
     private javax.swing.JScrollPane tableScrollPane;
+    private javax.swing.JPanel textToFindPanel;
     private javax.swing.JTextField tfSearch;
     private javax.swing.JTextField tfStatus;
     private it.mz.mydiary.gui.SpiralDayPanel todayPanel;

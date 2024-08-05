@@ -46,6 +46,10 @@ public class DiaryController implements java.awt.event.ActionListener, MouseList
                 _doSearch();
                 break;
 
+            case "CLEAR_SEARCH":
+                _clearSearch();
+                break;
+
             case "Settings":
                 optionsGui.setVisible(true);
                 break;
@@ -118,7 +122,6 @@ public class DiaryController implements java.awt.event.ActionListener, MouseList
 
                 if (rowCleaned > 0) {
                     MyDiary.logInfo("Cleaning task has deleted [" + rowCleaned + "] empty records.");
-                    diaryGui.showMessage("Cleaning task has deleted [" + rowCleaned + "] empty records.");
                 }
             }
 
@@ -137,7 +140,11 @@ public class DiaryController implements java.awt.event.ActionListener, MouseList
         }
     }
 
+    private void _clearSearch() {
+        diaryGui.clearSearchResult();
+    }
 
+    
     private void _doSave() {
         if (DiaryFrame.CONTENT_UPDATED) {
             diaryGui.updateData();
@@ -145,22 +152,28 @@ public class DiaryController implements java.awt.event.ActionListener, MouseList
         List<DailyRecord> displayed = diaryGui.getViewDailyRecord();
         try {
             if (displayed.get(0).isNewRecord()) {
+                MyDiary.logDebug("Record[0] marked as 'new'; proceeding with INSERT..");
                 dao.insert(displayed.get(0));
-            } else {
+            }
+            else {
+                MyDiary.logDebug("Record[0] marked as 'NOT new'; proceeding with UPDATE..");
                 dao.update(displayed.get(0));
             }
 
             if (displayed.get(1).isNewRecord()) {
+                MyDiary.logDebug("Record[1] marked as 'new'; proceeding with INSERT..");
                 dao.insert(displayed.get(1));
-            } else {
+            }
+            else {
+                MyDiary.logDebug("Record[1] marked as 'NOT new'; proceeding with UPDATE..");
                 dao.update(displayed.get(1));
             }
 
-        } catch (java.sql.SQLException sqlEx) {
-            MyDiary.logError("Error (SQL) occurred in DiaryController: " + sqlEx.getMessage(), sqlEx);
+        } 
+        catch (java.sql.SQLException sqlEx) {
+            MyDiary.logError("Error (SQL) occurred in DiaryController._doSave(): " + sqlEx.getMessage(), sqlEx);
         }
     }
-
 
     
     @SuppressWarnings("UseSpecificCatch")
@@ -219,11 +232,15 @@ public class DiaryController implements java.awt.event.ActionListener, MouseList
 
     
     /**
-     * If the related property is enabled, this method redirects console to a file named 'mydiary.log'
+     * If the related property is enabled, this method redirects stdout and stderr to a file named 'mydiary_yyyy-mm-dd.log'
      * @throws IOException 
      */
     private void _redirectConsole() throws IOException {
-        File logPath = new File("log", "mydiary.log");
+        String fileName = "mydiary_" 
+                            + MyDiary.SMART_DF.format( new java.util.Date() ) 
+                            + ".log";
+
+        File logPath = new File("log", fileName);
         if(!logPath.getParentFile().exists()) {
             logPath.getParentFile().mkdir();
         }
@@ -234,7 +251,7 @@ public class DiaryController implements java.awt.event.ActionListener, MouseList
     
 
     /* ########################################################################################## */
-    /* ##    These methods manage the user selection in result table created by Search Dialog   ## */
+    /* ##   These methods manage the user selection in result table created by Search Dialog   ## */
     /* ########################################################################################## */
     @Override
     public void mouseClicked(MouseEvent e) {
@@ -264,14 +281,14 @@ public class DiaryController implements java.awt.event.ActionListener, MouseList
 
     
     @Override
-    public void mousePressed(MouseEvent e) {}
+    public void mousePressed(MouseEvent e) { /* NOT USED */ }
 
     @Override
-    public void mouseReleased(MouseEvent e) {}
+    public void mouseReleased(MouseEvent e) { /* NOT USED */ }
 
     @Override
-    public void mouseEntered(MouseEvent e) {}
+    public void mouseEntered(MouseEvent e) { /* NOT USED */ }
 
     @Override
-    public void mouseExited(MouseEvent e) {}
+    public void mouseExited(MouseEvent e) { /* NOT USED */ }
 }
