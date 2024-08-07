@@ -35,8 +35,6 @@ public class DiaryFrame extends javax.swing.JFrame implements KeyListener {
     private final SimpleDateFormat dayFormatter = new SimpleDateFormat("dd");
     private final SimpleDateFormat monthFormatter = new SimpleDateFormat("E, MMMM");
 
-    public  static volatile boolean CONTENT_UPDATED = false;
-
     private List<DailyRecord> records;
 
     private final DiaryController guiListener;
@@ -297,6 +295,7 @@ public class DiaryFrame extends javax.swing.JFrame implements KeyListener {
         btClearSearch.setIcon(new javax.swing.ImageIcon(getClass().getResource("/icons/x-mark-24.png"))); // NOI18N
         btClearSearch.setToolTipText("Clear search form");
         btClearSearch.setActionCommand("CLEAR_SEARCH");
+        btClearSearch.setMinimumSize(null);
         searchCmdPanel.add(btClearSearch);
 
         dateRangeSearchPanel.add(searchCmdPanel);
@@ -595,9 +594,7 @@ public class DiaryFrame extends javax.swing.JFrame implements KeyListener {
     }
 
     @Override
-    public void keyTyped(KeyEvent e) {
-        CONTENT_UPDATED = true;
-    }
+    public void keyTyped(KeyEvent e) { }
 
     @Override
     public void keyPressed(KeyEvent e) { }

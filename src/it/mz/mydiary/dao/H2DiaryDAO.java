@@ -68,11 +68,11 @@ public class H2DiaryDAO implements IDiaryDAO {
     @Override
     public void initDb() throws SQLException {
         String createDb = "CREATE TABLE PUBLIC.DAILYNOTE (\n" +
-                            " ID INTEGER NOT NULL AUTO_INCREMENT,\n" +
-                            " CREATION_DATE DATE DEFAULT CURRENT_DATE NOT NULL,\n" +
-                            " NOTE_TEXT CHARACTER VARYING(16000),\n" +
-                            " LAST_UPDATE DATE DEFAULT CURRENT_DATE,\n" +
-                            " CONSTRAINT DAILYNOTE_PK PRIMARY KEY (ID)\n" +
+                            " ID INTEGER    NOT NULL  AUTO_INCREMENT,\n" +
+                            " CREATION_DATE DATE      DEFAULT CURRENT_DATE NOT NULL,\n" +
+                            " NOTE_TEXT     CHARACTER VARYING(16000),\n" +
+                            " LAST_UPDATE   DATE      DEFAULT CURRENT_DATE,\n" +
+                            " CONSTRAINT    DAILYNOTE_PK PRIMARY KEY (ID)\n" +
                             ") ";
         
         String comment = "COMMENT ON COLUMN PUBLIC.DAILYNOTE.ID IS 'PRIMARY KEY' ";
@@ -105,7 +105,12 @@ public class H2DiaryDAO implements IDiaryDAO {
 
         if(rowsAffected == 1) {
             aRecord = getLastRecord();
+            MyDiary.logDebug("Last record retrieved with id: " + aRecord.getId() );
+
             return aRecord;
+        }
+        else {
+            MyDiary.logWarn("WARNING: insert returns 0 record affected!" );
         }
         
         return null;
@@ -134,7 +139,9 @@ public class H2DiaryDAO implements IDiaryDAO {
         if(rowsAffected == 1) {
             return getLastRecord();
         }
-        
+        else {
+            MyDiary.logWarn("WARNING: update returns 0 record affected!" );
+        }
         return null;
     }
     

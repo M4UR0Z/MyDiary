@@ -208,6 +208,9 @@
                         </Property>
                         <Property name="toolTipText" type="java.lang.String" value="Clear search form"/>
                         <Property name="actionCommand" type="java.lang.String" value="CLEAR_SEARCH"/>
+                        <Property name="minimumSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
+                          <Dimension value="null"/>
+                        </Property>
                       </Properties>
                       <AuxValues>
                         <AuxValue name="JavaCodeGenerator_CreateCodePost" type="java.lang.String" value="btClearSearch.addActionListener(guiListener);"/>

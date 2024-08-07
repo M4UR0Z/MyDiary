@@ -60,10 +60,10 @@ public class DiaryTableDataModel extends AbstractTableModel {
         return COLUMNS_NAMES[column];
     }
 
-            
+
     @Override
     public Object getValueAt(int rowIndex, int columnIndex) {
-        if(dataModel == null || dataModel.size() == 0)  {
+        if(dataModel == null || dataModel.isEmpty())  {
             return null;
         }
 

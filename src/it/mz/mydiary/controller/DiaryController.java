@@ -39,7 +39,6 @@ public class DiaryController implements java.awt.event.ActionListener, MouseList
             case "SAVE":
                 _doSave();
                 diaryGui.status("SAVED");
-                DiaryFrame.CONTENT_UPDATED = false;
                 break;
 
             case "DO_SEARCH":
@@ -146,9 +145,8 @@ public class DiaryController implements java.awt.event.ActionListener, MouseList
 
     
     private void _doSave() {
-        if (DiaryFrame.CONTENT_UPDATED) {
-            diaryGui.updateData();
-        }
+        diaryGui.updateData();
+        
         List<DailyRecord> displayed = diaryGui.getViewDailyRecord();
         try {
             if (displayed.get(0).isNewRecord()) {
