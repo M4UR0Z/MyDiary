@@ -180,12 +180,19 @@ public class DiaryController implements java.awt.event.ActionListener, MouseList
             // This occurs when 'clear' button is pressed on calendar panel
             return;
         }
+
+        // 2024.08.29 - patch:  to avoid data lost, auto save when user changes day AND text exists in diary panels.
+        if( diaryGui.userInputExist() ) {
+            _doSave();
+        }
+
         java.util.Date date = diaryGui.getSelectedDay().getTime();
         
         DailyRecord searchRecord = new DailyRecord().setCreationDate(date);
         
         try {
             List<DailyRecord> recList = dao.getByDay(searchRecord);
+            
             diaryGui.setViewDailyRecord(recList);
             diaryGui.updateView();
         }
@@ -195,7 +202,7 @@ public class DiaryController implements java.awt.event.ActionListener, MouseList
         }
     }
     
-
+    
     /**
      * Disposes gui, close db connection and all related app resources.
      */

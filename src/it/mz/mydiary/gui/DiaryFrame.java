@@ -146,6 +146,18 @@ public class DiaryFrame extends javax.swing.JFrame implements KeyListener {
         setSearchResult(new ArrayList<>(0));
     }
 
+
+    /**
+     * Returns <code>true</code> if today or yesterday panel contains user input text.
+     * @return 
+     */
+    public boolean userInputExist() {
+        return 
+            todayPanel.getNote() != null 
+            ||
+            yestardayPanel.getNote() != null;
+    }
+
     
     /**
      * Sets the 2 DailyRecords currently displayed - if any - in the note panel

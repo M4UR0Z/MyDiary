@@ -353,7 +353,7 @@ public class H2DiaryDAO implements IDiaryDAO {
   
     
     /**
-     * Fetchs a single record from provided ResultSet object and fills/updates provided record.<br>
+     * Fetchs data row from provided ResultSet object and fills/updates provided record.<br>
      * Passing <code>null</code> as <code>record</code> will create a new, empty {@link DailyRecord} object.
      * @param cursor
      * @param record
@@ -374,8 +374,9 @@ public class H2DiaryDAO implements IDiaryDAO {
             aRecord.setCreationDate( cursor.getDate(COLUMN_CREATION_DATE) );
             aRecord.setNoteText( cursor.getString(COLUMN_NOTE_TEXT) );
             aRecord.setLastUpdate( cursor.getDate(COLUMN_LAST_UPDATE) ) ;
-            
             aRecord.setNewRecord(false);
+
+            MyDiary.logDebug("Successfully fetched record with ID: " + aRecord.getId() );
         }
                
         return aRecord;
@@ -406,7 +407,9 @@ public class H2DiaryDAO implements IDiaryDAO {
                 aRecord.setNoteText( cursor.getString(COLUMN_NOTE_TEXT) );
                 aRecord.setLastUpdate( cursor.getDate(COLUMN_LAST_UPDATE) ) ;
                 aRecord.setNewRecord(false);
-                
+
+                MyDiary.logDebug("fetchRows(): extracted record with ID: " + aRecord.getId() );
+
             recordList.add(aRecord);
         }
                
