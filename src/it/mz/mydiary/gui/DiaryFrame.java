@@ -219,7 +219,6 @@ public class DiaryFrame extends javax.swing.JFrame implements KeyListener {
         northPanel = new javax.swing.JPanel();
         calendarPanel = new org.jdatepicker.JDatePanel();
         calendarPanel.addActionListener(guiListener);
-        northFiller = new javax.swing.Box.Filler(new java.awt.Dimension(400, 0), new java.awt.Dimension(400, 0), new java.awt.Dimension(400, 0));
         logoPanel = new javax.swing.JPanel();
         labMiniLogo = new javax.swing.JLabel();
         southPanel = new javax.swing.JPanel();
@@ -338,7 +337,6 @@ public class DiaryFrame extends javax.swing.JFrame implements KeyListener {
 
         searchDialog.getContentPane().add(tableScrollPane, java.awt.BorderLayout.CENTER);
 
-        setPreferredSize(null);
         setSize(new java.awt.Dimension(0, 0));
 
         MainDiaryPanel.setLayout(new java.awt.GridLayout(1, 2, 2, 2));
@@ -350,22 +348,22 @@ public class DiaryFrame extends javax.swing.JFrame implements KeyListener {
         getContentPane().add(MainDiaryPanel, java.awt.BorderLayout.CENTER);
 
         northPanel.setBorder(javax.swing.BorderFactory.createEtchedBorder());
-        northPanel.setPreferredSize(new java.awt.Dimension(1000, 200));
-        northPanel.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT));
+        northPanel.setPreferredSize(null);
+        northPanel.setLayout(new java.awt.GridLayout(1, 0));
 
         calendarPanel.setFont(new java.awt.Font("Verdana", 0, 12)); // NOI18N
-        calendarPanel.setMinimumSize(new java.awt.Dimension(350, 180));
+        calendarPanel.setMinimumSize(null);
         calendarPanel.setName("DatePanel"); // NOI18N
-        calendarPanel.setPreferredSize(new java.awt.Dimension(400, 180));
+        calendarPanel.setPreferredSize(null);
         northPanel.add(calendarPanel);
-        northPanel.add(northFiller);
 
         logoPanel.setMaximumSize(new java.awt.Dimension(100, 180));
         logoPanel.setMinimumSize(new java.awt.Dimension(100, 180));
         logoPanel.setPreferredSize(new java.awt.Dimension(256, 180));
-        logoPanel.setLayout(new javax.swing.BoxLayout(logoPanel, javax.swing.BoxLayout.X_AXIS));
 
         labMiniLogo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/icons/MyDiaryAppLogo256.png"))); // NOI18N
+        labMiniLogo.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
+        labMiniLogo.setPreferredSize(null);
         logoPanel.add(labMiniLogo);
 
         northPanel.add(logoPanel);
@@ -507,7 +505,6 @@ public class DiaryFrame extends javax.swing.JFrame implements KeyListener {
     private javax.swing.JLabel labSearchTo;
     private javax.swing.JLabel labTextToFind1;
     private javax.swing.JPanel logoPanel;
-    private javax.swing.Box.Filler northFiller;
     private javax.swing.JPanel northPanel;
     private javax.swing.JTable resultsTable;
     private javax.swing.Box.Filler searchBtFiller;

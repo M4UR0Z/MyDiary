@@ -443,6 +443,8 @@ public class JDatePanel extends JComponent implements DatePanel {
             if (todayLabel == null) {
                 todayLabel = new javax.swing.JLabel();
                 todayLabel.setForeground(getColors().getColor(ComponentColorDefaults.Key.FG_TODAY_SELECTOR_ENABLED));
+                //todayLabel.setFont(todayLabel.getFont().deriveFont(Font.BOLD) );
+                todayLabel.setCursor( new Cursor(Cursor.HAND_CURSOR) );
                 todayLabel.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
                 todayLabel.addMouseListener(internalController);
                 updateTodayLabel();
