@@ -7,6 +7,7 @@ import it.mz.mydiary.dto.DailyRecord;
 import it.mz.mydiary.dto.SearchDTO;
 import it.mz.mydiary.gui.clock.DigitalWatch;
 import java.awt.Color;
+import java.awt.Component;
 import java.awt.Dimension;
 import java.awt.Font;
 import java.awt.GridLayout;
@@ -28,7 +29,7 @@ import org.jdatepicker.AbstractDateModel;
 
 /**
  * @author M4UR0Z
- * @version 202405.01
+ * @version 2024.09
  */
 public class DiaryFrame extends javax.swing.JFrame implements KeyListener {
 
@@ -162,15 +163,21 @@ public class DiaryFrame extends javax.swing.JFrame implements KeyListener {
     /**
      * Sets the 2 DailyRecords currently displayed - if any - in the note panel
      */
-    public void updateView() {
-        todayPanel.setDay(dayFormatter.format(records.get(0).getCreationDate()));
-        todayPanel.setMonth(monthFormatter.format(records.get(0).getCreationDate()));
-        todayPanel.setNote(records.get(0).getNoteText());
-
+    public void updateYesterdayView() {
         yestardayPanel.setDay(dayFormatter.format(records.get(1).getCreationDate()));
         yestardayPanel.setMonth(monthFormatter.format(records.get(1).getCreationDate()));
         yestardayPanel.setNote(records.get(1).getNoteText());
     }
+
+    /**
+     * Sets the 2 DailyRecords currently displayed - if any - in the note panel
+     */
+    public void updateTodayView() {
+        todayPanel.setDay(dayFormatter.format(records.get(0).getCreationDate()));
+        todayPanel.setMonth(monthFormatter.format(records.get(0).getCreationDate()));
+        todayPanel.setNote(records.get(0).getNoteText());
+    }
+
 
     /**
      * Updates current {@link DailyRecord} (today and yesterday) with the
@@ -610,9 +617,24 @@ public class DiaryFrame extends javax.swing.JFrame implements KeyListener {
 
     @Override
     public void keyReleased(KeyEvent e) {
+
         if(e.isControlDown() && e.getKeyCode() == KeyEvent.VK_S ) {
             ActionEvent saveEvt = new ActionEvent(btSave, ActionEvent.ACTION_PERFORMED, "SAVE");
             guiListener.actionPerformed(saveEvt);
+        }
+
+        if(e.isControlDown() && e.getKeyCode() == KeyEvent.VK_R ) {
+            ActionEvent refreshEvt = new ActionEvent(btSave, ActionEvent.ACTION_PERFORMED, "RELOAD_DAY");
+            refreshEvt.setSource( e.getSource() );
+            guiListener.actionPerformed(refreshEvt);
+        }
+
+
+        if(e.isControlDown() && e.getKeyCode() == KeyEvent.VK_Z ) {
+            String name = ((Component) e.getSource()).getName();
+            if("TODAY_AREA".equals(name)) {
+                todayPanel.undo();
+            }
         }
     }
 
@@ -622,6 +644,7 @@ public class DiaryFrame extends javax.swing.JFrame implements KeyListener {
             + "<br><b>" + this.getTitle() + "</b>"
             + "<br> by M4UR0Z, Rome - IT"
             + "<hr>"
+            + "<br> Powered by: <b>Java " + MyDiary.JAVA_VERSION + " " + MyDiary.JAVA_VENDOR + "</b>"
             + "<br> Powered by: <b>H2 Database</b> 2.2.224"
             + "<br> Icons: <a href=\"https://www.iconsdb.com/\"><b>www.iconsdb.com/</b><a/>"
             + "</body></html>");
@@ -633,8 +656,9 @@ public class DiaryFrame extends javax.swing.JFrame implements KeyListener {
         }
         calendarPanel.setDoubleClickAction(false); //--> Issues are yet present in mouse management
         todayPanel.setKeyListener(this);
-        yestardayPanel.setKeyListener(this);
 
+        yestardayPanel.setKeyListener(this);
+        
         resultsTable.getTableHeader().setForeground(Color.BLUE.darker());
         resultsTable.getTableHeader().setFont(new Font("tahoma", Font.BOLD, 11));
 

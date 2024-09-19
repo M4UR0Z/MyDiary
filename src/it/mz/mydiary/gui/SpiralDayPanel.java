@@ -1,18 +1,23 @@
 package it.mz.mydiary.gui;
 
 import java.awt.event.KeyListener;
+import javax.swing.undo.UndoManager;
 
 /**
  * @author M4UR0Z
  */
 public class SpiralDayPanel extends javax.swing.JPanel {
    
-    
+    private final UndoManager manager = new UndoManager();
+
     /**
      * Creates new form SpiralDayPanel
      */
     public SpiralDayPanel() {
         initComponents();
+        setName("TODAY_PANEL");
+        taDayText.setName("TODAY_AREA");
+        taDayText.getDocument().addUndoableEditListener(manager);
     }
 
     /**
@@ -49,7 +54,7 @@ public class SpiralDayPanel extends javax.swing.JPanel {
         taDayText.setFont(new java.awt.Font("Verdana", 0, 14)); // NOI18N
         taDayText.setRows(20);
         taDayText.setTabSize(4);
-        taDayText.setToolTipText("CTRL-S to save");
+        taDayText.setToolTipText("Press CTRL-S to save, CTRL-R to refresh");
         jScrollPane1.setViewportView(taDayText);
 
         add(jScrollPane1, java.awt.BorderLayout.CENTER);
@@ -90,5 +95,15 @@ public class SpiralDayPanel extends javax.swing.JPanel {
 
     public String getNote() {
         return taDayText.getText();
+    }
+    
+    
+    public void undo() {
+        manager.undo();
+    }
+    
+
+    public void redo() {
+        manager.redo();
     }
 }

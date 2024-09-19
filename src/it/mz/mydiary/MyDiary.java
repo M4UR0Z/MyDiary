@@ -21,6 +21,8 @@ import javax.swing.UnsupportedLookAndFeelException;
 public class MyDiary {
 
     public static final String VERSION = "MyDiary 1.0 - Build 2024.09";
+    public static final String JAVA_VERSION = System.getProperty("java.version");
+    public static final String JAVA_VENDOR = System.getProperty("java.vendor");
     public static final SimpleDateFormat DATE_FORMAT = new SimpleDateFormat("dd/MM/yyyy HH:mm");
     public static final SimpleDateFormat SMART_DF = new SimpleDateFormat("yyyy-MM-dd");
 
