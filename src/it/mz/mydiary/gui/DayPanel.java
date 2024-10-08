@@ -1,5 +1,6 @@
 package it.mz.mydiary.gui;
 
+import java.awt.event.ActionListener;
 import java.awt.event.KeyListener;
 
 /**
@@ -32,6 +33,7 @@ public class DayPanel extends javax.swing.JPanel {
         panelDate = new javax.swing.JPanel();
         labelMonth = new javax.swing.JLabel();
         labelDay = new javax.swing.JLabel();
+        btReloadDay = new javax.swing.JButton();
 
         setLayout(new java.awt.BorderLayout());
 
@@ -54,11 +56,16 @@ public class DayPanel extends javax.swing.JPanel {
         labelDay.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(153, 153, 255)));
         panelDate.add(labelDay);
 
+        btReloadDay.setIcon(new javax.swing.ImageIcon(getClass().getResource("/icons/refresh-2-24.png"))); // NOI18N
+        btReloadDay.setActionCommand("RELOAD_YESTERDAY");
+        panelDate.add(btReloadDay);
+
         add(panelDate, java.awt.BorderLayout.NORTH);
     }// </editor-fold>//GEN-END:initComponents
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btReloadDay;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JLabel labelDay;
     private javax.swing.JLabel labelMonth;
@@ -71,7 +78,10 @@ public class DayPanel extends javax.swing.JPanel {
         taDayText.addKeyListener(keyListner);
     }
 
-    
+    public void setActionListener(ActionListener actionListener) {
+        btReloadDay.addActionListener(actionListener);
+    }  
+
     public void setDay(String day) {
         labelDay.setText(day);
     }

@@ -656,6 +656,7 @@ public class DiaryFrame extends javax.swing.JFrame implements KeyListener {
         }
         calendarPanel.setDoubleClickAction(false); //--> Issues are yet present in mouse management
         todayPanel.setKeyListener(this);
+        todayPanel.setActionListener(guiListener);
 
         yestardayPanel.setKeyListener(this);
         

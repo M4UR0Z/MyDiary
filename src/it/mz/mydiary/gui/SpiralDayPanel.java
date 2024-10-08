@@ -1,5 +1,6 @@
 package it.mz.mydiary.gui;
 
+import java.awt.event.ActionListener;
 import java.awt.event.KeyListener;
 import javax.swing.undo.UndoManager;
 
@@ -32,6 +33,7 @@ public class SpiralDayPanel extends javax.swing.JPanel {
         panelDate = new javax.swing.JPanel();
         labelMonth = new javax.swing.JLabel();
         labelDay = new javax.swing.JLabel();
+        btReloadDay = new javax.swing.JButton();
         jScrollPane1 = new javax.swing.JScrollPane();
         taDayText = new javax.swing.JTextArea();
         labSpirale = new javax.swing.JLabel();
@@ -48,6 +50,10 @@ public class SpiralDayPanel extends javax.swing.JPanel {
         labelDay.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(153, 153, 255)));
         panelDate.add(labelDay);
 
+        btReloadDay.setIcon(new javax.swing.ImageIcon(getClass().getResource("/icons/refresh-2-24.png"))); // NOI18N
+        btReloadDay.setActionCommand("RELOAD_TODAY");
+        panelDate.add(btReloadDay);
+
         add(panelDate, java.awt.BorderLayout.NORTH);
 
         taDayText.setColumns(20);
@@ -61,11 +67,12 @@ public class SpiralDayPanel extends javax.swing.JPanel {
 
         labSpirale.setIcon(new javax.swing.ImageIcon(getClass().getResource("/icons/spirale.jpg")));
     
-		add(labSpirale, java.awt.BorderLayout.LINE_START);
+        add(labSpirale, java.awt.BorderLayout.LINE_START);
     }// </editor-fold>//GEN-END:initComponents
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btReloadDay;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JLabel labSpirale;
     private javax.swing.JLabel labelDay;
@@ -75,10 +82,14 @@ public class SpiralDayPanel extends javax.swing.JPanel {
     // End of variables declaration//GEN-END:variables
 
 
-    public void setKeyListener(KeyListener keyListner) {
-        taDayText.addKeyListener(keyListner);
+    public void setKeyListener(KeyListener keyListener) {
+        taDayText.addKeyListener(keyListener);
     }
 
+
+    public void setActionListener(ActionListener actionListener) {
+        btReloadDay.addActionListener(actionListener);
+    }
 
     public void setDay(String day) {
         labelDay.setText(day);

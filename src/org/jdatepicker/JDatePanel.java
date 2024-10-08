@@ -42,6 +42,7 @@ import java.awt.*;
 import java.awt.event.*;
 import java.text.DateFormat;
 import java.util.*;
+import javax.swing.border.LineBorder;
 
 /**
  * Created on 26 Mar 2004
@@ -792,6 +793,7 @@ public class JDatePanel extends JComponent implements DatePanel {
                         && todayCal.get(Calendar.YEAR) == internalModel.getModel().getYear()) {
                     label.setForeground(getColors().getColor(ComponentColorDefaults.Key.FG_GRID_TODAY));
                     label.setFont( label.getFont().deriveFont(Font.BOLD) ); // M4UR0Z
+                    label.setBorder(new LineBorder(Color.blue));    // M4UR0Z
                     //Selected
                     if (internalModel.getModel().isSelected() && selectedCal.get(Calendar.DATE) == cellDayValue) {
                         label.setForeground(getColors().getColor(ComponentColorDefaults.Key.FG_GRID_TODAY_SELECTED));
