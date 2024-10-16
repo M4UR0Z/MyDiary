@@ -75,6 +75,16 @@ public class DiaryController implements java.awt.event.ActionListener, MouseList
 
                 break;
 
+            case "RELOAD_YESTERDAY":
+                _reloadDay("YESTERDAY_AREA");
+                diaryGui.status("RELOAD");
+                break;
+                
+            case "RELOAD_TODAY":
+                _reloadDay("TODAY_AREA");
+                diaryGui.status("RELOAD");
+                break;
+                
             default:
                 break;
         }
@@ -157,24 +167,23 @@ public class DiaryController implements java.awt.event.ActionListener, MouseList
         
         List<DailyRecord> displayed = diaryGui.getViewDailyRecord();
         try {
-            if (displayed.get(0).isNewRecord()) {
-                MyDiary.logDebug("Record[0] marked as 'new'; proceeding with INSERT..");
-                dao.insert(displayed.get(0));
-            }
-            else {
-                MyDiary.logDebug("Record[0] marked as 'NOT new'; proceeding with UPDATE..");
-                dao.update(displayed.get(0));
-            }
-
             if (displayed.get(1).isNewRecord()) {
-                MyDiary.logDebug("Record[1] marked as 'new'; proceeding with INSERT..");
+                MyDiary.logDebug("Record[1] (DAY-1) marked as 'new'; proceeding with INSERT..");
                 dao.insert(displayed.get(1));
             }
             else {
-                MyDiary.logDebug("Record[1] marked as 'NOT new'; proceeding with UPDATE..");
+                MyDiary.logDebug("Record[1] marked (DAY-1) as 'NOT new'; proceeding with UPDATE..");
                 dao.update(displayed.get(1));
             }
 
+            if (displayed.get(0).isNewRecord()) {
+                MyDiary.logDebug("Record[0] (DAY) marked as 'new'; proceeding with INSERT..");
+                dao.insert(displayed.get(0));
+            }
+            else {
+                MyDiary.logDebug("Record[0] (DAY) marked as 'NOT new'; proceeding with UPDATE..");
+                dao.update(displayed.get(0));
+            }
         } 
         catch (java.sql.SQLException sqlEx) {
             MyDiary.logError("Error (SQL) occurred in DiaryController._doSave(): " + sqlEx.getMessage(), sqlEx);
@@ -288,6 +297,9 @@ public class DiaryController implements java.awt.event.ActionListener, MouseList
                             + ".log";
 
         File logPath = new File("log", fileName);
+
+        MyDiary.logDebug("Redirecting console on file: " + logPath.getCanonicalPath());
+
         if(!logPath.getParentFile().exists()) {
             logPath.getParentFile().mkdir();
         }

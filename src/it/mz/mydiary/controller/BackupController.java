@@ -30,7 +30,7 @@ public class BackupController {
             throw new IOException("Unable to create backup dir");
         }
 
-        File newBackup = getBackupFile();
+        File newBackup = createBackupFileName();
         ZipOutputStream zos = new ZipOutputStream( new FileOutputStream(newBackup) );
         zipFile( new File(DB_DIR), DB_DIR, zos );
         
@@ -43,7 +43,7 @@ public class BackupController {
      * Generates a new file backup name
      * @return 
      */
-    private static File getBackupFile() {
+    private static File createBackupFileName() {
         String filename = "backup_" 
             + MyDiary.SMART_DF.format(new java.util.Date() ) 
             + ".zip";

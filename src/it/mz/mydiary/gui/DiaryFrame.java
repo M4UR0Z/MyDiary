@@ -659,7 +659,8 @@ public class DiaryFrame extends javax.swing.JFrame implements KeyListener {
         todayPanel.setActionListener(guiListener);
 
         yestardayPanel.setKeyListener(this);
-        
+        yestardayPanel.setActionListener(guiListener);
+
         resultsTable.getTableHeader().setForeground(Color.BLUE.darker());
         resultsTable.getTableHeader().setFont(new Font("tahoma", Font.BOLD, 11));
 

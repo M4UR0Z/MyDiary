@@ -105,6 +105,7 @@ public class H2DiaryDAO implements IDiaryDAO {
 
         if(rowsAffected == 1) {
             aRecord = getLastRecord();
+            aRecord.setNewRecord(false);
             MyDiary.logDebug("Last record retrieved with id: " + aRecord.getId() );
 
             return aRecord;
@@ -125,8 +126,9 @@ public class H2DiaryDAO implements IDiaryDAO {
      */
     @Override
     public DailyRecord update(DailyRecord aRecord) throws SQLException  {
-        MyDiary.logDebug("Updating record with ID: " + aRecord.getId() );
         int rowsAffected;
+        
+        MyDiary.logDebug("Executing: [" + UPDATE  + "] for ID: " + aRecord.getId());
 
         try (PreparedStatement ps = conn.prepareStatement(UPDATE)) {
 
@@ -137,7 +139,7 @@ public class H2DiaryDAO implements IDiaryDAO {
         }
 
         if(rowsAffected == 1) {
-            return getLastRecord();
+            return aRecord;
         }
         else {
             MyDiary.logWarn("WARNING: update returns 0 record affected!" );
@@ -159,7 +161,7 @@ public class H2DiaryDAO implements IDiaryDAO {
         try (PreparedStatement ps = conn.prepareStatement(DELETE)) {
             ps.setInt(1, aRecord.getId() );
 
-            MyDiary.logDebug("Executing: " + DELETE );
+            MyDiary.logDebug("Executing: [" + DELETE + "] for ID: " + aRecord.getId());
             rowsAffected = ps.executeUpdate();
         }
 
@@ -330,7 +332,9 @@ public class H2DiaryDAO implements IDiaryDAO {
      */
     @Override
     public void close() throws SQLException {
-        conn.createStatement().execute("SHUTDOWN");
+        conn.createStatement()
+            .execute("SHUTDOWN");
+
         conn.close();
     }
 
@@ -426,7 +430,7 @@ public class H2DiaryDAO implements IDiaryDAO {
 
     
     private List<DailyRecord> _buildEmptyRecordsForToday() {
-        List<DailyRecord> records = new ArrayList<>(5);
+        List<DailyRecord> records = new ArrayList<>(2);
         Calendar cal = Calendar.getInstance();
         records.add(DailyRecord.ofDay( (Calendar) cal.clone() ));
 

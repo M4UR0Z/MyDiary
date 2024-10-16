@@ -52,6 +52,11 @@ public class SpiralDayPanel extends javax.swing.JPanel {
 
         btReloadDay.setIcon(new javax.swing.ImageIcon(getClass().getResource("/icons/refresh-2-24.png"))); // NOI18N
         btReloadDay.setActionCommand("RELOAD_TODAY");
+        btReloadDay.setMaximumSize(null);
+        btReloadDay.setMinimumSize(new java.awt.Dimension(0, 0));
+        btReloadDay.setPreferredSize(new java.awt.Dimension(28, 28));
+		btReloadDay.setToolTipText("Reload today");
+
         panelDate.add(btReloadDay);
 
         add(panelDate, java.awt.BorderLayout.NORTH);
@@ -67,7 +72,7 @@ public class SpiralDayPanel extends javax.swing.JPanel {
 
         labSpirale.setIcon(new javax.swing.ImageIcon(getClass().getResource("/icons/spirale.jpg")));
     
-        add(labSpirale, java.awt.BorderLayout.LINE_START);
+    add(labSpirale, java.awt.BorderLayout.LINE_START);
     }// </editor-fold>//GEN-END:initComponents
 
 

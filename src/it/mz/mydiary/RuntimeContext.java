@@ -38,7 +38,7 @@ public class RuntimeContext {
         LAF.put("Nimbus", "javax.swing.plaf.nimbus.NimbusLookAndFeel");
         LAF.put("Motif", "com.sun.java.swing.plaf.motif.MotifLookAndFeel");
         LAF.put("Windows", "com.sun.java.swing.plaf.windows.WindowsLookAndFeel");
-        LAF.put("WindowsClassic", "com.sun.java.swing.plaf.windows.WindowsClassicLookAndFeel");
+        LAF.put("Windows Classic", "com.sun.java.swing.plaf.windows.WindowsClassicLookAndFeel");
 
         appPropertiesProperties = new Properties();
         _loadProperties();
@@ -58,6 +58,10 @@ public class RuntimeContext {
         String pwd =  appPropertiesProperties.getProperty("app.db.pwd");
         if(pwd == null || pwd.length() == 0) {
             pwd = _requirePwd();
+            
+            if(pwd == null || pwd.length() == 0) {
+                throw new IllegalStateException("Missing password");
+            }
             return pwd;
         }
         else {
@@ -106,6 +110,12 @@ public class RuntimeContext {
         String prop = appPropertiesProperties.getProperty("app.log.redirectToFile");
         return evaluateBoolean(prop);
     }
+
+    public boolean onErrorExit() {
+        String prop = appPropertiesProperties.getProperty("app.onErrorExit");
+        return evaluateBoolean(prop);
+    }
+
     
     public int getFrameWidth() {
         try {
@@ -182,7 +192,8 @@ public class RuntimeContext {
      * @param newValuesMap
      */
     public void saveProperties(Properties newValuesMap) {
-        // these values comes from OptionDialog gui, when the user press the butto 'Save'
+        // TODO: onErrorExit impl.
+        // these values comes from OptionDialog gui, when the user press the button 'Save'
         if(newValuesMap != null && !newValuesMap.isEmpty()) {
             appPropertiesProperties.putAll(newValuesMap);
         }
@@ -214,6 +225,7 @@ public class RuntimeContext {
         appPropertiesProperties.put("app.log.stacktrace", "1");
         appPropertiesProperties.put("app.log.redirectToFile", "1");
         appPropertiesProperties.put("app.watch", "1");
+        appPropertiesProperties.put("app.onErrorExit", "0");
     }
 
 
