@@ -2,13 +2,15 @@ package it.mz.mydiary.gui;
 
 import java.awt.event.ActionListener;
 import java.awt.event.KeyListener;
+import javax.swing.undo.UndoManager;
 
 /**
  * @author M4UR0Z
  */
 public class DayPanel extends javax.swing.JPanel {
 
-    
+    private final UndoManager manager = new UndoManager();
+
     /**
      * Creates new form DayPanel
      */
@@ -16,6 +18,7 @@ public class DayPanel extends javax.swing.JPanel {
         initComponents();
         setName("YESTERDAY_PANEL");
         taDayText.setName("YESTERDAY_AREA");
+		taDayText.getDocument().addUndoableEditListener(manager);
     }
 
 
@@ -102,5 +105,15 @@ public class DayPanel extends javax.swing.JPanel {
     
     public String getNote() {
         return taDayText.getText();
+    }
+
+
+	public void undo() {
+        manager.undo();
+    }
+    
+
+    public void redo() {
+        manager.redo();
     }
 }

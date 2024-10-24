@@ -72,7 +72,7 @@ public class SpiralDayPanel extends javax.swing.JPanel {
 
         labSpirale.setIcon(new javax.swing.ImageIcon(getClass().getResource("/icons/spirale.jpg")));
     
-    add(labSpirale, java.awt.BorderLayout.LINE_START);
+        add(labSpirale, java.awt.BorderLayout.LINE_START);
     }// </editor-fold>//GEN-END:initComponents
 
 
