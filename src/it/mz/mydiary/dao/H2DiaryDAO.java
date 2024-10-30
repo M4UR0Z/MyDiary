@@ -353,11 +353,17 @@ public class H2DiaryDAO implements IDiaryDAO {
 
         MyDiary.logDebug("Connecting to H2 Database...");
         conn = DriverManager.getConnection(url, usr, pwd);
-        MyDiary.logInfo("Connected to " + url);
+        
+        MyDiary.logInfo("Connected to " + url + ", " + getDbInfo(conn) );
         
         conn.setAutoCommit(true);
     }
   
+
+    private String getDbInfo(Connection conn) throws SQLException {
+        java.sql.DatabaseMetaData metadata = conn.getMetaData();
+        return metadata.getDatabaseProductName() + " " + metadata.getDatabaseProductVersion();
+    }
     
     /**
      * Fetchs data row from provided ResultSet object and fills/updates provided record.<br>

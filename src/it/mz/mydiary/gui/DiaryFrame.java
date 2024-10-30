@@ -665,9 +665,9 @@ public class DiaryFrame extends javax.swing.JFrame implements KeyListener {
             + "<br><b>" + this.getTitle() + "</b>"
             + "<br> by M4UR0Z, Rome - IT"
             + "<hr>"
-            + "<br> Powered by: <b>Java " + MyDiary.JAVA_VERSION + ", " + MyDiary.JAVA_VENDOR + "</b>"
-            + "<br> Powered by: <b>H2 Database</b> 2.2.224"
-            + "<br> Icons: <a href=\"https://www.iconsdb.com/\"><b>www.iconsdb.com/</b><a/>"
+            + "<br> Powered by: <b>Java " + MyDiary.JAVA_VERSION + " | " + MyDiary.JAVA_VENDOR + "</b>"
+            + "<br> Powered by: <b>H2 Database</b> 2.3.232 (<a href=\"\">www.h2database.com/</a>)"
+            + "<br> Icons: <a href=\"#\">www.iconsdb.com/</a>"
             + "</body></html>");
     }
 
