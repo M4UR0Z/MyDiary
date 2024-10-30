@@ -2,6 +2,7 @@ package it.mz.mydiary.controller;
 
 import it.mz.mydiary.MyDiary;
 import it.mz.mydiary.RuntimeContext;
+import it.mz.mydiary.Utils;
 import it.mz.mydiary.dao.H2DiaryDAO;
 import it.mz.mydiary.dto.DailyRecord;
 import it.mz.mydiary.dto.SearchDTO;
@@ -15,6 +16,7 @@ import java.io.File;
 import java.io.IOException;
 import java.io.PrintStream;
 import java.util.List;
+import javax.swing.JOptionPane;
 
 /**
  * @author  M4UR0Z
@@ -44,6 +46,18 @@ public class DiaryController implements java.awt.event.ActionListener, MouseList
 
             case "DO_SEARCH":
                 _doSearch();
+                break;
+
+
+            case "DEL_ROW":
+                int userKey = JOptionPane.showConfirmDialog(diaryGui, 
+                                                            "Delete selected record?", 
+                                                            "Confirm delete", 
+                                                            JOptionPane.OK_CANCEL_OPTION);
+                if(userKey == JOptionPane.OK_OPTION) {
+                    _doDeleteRow();
+                    diaryGui.status("DELETED");
+                }
                 break;
 
             case "CLEAR_SEARCH":
@@ -168,7 +182,7 @@ public class DiaryController implements java.awt.event.ActionListener, MouseList
         List<DailyRecord> displayed = diaryGui.getViewDailyRecord();
         try {
             if (displayed.get(1).isNewRecord()) {
-                MyDiary.logDebug("Record[1] (DAY-1) marked as 'new'; proceeding with INSERT..");
+                MyDiary.logDebug("Record[1] (DAY-1) marked as 'new'; proceeding with INSERT [text: " + Utils.left(displayed.get(1).getNoteText(), 10) + "]");
                 dao.insert(displayed.get(1));
             }
             else {
@@ -190,7 +204,18 @@ public class DiaryController implements java.awt.event.ActionListener, MouseList
         }
     }
 
-    
+    private void _doDeleteRow() {
+        DailyRecord selectedRec = diaryGui.getSelectedRecordInSearchDialog();
+        try {
+            dao.delete(selectedRec);
+            
+            _doSearch();
+        } 
+        catch (java.sql.SQLException sqlEx) {
+            MyDiary.logError("Error (SQL) occurred in DiaryController._doDeleteRow(): " + sqlEx.getMessage(), sqlEx);
+        }
+    }
+
     @SuppressWarnings("UseSpecificCatch")
     private void _refreshGuiBySelectedDay() {
         if(diaryGui.getSelectedDay() == null) {

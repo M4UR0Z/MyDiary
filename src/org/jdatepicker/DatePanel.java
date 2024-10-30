@@ -50,7 +50,7 @@ public interface DatePanel extends DateComponent {
      *
      * @param doubleClickAction use double clicks?
      */
-    void setDoubleClickAction(boolean doubleClickAction);
+    // void setDoubleClickAction(boolean doubleClickAction);
 
     /**
      * @return Is a double click required to fire a ActionEvent.

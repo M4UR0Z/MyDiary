@@ -3,7 +3,6 @@ package it.mz.mydiary;
 import it.mz.mydiary.controller.DiaryController;
 import it.mz.mydiary.gui.DiaryFrame;
 import java.text.SimpleDateFormat;
-import java.util.Arrays;
 import java.util.Date;
 
 import javax.swing.SwingUtilities;
@@ -14,13 +13,13 @@ import javax.swing.UnsupportedLookAndFeelException;
  * Main class
  *
  * @author M4UR0Z
- * @version 1.0 - 2024.10
+ * @version 1.0 - Build 202410.291805
  *
  * Icons: https://www.iconsdb.com/
  */
 public class MyDiary {
 
-    public static final String VERSION = "MyDiary 1.0 - Build 2024.10";
+    public static final String VERSION = "MyDiary 1.0 - Build 202410.291805";
     public static final String JAVA_VERSION = System.getProperty("java.version");
     public static final String JAVA_VENDOR = System.getProperty("java.vendor");
     public static final SimpleDateFormat DATE_FORMAT = new SimpleDateFormat("dd/MM/yyyy HH:mm");
@@ -83,28 +82,11 @@ public class MyDiary {
         }
         
         if(ex != null && RuntimeContext.getInstance().logStackTrace()) {
-            System.out.println(DATE_FORMAT.format(new Date()) + " - [ERROR]: Stack trace: " + getStackTrace(ex) );
+            System.out.println(DATE_FORMAT.format(new Date()) + " - [ERROR]: Stack trace: " + Utils.getStackTrace(ex) );
         }
     }
 
-
-
-    /**
-     * Converts the StackTrace into a single String
-     *
-     * @param ex
-     * @return
-     */
-    public static final String getStackTrace(Exception ex) {
-        StackTraceElement[] st = ex.getStackTrace();
-        StringBuilder msg = new StringBuilder(1024);
-        Arrays.stream(st).forEach(s -> msg.append(s.toString())
-                                               .append("\n"));
-
-        return msg.toString();
-    }
-
-
+    
     private static void applyLaf(DiaryFrame df) {
         String logicalLaf = RuntimeContext.getInstance().getLookAndFeel();
         try {

@@ -56,16 +56,10 @@ public class DayPanel extends javax.swing.JPanel {
 
         labelDay.setFont(new java.awt.Font("Tahoma", 0, 36)); // NOI18N
         labelDay.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
-        labelDay.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(153, 153, 255)));
         panelDate.add(labelDay);
 
         btReloadDay.setIcon(new javax.swing.ImageIcon(getClass().getResource("/icons/refresh-2-24.png"))); // NOI18N
-        btReloadDay.setMaximumSize(null);
-        btReloadDay.setMinimumSize(new java.awt.Dimension(0, 0));
-        btReloadDay.setPreferredSize(new java.awt.Dimension(28, 28));
         btReloadDay.setActionCommand("RELOAD_YESTERDAY");
-        btReloadDay.setToolTipText("Reload yesterday");
-
         panelDate.add(btReloadDay);
 
         add(panelDate, java.awt.BorderLayout.NORTH);

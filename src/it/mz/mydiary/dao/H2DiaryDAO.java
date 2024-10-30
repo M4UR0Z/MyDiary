@@ -157,12 +157,15 @@ public class H2DiaryDAO implements IDiaryDAO {
      */
     @Override
     public int delete(DailyRecord aRecord) throws SQLException  {
-        int rowsAffected;
+        int rowsAffected = 0;
         try (PreparedStatement ps = conn.prepareStatement(DELETE)) {
             ps.setInt(1, aRecord.getId() );
 
             MyDiary.logDebug("Executing: [" + DELETE + "] for ID: " + aRecord.getId());
             rowsAffected = ps.executeUpdate();
+        }
+        finally {
+            MyDiary.logDebug("delete(): returning affectedRow: " + rowsAffected );
         }
 
         return rowsAffected;

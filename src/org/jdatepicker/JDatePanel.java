@@ -181,12 +181,6 @@ public class JDatePanel extends JComponent implements DatePanel {
         return this.showYearButtons;
     }
 
-    /* (non-Javadoc)
-     * @see org.jdatepicker.JDatePanel#setDoubleClickAction(boolean)
-     */
-    public void setDoubleClickAction(boolean doubleClickAction) {
-        this.doubleClickAction = doubleClickAction;
-    }
 
     /* (non-Javadoc)
      * @see org.jdatepicker.JDatePanel#isDoubleClickAction()
@@ -444,7 +438,8 @@ public class JDatePanel extends JComponent implements DatePanel {
             if (todayLabel == null) {
                 todayLabel = new javax.swing.JLabel();
                 todayLabel.setForeground(getColors().getColor(ComponentColorDefaults.Key.FG_TODAY_SELECTOR_ENABLED));
-                //todayLabel.setFont(todayLabel.getFont().deriveFont(Font.BOLD) );
+                // todayLabel.setFont(todayLabel.getFont().deriveFont(Font.BOLD) );
+                todayLabel.setFont(new Font("Verdana", Font.BOLD, 10) );
                 todayLabel.setCursor( new Cursor(Cursor.HAND_CURSOR) );
                 todayLabel.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
                 todayLabel.addMouseListener(internalController);
@@ -868,6 +863,7 @@ public class JDatePanel extends JComponent implements DatePanel {
             else if (arg0.getSource() == internalView.getTodayLabel()) {
                 Calendar today = Calendar.getInstance();
                 internalModel.getModel().setDate(today.get(Calendar.YEAR), today.get(Calendar.MONTH), today.get(Calendar.DATE));
+                fireActionPerformed();
             }
             else if (arg0.getSource() == internalView.getDayTable()) {
                 int row = internalView.getDayTable().getSelectedRow();
@@ -886,12 +882,7 @@ public class JDatePanel extends JComponent implements DatePanel {
 
                     internalModel.getModel().setSelected(true);
 
-                    if (doubleClickAction && arg0.getClickCount() == 2) {
-                        fireActionPerformed();
-                    }
-                    else if (!doubleClickAction) {
-                        fireActionPerformed();
-                    }
+                    fireActionPerformed();
                 }
             } 
             else if (arg0.getSource() == internalView.getNoneLabel()) {

@@ -154,9 +154,9 @@ public class DiaryFrame extends javax.swing.JFrame implements KeyListener {
      */
     public boolean userInputExist() {
         return 
-            todayPanel.getNote() != null 
+            todayPanel.getNote() != null && todayPanel.getNote().length() > 0
             ||
-            yestardayPanel.getNote() != null;
+            yestardayPanel.getNote() != null && yestardayPanel.getNote().length() > 0;
     }
 
     
@@ -215,11 +215,13 @@ public class DiaryFrame extends javax.swing.JFrame implements KeyListener {
         btDoSearch = new javax.swing.JButton();
         btDoSearch.addActionListener(guiListener);
         searchBtFiller = new javax.swing.Box.Filler(new java.awt.Dimension(0, 0), new java.awt.Dimension(0, 10), new java.awt.Dimension(0, 32767));
-        btClearSearch = new javax.swing.JButton();
-        btClearSearch.addActionListener(guiListener);
         tableScrollPane = new javax.swing.JScrollPane();
         resultsTable = new javax.swing.JTable();
         resultsTable.addMouseListener(guiListener);
+        jPanel1 = new javax.swing.JPanel();
+        btClearSearch = new javax.swing.JButton();
+        btClearSearch.addActionListener(guiListener);
+        btDeleteRecord = new javax.swing.JButton();
         MainDiaryPanel = new javax.swing.JPanel();
         yestardayPanel = new it.mz.mydiary.gui.DayPanel();
         todayPanel = new it.mz.mydiary.gui.SpiralDayPanel();
@@ -248,6 +250,7 @@ public class DiaryFrame extends javax.swing.JFrame implements KeyListener {
         searchDialog.setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         searchDialog.setTitle("Search");
         searchDialog.setMinimumSize(new java.awt.Dimension(580, 450));
+        searchDialog.setModal(true);
         searchDialog.setName("Search"); // NOI18N
 
         searchInputPanel.setLayout(new javax.swing.BoxLayout(searchInputPanel, javax.swing.BoxLayout.PAGE_AXIS));
@@ -310,12 +313,6 @@ public class DiaryFrame extends javax.swing.JFrame implements KeyListener {
         searchBtFiller.setFocusable(false);
         searchCmdPanel.add(searchBtFiller);
 
-        btClearSearch.setIcon(new javax.swing.ImageIcon(getClass().getResource("/icons/x-mark-24.png"))); // NOI18N
-        btClearSearch.setToolTipText("Clear search form");
-        btClearSearch.setActionCommand("CLEAR_SEARCH");
-        btClearSearch.setMinimumSize(null);
-        searchCmdPanel.add(btClearSearch);
-
         dateRangeSearchPanel.add(searchCmdPanel);
 
         searchInputPanel.add(dateRangeSearchPanel);
@@ -344,6 +341,26 @@ public class DiaryFrame extends javax.swing.JFrame implements KeyListener {
 
         searchDialog.getContentPane().add(tableScrollPane, java.awt.BorderLayout.CENTER);
 
+        btClearSearch.setIcon(new javax.swing.ImageIcon(getClass().getResource("/icons/x-mark-24.png"))); // NOI18N
+        btClearSearch.setToolTipText("Clear search form");
+        btClearSearch.setActionCommand("CLEAR_SEARCH");
+        btClearSearch.setMinimumSize(null);
+        btClearSearch.setPreferredSize(null);
+        btClearSearch.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btClearSearchActionPerformed(evt);
+            }
+        });
+        jPanel1.add(btClearSearch);
+
+        btDeleteRecord.setIcon(new javax.swing.ImageIcon(getClass().getResource("/icons/trash-9-24.png"))); // NOI18N
+        btDeleteRecord.setToolTipText("Delete selected record");
+        btDeleteRecord.setActionCommand("DEL_ROW");
+        btDeleteRecord.addActionListener(guiListener);
+        jPanel1.add(btDeleteRecord);
+
+        searchDialog.getContentPane().add(jPanel1, java.awt.BorderLayout.PAGE_END);
+
         setSize(new java.awt.Dimension(0, 0));
 
         MainDiaryPanel.setLayout(new java.awt.GridLayout(1, 2, 2, 2));
@@ -355,11 +372,9 @@ public class DiaryFrame extends javax.swing.JFrame implements KeyListener {
         getContentPane().add(MainDiaryPanel, java.awt.BorderLayout.CENTER);
 
         northPanel.setBorder(javax.swing.BorderFactory.createEtchedBorder());
-        northPanel.setPreferredSize(null);
         northPanel.setLayout(new java.awt.GridLayout(1, 0));
 
         calendarPanel.setFont(new java.awt.Font("Verdana", 0, 12)); // NOI18N
-        calendarPanel.setMinimumSize(null);
         calendarPanel.setName("DatePanel"); // NOI18N
         calendarPanel.setPreferredSize(null);
         northPanel.add(calendarPanel);
@@ -489,11 +504,16 @@ public class DiaryFrame extends javax.swing.JFrame implements KeyListener {
         }
     }//GEN-LAST:event_tfSearchKeyPressed
 
+    private void btClearSearchActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btClearSearchActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_btClearSearchActionPerformed
+
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JPanel MainDiaryPanel;
     private javax.swing.JButton btAbout;
     private javax.swing.JButton btClearSearch;
+    private javax.swing.JButton btDeleteRecord;
     private javax.swing.JButton btDoSearch;
     private javax.swing.JButton btExit;
     private javax.swing.JButton btSave;
@@ -507,6 +527,7 @@ public class DiaryFrame extends javax.swing.JFrame implements KeyListener {
     private javax.swing.JPanel dateRangeSearchPanel;
     private javax.swing.Box.Filler filler1;
     private javax.swing.Box.Filler filler3;
+    private javax.swing.JPanel jPanel1;
     private javax.swing.JLabel labMiniLogo;
     private javax.swing.JLabel labSearchFrom;
     private javax.swing.JLabel labSearchTo;
@@ -644,7 +665,7 @@ public class DiaryFrame extends javax.swing.JFrame implements KeyListener {
             + "<br><b>" + this.getTitle() + "</b>"
             + "<br> by M4UR0Z, Rome - IT"
             + "<hr>"
-            + "<br> Powered by: <b>Java " + MyDiary.JAVA_VERSION + " " + MyDiary.JAVA_VENDOR + "</b>"
+            + "<br> Powered by: <b>Java " + MyDiary.JAVA_VERSION + ", " + MyDiary.JAVA_VENDOR + "</b>"
             + "<br> Powered by: <b>H2 Database</b> 2.2.224"
             + "<br> Icons: <a href=\"https://www.iconsdb.com/\"><b>www.iconsdb.com/</b><a/>"
             + "</body></html>");
@@ -654,7 +675,6 @@ public class DiaryFrame extends javax.swing.JFrame implements KeyListener {
         if (showWatch) {
             southPanel.add(new DigitalWatch());
         }
-        calendarPanel.setDoubleClickAction(false); //--> Issues are yet present in mouse management
         todayPanel.setKeyListener(this);
         todayPanel.setActionListener(guiListener);
 

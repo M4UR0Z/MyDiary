@@ -265,10 +265,12 @@ public class JDatePicker extends JComponent implements DatePicker {
         return datePanel.isShowYearButtons();
     }
 
+/*
     public void setDoubleClickAction(boolean doubleClickAction) {
-        datePanel.setDoubleClickAction(doubleClickAction);
+            datePanel.setDoubleClickAction(doubleClickAction);
     }
-
+*/
+    @Override
     public void setShowYearButtons(boolean showYearButtons) {
         datePanel.setShowYearButtons(showYearButtons);
     }
