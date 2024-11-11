@@ -606,6 +606,7 @@ public class DiaryFrame extends javax.swing.JFrame implements KeyListener {
         return response == JOptionPane.YES_OPTION;
     }
 
+    
     public void showError(String msg) {
         JOptionPane.showMessageDialog(this, "<html><body>"
             + "Error occurred:"
@@ -618,6 +619,7 @@ public class DiaryFrame extends javax.swing.JFrame implements KeyListener {
             JOptionPane.ERROR_MESSAGE);
     }
 
+    
     /**
      * Shows a tipycal info message dialog
      *
@@ -630,6 +632,7 @@ public class DiaryFrame extends javax.swing.JFrame implements KeyListener {
             JOptionPane.INFORMATION_MESSAGE);
     }
 
+    
     @Override
     public void keyTyped(KeyEvent e) { }
 
@@ -656,6 +659,9 @@ public class DiaryFrame extends javax.swing.JFrame implements KeyListener {
             if("TODAY_AREA".equals(name)) {
                 todayPanel.undo();
             }
+            else if("YESTERDAY_AREA".equals(name)) {
+                yestardayPanel.undo();
+            }
         }
     }
 
@@ -671,6 +677,7 @@ public class DiaryFrame extends javax.swing.JFrame implements KeyListener {
             + "</body></html>");
     }
 
+    
     private void postInit(boolean showWatch) {
         if (showWatch) {
             southPanel.add(new DigitalWatch());

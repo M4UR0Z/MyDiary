@@ -35,28 +35,28 @@ public interface IDiaryDAO {
     
     /**
      * Inserts a new row in table <code>DAILYNOTE</code>
-     * @param record
+     * @param aRecord
      * @return
      * @throws SQLException 
      */
-    public DailyRecord insert(DailyRecord record) throws SQLException;
+    public DailyRecord insert(DailyRecord aRecord) throws SQLException;
 
     /**
      * Updates a row in table <code>DAILYNOTE</code>
-     * @param record
+     * @param aRecord
      * @return
      * @throws SQLException 
      */
-    public DailyRecord update(DailyRecord record) throws SQLException;
+    public DailyRecord update(DailyRecord aRecord) throws SQLException;
     
 
     /**
      * Deletes a records
-     * @param record
+     * @param aRecord
      * @return
      * @throws SQLException 
      */
-    public int delete(DailyRecord record) throws SQLException;
+    public int delete(DailyRecord aRecord) throws SQLException;
 
 
     /**
@@ -86,10 +86,11 @@ public interface IDiaryDAO {
 
     /**
      * Returns the record identified by provided <code>id<code>
+     * @param inputRec
      * @return
      * @throws SQLException 
      */
-    public List<DailyRecord> getByDay(DailyRecord input) throws SQLException;
+    public List<DailyRecord> getByDay(DailyRecord inputRec) throws SQLException;
         
     
     /**

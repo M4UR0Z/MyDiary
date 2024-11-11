@@ -13,7 +13,7 @@ import javax.swing.UnsupportedLookAndFeelException;
  * Main class
  *
  * @author M4UR0Z
- * @version 1.0 - Build 202410.301300
+ * @version 1.0 - Build 202410.311800
  *
  * Icons: https://www.iconsdb.com/
  */
@@ -53,6 +53,7 @@ public class MyDiary {
                 df.showError(_ex.getMessage());
             }
             logError("Error: " + _ex.toString(), _ex);
+            System.exit(1);
         }
     }
 

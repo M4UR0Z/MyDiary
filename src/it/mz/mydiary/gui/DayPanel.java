@@ -18,7 +18,7 @@ public class DayPanel extends javax.swing.JPanel {
         initComponents();
         setName("YESTERDAY_PANEL");
         taDayText.setName("YESTERDAY_AREA");
-		taDayText.getDocument().addUndoableEditListener(manager);
+        taDayText.getDocument().addUndoableEditListener(manager);
     }
 
 

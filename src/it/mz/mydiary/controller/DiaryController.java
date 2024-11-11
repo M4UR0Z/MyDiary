@@ -50,14 +50,7 @@ public class DiaryController implements java.awt.event.ActionListener, MouseList
 
 
             case "DEL_ROW":
-                int userKey = JOptionPane.showConfirmDialog(diaryGui, 
-                                                            "Delete selected record?", 
-                                                            "Confirm delete", 
-                                                            JOptionPane.OK_CANCEL_OPTION);
-                if(userKey == JOptionPane.OK_OPTION) {
-                    _doDeleteRow();
-                    diaryGui.status("DELETED");
-                }
+                _doDeleteRow();
                 break;
 
             case "CLEAR_SEARCH":
@@ -148,13 +141,11 @@ public class DiaryController implements java.awt.event.ActionListener, MouseList
     public int cleanDb() throws Exception {
         int rowCleaned = 0;
         if (RuntimeContext.getInstance().onStartCleanEmptyRecords()) {
-                MyDiary.logDebug("Cleaning database...");
-                rowCleaned = dao.clean();
+            MyDiary.logDebug("Cleaning database...");
+            rowCleaned = dao.clean();
 
-                if (rowCleaned > 0) {
-                    MyDiary.logInfo("Cleaning task has deleted [" + rowCleaned + "] empty records.");
-                }
-            }
+            MyDiary.logInfo("Cleaning task has deleted [" + rowCleaned + "] empty records.");
+        }
 
         return rowCleaned;
     }
@@ -171,18 +162,23 @@ public class DiaryController implements java.awt.event.ActionListener, MouseList
         }
     }
 
+
     private void _clearSearch() {
         diaryGui.clearSearchResult();
     }
 
     
+    /**
+     * Calls the insert/update on DAO. <br>
+     * In case of insert operation, it will be check if record contains text.
+     */
     private void _doSave() {
         diaryGui.updateData();
         
         List<DailyRecord> displayed = diaryGui.getViewDailyRecord();
         try {
-            if (displayed.get(1).isNewRecord()) {
-                MyDiary.logDebug("Record[1] (DAY-1) marked as 'new'; proceeding with INSERT [text: " + Utils.left(displayed.get(1).getNoteText(), 10) + "]");
+            if (displayed.get(1).isNewRecord() && displayed.get(1).isFilled()) {
+                MyDiary.logDebug("Record[1] (DAY-1) marked as 'new' and filled: proceeding with INSERT [text: " + Utils.left(displayed.get(1).getNoteText(), 10) + "]");
                 dao.insert(displayed.get(1));
             }
             else {
@@ -190,8 +186,8 @@ public class DiaryController implements java.awt.event.ActionListener, MouseList
                 dao.update(displayed.get(1));
             }
 
-            if (displayed.get(0).isNewRecord()) {
-                MyDiary.logDebug("Record[0] (DAY) marked as 'new'; proceeding with INSERT..");
+            if (displayed.get(0).isNewRecord() && displayed.get(0).isFilled() ) {
+                MyDiary.logDebug("Record[0] (DAY) marked as 'new' and filled: proceeding with INSERT..");
                 dao.insert(displayed.get(0));
             }
             else {
@@ -206,13 +202,22 @@ public class DiaryController implements java.awt.event.ActionListener, MouseList
 
     private void _doDeleteRow() {
         DailyRecord selectedRec = diaryGui.getSelectedRecordInSearchDialog();
-        try {
-            dao.delete(selectedRec);
-            
-            _doSearch();
-        } 
-        catch (java.sql.SQLException sqlEx) {
-            MyDiary.logError("Error (SQL) occurred in DiaryController._doDeleteRow(): " + sqlEx.getMessage(), sqlEx);
+        if(selectedRec == null) {
+            return;
+        }
+        int userKey = JOptionPane.showConfirmDialog(diaryGui, 
+                                                            "Delete selected record?", 
+                                                            "Confirm delete", 
+                                                            JOptionPane.OK_CANCEL_OPTION);
+        if (userKey == JOptionPane.OK_OPTION) {
+            try {
+                dao.delete(selectedRec);
+                _doSearch();
+            } 
+            catch (java.sql.SQLException sqlEx) {
+                MyDiary.logError("Error (SQL) occurred in DiaryController._doDeleteRow(): " + sqlEx.getMessage(), sqlEx);
+            }
+            diaryGui.status("DELETED");
         }
     }
 
@@ -234,7 +239,7 @@ public class DiaryController implements java.awt.event.ActionListener, MouseList
         
         try {
             List<DailyRecord> recList = dao.getByDay(searchRecord);
-            
+
             diaryGui.setViewDailyRecord(recList);
             diaryGui.updateTodayView();
             diaryGui.updateYesterdayView();
@@ -286,8 +291,8 @@ public class DiaryController implements java.awt.event.ActionListener, MouseList
         try {
             dao.close();
         }
-        catch(java.sql.SQLException _sqlEx) {
-            MyDiary.logWarn("Error occurred while attempt to close DB connection: " + _sqlEx.getMessage());
+        catch(java.sql.SQLException sqlEx) {
+            MyDiary.logWarn("Error occurred while attempt to close DB connection: " + sqlEx.getMessage());
         }
         
         MyDiary.logInfo("Exiting...");

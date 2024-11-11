@@ -16,18 +16,18 @@ public class DailyRecord implements Cloneable {
     /** When MyDiary manages today and yestarday, the second ('1') record in the returned list is yestarday */
     public static final int YESTARDAY = 1;
     
-    private int id;
+    private long id;
     private Date creationDate;
     private String noteText;
     private Date lastUpdate;
 
     private boolean isNew = true;
 
-    public int getId() {
+    public long getId() {
         return id;
     }
 
-    public DailyRecord setId(int id) {
+    public DailyRecord setId(long id) {
         this.id = id;
         return this;
     }
@@ -59,6 +59,13 @@ public class DailyRecord implements Cloneable {
         return this;
     }
 
+
+    public boolean isFilled() {
+        return noteText != null 
+            && noteText.length() > 0;
+    }
+
+    
     /**
      * By default, an instance of DailyRecord is 'new' and when saved, an INSERT
      * is performed.<br>
@@ -96,9 +103,9 @@ public class DailyRecord implements Cloneable {
             cal.setTime( getCreationDate() );
             cal.add(Calendar.DAY_OF_MONTH, -1);
 
-        DailyRecord record = DailyRecord.ofDay(cal);
+        DailyRecord newRecord = DailyRecord.ofDay(cal);
 
-        return record;
+        return newRecord;
     }
 
     
@@ -107,11 +114,6 @@ public class DailyRecord implements Cloneable {
         DailyRecord newRecord = (DailyRecord) super.clone();
         newRecord.setNewRecord(true);
 
-/*        
-        newRecord.setCreationeDate((Date) this.getCreationDate().clone() );
-        newRecord.setLastUpdate((Date) this.getLastUpdate().clone() );
-        newRecord.setNoteText( this.getNoteText() );
-*/        
         return newRecord;
     }
 
