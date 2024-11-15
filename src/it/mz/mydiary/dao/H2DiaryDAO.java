@@ -18,12 +18,13 @@ import java.util.List;
 
 /**
  * @author  M4UR0Z
- * @version 1.0 - 202405
+ * @version 1.0 - 202411
  */
 public class H2DiaryDAO implements IDiaryDAO {
     
+    private final StringBuilder dbInfo = new StringBuilder(32);   // see set up at _init();
     private final SimpleDateFormat dateFormatter = new SimpleDateFormat("yyyy-MM-dd");
-    
+
     private static final String INSERT = "INSERT INTO PUBLIC.DAILYNOTE(ID, CREATION_DATE, NOTE_TEXT, LAST_UPDATE) VALUES (?, ?, ?, CURRENT_DATE)";
     private static final String UPDATE = "UPDATE PUBLIC.DAILYNOTE SET NOTE_TEXT = ?, LAST_UPDATE = CURRENT_DATE WHERE ID = ?";
     private static final String DELETE = "DELETE FROM PUBLIC.DAILYNOTE WHERE ID = ?";
@@ -478,6 +479,20 @@ public class H2DiaryDAO implements IDiaryDAO {
         records.add(DailyRecord.ofDay(cal) );
 
         return records;
+    }
+
+    @Override
+    public String getDatabaseInfo() {
+        try {
+            dbInfo.append(conn.getMetaData().getDatabaseProductName())
+                  .append(" - ")
+                  .append(conn.getMetaData().getDatabaseProductVersion());
+        }
+        catch (SQLException _sqlEx) {
+            dbInfo.append("Unknown");
+        }
+        
+        return dbInfo.toString();
     }
 
 }

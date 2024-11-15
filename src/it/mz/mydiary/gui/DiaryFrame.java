@@ -29,7 +29,7 @@ import org.jdatepicker.AbstractDateModel;
 
 /**
  * @author M4UR0Z
- * @version 2024.09
+ * @version 2024.11
  */
 public class DiaryFrame extends javax.swing.JFrame implements KeyListener {
 
@@ -134,6 +134,8 @@ public class DiaryFrame extends javax.swing.JFrame implements KeyListener {
         tabModel.setDataModel(records);
         resultsTable.doLayout();
         resultsTable.repaint();
+        labCounter.setText("Records found: " + 
+                            ( records != null ? Integer.toString( records.size() ) : "0") );
     }
 
 
@@ -218,7 +220,9 @@ public class DiaryFrame extends javax.swing.JFrame implements KeyListener {
         tableScrollPane = new javax.swing.JScrollPane();
         resultsTable = new javax.swing.JTable();
         resultsTable.addMouseListener(guiListener);
-        jPanel1 = new javax.swing.JPanel();
+        cmPanel = new javax.swing.JPanel();
+        labCounter = new javax.swing.JLabel();
+        searchCmdFiller = new javax.swing.Box.Filler(new java.awt.Dimension(100, 0), new java.awt.Dimension(100, 0), new java.awt.Dimension(32767, 0));
         btClearSearch = new javax.swing.JButton();
         btClearSearch.addActionListener(guiListener);
         btDeleteRecord = new javax.swing.JButton();
@@ -341,25 +345,26 @@ public class DiaryFrame extends javax.swing.JFrame implements KeyListener {
 
         searchDialog.getContentPane().add(tableScrollPane, java.awt.BorderLayout.CENTER);
 
+        labCounter.setFont(new java.awt.Font("Tahoma", 1, 10)); // NOI18N
+        labCounter.setForeground(new java.awt.Color(0, 51, 204));
+        labCounter.setText("Records found: ");
+        cmPanel.add(labCounter);
+        cmPanel.add(searchCmdFiller);
+
         btClearSearch.setIcon(new javax.swing.ImageIcon(getClass().getResource("/icons/x-mark-24.png"))); // NOI18N
         btClearSearch.setToolTipText("Clear search form");
         btClearSearch.setActionCommand("CLEAR_SEARCH");
         btClearSearch.setMinimumSize(null);
         btClearSearch.setPreferredSize(null);
-        btClearSearch.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                btClearSearchActionPerformed(evt);
-            }
-        });
-        jPanel1.add(btClearSearch);
+        cmPanel.add(btClearSearch);
 
         btDeleteRecord.setIcon(new javax.swing.ImageIcon(getClass().getResource("/icons/trash-9-24.png"))); // NOI18N
         btDeleteRecord.setToolTipText("Delete selected record");
         btDeleteRecord.setActionCommand("DEL_ROW");
         btDeleteRecord.addActionListener(guiListener);
-        jPanel1.add(btDeleteRecord);
+        cmPanel.add(btDeleteRecord);
 
-        searchDialog.getContentPane().add(jPanel1, java.awt.BorderLayout.PAGE_END);
+        searchDialog.getContentPane().add(cmPanel, java.awt.BorderLayout.PAGE_END);
 
         setSize(new java.awt.Dimension(0, 0));
 
@@ -504,10 +509,6 @@ public class DiaryFrame extends javax.swing.JFrame implements KeyListener {
         }
     }//GEN-LAST:event_tfSearchKeyPressed
 
-    private void btClearSearchActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btClearSearchActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_btClearSearchActionPerformed
-
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JPanel MainDiaryPanel;
@@ -521,13 +522,14 @@ public class DiaryFrame extends javax.swing.JFrame implements KeyListener {
     private javax.swing.JButton btSettings;
     private org.jdatepicker.JDatePanel calendarPanel;
     private javax.swing.JCheckBox chkMatchWord;
+    private javax.swing.JPanel cmPanel;
     private javax.swing.JPanel datePanel;
     private org.jdatepicker.JDatePicker datePickerFrom;
     private org.jdatepicker.JDatePicker datePickerTo;
     private javax.swing.JPanel dateRangeSearchPanel;
     private javax.swing.Box.Filler filler1;
     private javax.swing.Box.Filler filler3;
-    private javax.swing.JPanel jPanel1;
+    private javax.swing.JLabel labCounter;
     private javax.swing.JLabel labMiniLogo;
     private javax.swing.JLabel labSearchFrom;
     private javax.swing.JLabel labSearchTo;
@@ -536,6 +538,7 @@ public class DiaryFrame extends javax.swing.JFrame implements KeyListener {
     private javax.swing.JPanel northPanel;
     private javax.swing.JTable resultsTable;
     private javax.swing.Box.Filler searchBtFiller;
+    private javax.swing.Box.Filler searchCmdFiller;
     private javax.swing.JPanel searchCmdPanel;
     private javax.swing.JDialog searchDialog;
     private javax.swing.JPanel searchInputPanel;
@@ -671,8 +674,8 @@ public class DiaryFrame extends javax.swing.JFrame implements KeyListener {
             + "<br><b>" + this.getTitle() + "</b>"
             + "<br> by M4UR0Z, Rome - IT"
             + "<hr>"
-            + "<br> Powered by: <b>Java " + MyDiary.JAVA_VERSION + " | " + MyDiary.JAVA_VENDOR + "</b>"
-            + "<br> Powered by: <b>H2 Database</b> 2.3.232 (<a href=\"\">www.h2database.com/</a>)"
+            + "<br> Powered by: <b>Java " + MyDiary.JAVA_VERSION + " - " + MyDiary.JAVA_VENDOR + "</b>"
+            + "<br> Powered by: <b>" + guiListener.getDatabaseInfo() + "</b>"
             + "<br> Icons: <a href=\"#\">www.iconsdb.com/</a>"
             + "</body></html>");
     }

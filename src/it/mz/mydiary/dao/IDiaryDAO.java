@@ -9,9 +9,10 @@ import java.util.List;
  * The only reason to define a DAO interface for a such simple application <br>
  * is to give you the ability to use other dbases, if you want.
  * @author  M4UR0Z
- * @version 202405.01
+ * @version 2024.11
  */
 public interface IDiaryDAO {
+
     static final String NEWLINE = System.getProperty("line.separator");
     
     static final String COLUMN_ID = "ID";
@@ -27,6 +28,13 @@ public interface IDiaryDAO {
     public boolean verifyDb() throws SQLException;
 
 
+    /**
+     * Typically, should return somethimg like db <code>name</code> and <code>version</code> (e.g. as returned by its own Metadata object)
+     * @return
+     */
+    public String getDatabaseInfo();
+
+    
     /**
      * This method should init the database (e.g. creating needed table(s) is they don't exist)
      * @throws SQLException 

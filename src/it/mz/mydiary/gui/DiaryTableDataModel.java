@@ -86,8 +86,8 @@ public class DiaryTableDataModel extends AbstractTableModel {
                     return "";
                 }
 
-                if(fulltext.length() > 30) {
-                    return fulltext.substring(0, 30);
+                if(fulltext.length() > 50) {
+                    return fulltext.substring(0, 50) + " [...]";
                 }
                 return fulltext;
                 

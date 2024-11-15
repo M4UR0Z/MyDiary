@@ -4,6 +4,7 @@ import it.mz.mydiary.MyDiary;
 import it.mz.mydiary.RuntimeContext;
 import it.mz.mydiary.Utils;
 import it.mz.mydiary.dao.H2DiaryDAO;
+import it.mz.mydiary.dao.IDiaryDAO;
 import it.mz.mydiary.dto.DailyRecord;
 import it.mz.mydiary.dto.SearchDTO;
 import it.mz.mydiary.gui.DiaryFrame;
@@ -20,13 +21,14 @@ import javax.swing.JOptionPane;
 
 /**
  * @author  M4UR0Z
- * @version 2024.09
+ * @version 2024.11
  */
 public class DiaryController implements java.awt.event.ActionListener, MouseListener {
 
     private DiaryFrame diaryGui;
+
     private OptionsDialog optionsGui;
-    private H2DiaryDAO dao;
+    private IDiaryDAO dao;
     private PrintStream consoleRedirect;
 
     
@@ -150,7 +152,12 @@ public class DiaryController implements java.awt.event.ActionListener, MouseList
         return rowCleaned;
     }
 
+
+    public String getDatabaseInfo() {
+        return dao.getDatabaseInfo();
+    }
     
+
     private void _doSearch() {
         SearchDTO searchData = diaryGui.getSearchFormData();
         try {
@@ -200,15 +207,18 @@ public class DiaryController implements java.awt.event.ActionListener, MouseList
         }
     }
 
+    /**
+     * Deletes a record, selected in the search dialog form
+     */
     private void _doDeleteRow() {
         DailyRecord selectedRec = diaryGui.getSelectedRecordInSearchDialog();
         if(selectedRec == null) {
             return;
         }
-        int userKey = JOptionPane.showConfirmDialog(diaryGui, 
-                                                            "Delete selected record?", 
-                                                            "Confirm delete", 
-                                                            JOptionPane.OK_CANCEL_OPTION);
+        int userKey = JOptionPane.showConfirmDialog(null, 
+                                                    "Delete selected record?", 
+                                                    "Confirm delete", 
+                                                    JOptionPane.OK_CANCEL_OPTION);
         if (userKey == JOptionPane.OK_OPTION) {
             try {
                 dao.delete(selectedRec);
@@ -381,4 +391,5 @@ public class DiaryController implements java.awt.event.ActionListener, MouseList
 
     @Override
     public void mouseExited(MouseEvent e) { /* NOT USED */ }
+
 }
