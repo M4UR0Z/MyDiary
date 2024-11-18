@@ -24,6 +24,7 @@ public class H2DiaryDAO implements IDiaryDAO {
     
     private final StringBuilder dbInfo = new StringBuilder(32);   // see set up at _init();
     private final SimpleDateFormat dateFormatter = new SimpleDateFormat("yyyy-MM-dd");
+    private final int CURRENT_YEAR = Calendar.getInstance().get(Calendar.YEAR);
 
     private static final String INSERT = "INSERT INTO PUBLIC.DAILYNOTE(ID, CREATION_DATE, NOTE_TEXT, LAST_UPDATE) VALUES (?, ?, ?, CURRENT_DATE)";
     private static final String UPDATE = "UPDATE PUBLIC.DAILYNOTE SET NOTE_TEXT = ?, LAST_UPDATE = CURRENT_DATE WHERE ID = ?";
@@ -336,16 +337,28 @@ public class H2DiaryDAO implements IDiaryDAO {
             query.append(NEWLINE)
                  .append("AND ")
                  .append(COLUMN_CREATION_DATE).append(">= '")
-                                                  .append(dateFormatter.format(searchData.getCreationDateFrom()) )
-                                                  .append("'");
+                                              .append(dateFormatter.format(searchData.getCreationDateFrom()) )
+                                              .append("'");
         }
 
         if(searchData.getCreationDateTo() != null)  {
             query.append(NEWLINE)
                  .append("AND ")
                  .append(COLUMN_CREATION_DATE).append("<= '")
-                                                  .append(dateFormatter.format(searchData.getCreationDateTo()) )
-                                                  .append("'");
+                                              .append(dateFormatter.format(searchData.getCreationDateTo()) )
+                                              .append("'");
+        }
+        
+        if(searchData.getCreationDateFrom() == null && 
+           searchData.getCreationDateTo() == null &&
+           searchData.isLimitToCurrentYear() ) 
+        {
+            query.append(NEWLINE)
+                 .append("AND ")
+                 .append(COLUMN_CREATION_DATE)
+                 .append(">= '")
+                 .append(CURRENT_YEAR).append("-01-01")
+                 .append("'");
         }
         
         List<DailyRecord> recordsList;

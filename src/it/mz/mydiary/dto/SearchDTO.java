@@ -14,6 +14,7 @@ public class SearchDTO {
     private String noteText;
     private Date lastUpdateFrom;
     private Date lastUpdateTo;
+    private boolean limitToCurrentYear;
 
     private boolean matchWord;
 
@@ -66,6 +67,15 @@ public class SearchDTO {
     }
     
     
+    public boolean isLimitToCurrentYear() {
+        return limitToCurrentYear;
+    }
+
+    public void setLimitToCurrentYear(boolean limitToCurrentYear) {
+        this.limitToCurrentYear = limitToCurrentYear;
+    }
+    
+
     public boolean isEmpty() {
         return getCreationDateFrom() != null
               ||

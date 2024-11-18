@@ -201,12 +201,13 @@ public class DiaryFrame extends javax.swing.JFrame implements KeyListener {
 
         searchDialog = new javax.swing.JDialog();
         searchInputPanel = new javax.swing.JPanel();
-        filler3 = new javax.swing.Box.Filler(new java.awt.Dimension(0, 0), new java.awt.Dimension(0, 10), new java.awt.Dimension(0, 32767));
         textToFindPanel = new javax.swing.JPanel();
         labTextToFind1 = new javax.swing.JLabel();
         tfSearch = new javax.swing.JTextField();
         chkMatchWord = new javax.swing.JCheckBox();
-        filler1 = new javax.swing.Box.Filler(new java.awt.Dimension(0, 0), new java.awt.Dimension(0, 20), new java.awt.Dimension(0, 32767));
+        otherSearchOptionPanel = new javax.swing.JPanel();
+        chkLimitToCurrentYear = new javax.swing.JCheckBox();
+        filler2 = new javax.swing.Box.Filler(new java.awt.Dimension(0, 0), new java.awt.Dimension(200, 0), new java.awt.Dimension(32767, 0));
         dateRangeSearchPanel = new javax.swing.JPanel();
         datePanel = new javax.swing.JPanel();
         labSearchFrom = new javax.swing.JLabel();
@@ -256,9 +257,9 @@ public class DiaryFrame extends javax.swing.JFrame implements KeyListener {
         searchDialog.setMinimumSize(new java.awt.Dimension(580, 450));
         searchDialog.setModal(true);
         searchDialog.setName("Search"); // NOI18N
+        searchDialog.setPreferredSize(new java.awt.Dimension(800, 1000));
 
         searchInputPanel.setLayout(new javax.swing.BoxLayout(searchInputPanel, javax.swing.BoxLayout.PAGE_AXIS));
-        searchInputPanel.add(filler3);
 
         textToFindPanel.setRequestFocusEnabled(false);
         textToFindPanel.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT));
@@ -280,20 +281,41 @@ public class DiaryFrame extends javax.swing.JFrame implements KeyListener {
 
         chkMatchWord.setFont(new java.awt.Font("Tahoma", 0, 12)); // NOI18N
         chkMatchWord.setText("Match  word");
-        chkMatchWord.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 153, 255)));
-        chkMatchWord.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        chkMatchWord.setBorder(null);
+        chkMatchWord.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         chkMatchWord.setHorizontalTextPosition(javax.swing.SwingConstants.LEFT);
-        chkMatchWord.setIconTextGap(10);
+        chkMatchWord.setIconTextGap(8);
         chkMatchWord.setMargin(new java.awt.Insets(2, 5, 2, 2));
         textToFindPanel.add(chkMatchWord);
 
         searchInputPanel.add(textToFindPanel);
-        searchInputPanel.add(filler1);
 
-        dateRangeSearchPanel.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT));
+        otherSearchOptionPanel.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT));
+
+        chkLimitToCurrentYear.setFont(new java.awt.Font("Tahoma", 0, 12)); // NOI18N
+        chkLimitToCurrentYear.setSelected(true);
+        chkLimitToCurrentYear.setText("Auto limit to current year");
+        chkLimitToCurrentYear.setToolTipText("<html>If selected, the search is limited to those records created in the current year. <br> The option is ignored if 'From'  and/or 'To' date is provided.</html>");
+        chkLimitToCurrentYear.setActionCommand("LIMIT_TO_CURRENT_YEAR");
+        chkLimitToCurrentYear.setBorder(null);
+        chkLimitToCurrentYear.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        chkLimitToCurrentYear.setHorizontalTextPosition(javax.swing.SwingConstants.LEFT);
+        chkLimitToCurrentYear.setIconTextGap(8);
+        chkLimitToCurrentYear.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                chkLimitToCurrentYearActionPerformed(evt);
+            }
+        });
+        otherSearchOptionPanel.add(chkLimitToCurrentYear);
+
+        searchInputPanel.add(otherSearchOptionPanel);
+        searchInputPanel.add(filler2);
+
+        dateRangeSearchPanel.setPreferredSize(new java.awt.Dimension(515, 120));
+        dateRangeSearchPanel.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 2, 5));
 
         datePanel.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Creation date", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Tahoma", 1, 12))); // NOI18N
-        datePanel.setPreferredSize(new java.awt.Dimension(475, 100));
+        datePanel.setPreferredSize(new java.awt.Dimension(475, 110));
         datePanel.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         labSearchFrom.setText("From");
@@ -330,9 +352,9 @@ public class DiaryFrame extends javax.swing.JFrame implements KeyListener {
 
         resultsTable.setModel(new DiaryTableDataModel());
         resultsTable.setFocusable(false);
-        resultsTable.setMaximumSize(new java.awt.Dimension(800, 400));
+        resultsTable.setMaximumSize(null);
         resultsTable.setMinimumSize(new java.awt.Dimension(550, 400));
-        resultsTable.setPreferredSize(new java.awt.Dimension(800, 400));
+        resultsTable.setPreferredSize(null);
         resultsTable.getTableHeader().setReorderingAllowed(false);
         tableScrollPane.setViewportView(resultsTable);
         resultsTable.getColumnModel().getSelectionModel().setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
@@ -509,6 +531,10 @@ public class DiaryFrame extends javax.swing.JFrame implements KeyListener {
         }
     }//GEN-LAST:event_tfSearchKeyPressed
 
+    private void chkLimitToCurrentYearActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_chkLimitToCurrentYearActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_chkLimitToCurrentYearActionPerformed
+
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JPanel MainDiaryPanel;
@@ -521,14 +547,14 @@ public class DiaryFrame extends javax.swing.JFrame implements KeyListener {
     private javax.swing.JButton btSearch;
     private javax.swing.JButton btSettings;
     private org.jdatepicker.JDatePanel calendarPanel;
+    private javax.swing.JCheckBox chkLimitToCurrentYear;
     private javax.swing.JCheckBox chkMatchWord;
     private javax.swing.JPanel cmPanel;
     private javax.swing.JPanel datePanel;
     private org.jdatepicker.JDatePicker datePickerFrom;
     private org.jdatepicker.JDatePicker datePickerTo;
     private javax.swing.JPanel dateRangeSearchPanel;
-    private javax.swing.Box.Filler filler1;
-    private javax.swing.Box.Filler filler3;
+    private javax.swing.Box.Filler filler2;
     private javax.swing.JLabel labCounter;
     private javax.swing.JLabel labMiniLogo;
     private javax.swing.JLabel labSearchFrom;
@@ -536,6 +562,7 @@ public class DiaryFrame extends javax.swing.JFrame implements KeyListener {
     private javax.swing.JLabel labTextToFind1;
     private javax.swing.JPanel logoPanel;
     private javax.swing.JPanel northPanel;
+    private javax.swing.JPanel otherSearchOptionPanel;
     private javax.swing.JTable resultsTable;
     private javax.swing.Box.Filler searchBtFiller;
     private javax.swing.Box.Filler searchCmdFiller;
@@ -585,6 +612,7 @@ public class DiaryFrame extends javax.swing.JFrame implements KeyListener {
         SearchDTO searchDto = new SearchDTO();
         searchDto.setNoteText(tfSearch.getText());
         searchDto.setMatchWord(chkMatchWord.isSelected());
+        searchDto.setLimitToCurrentYear(chkLimitToCurrentYear.isSelected());
 
         if (datePickerFrom.getModel().getValue() != null) {
             Date from = ((java.util.Calendar) datePickerFrom.getModel().getValue()).getTime();
