@@ -2,12 +2,13 @@ package it.mz.mydiary.gui;
 
 import it.mz.mydiary.MyDiary;
 import it.mz.mydiary.dto.DailyRecord;
+import java.util.ArrayList;
 import java.util.List;
 import javax.swing.table.AbstractTableModel;
 
 /**
  * @author  M4UR0
- * @version 20240508.1
+ * @version 2024.11
  */
 public class DiaryTableDataModel extends AbstractTableModel {
 
@@ -18,7 +19,9 @@ public class DiaryTableDataModel extends AbstractTableModel {
         this.dataModel = data;
     }
 
-    public DiaryTableDataModel() {}
+    public DiaryTableDataModel() {
+        this.dataModel = new ArrayList<DailyRecord>(0);
+    }
 
     
     public void setDataModel(List<DailyRecord> dataModel) {
@@ -52,7 +55,7 @@ public class DiaryTableDataModel extends AbstractTableModel {
 
     @Override
     public int getColumnCount() {
-        return 3;
+        return COLUMNS_NAMES.length;
     }
 
     @Override
@@ -97,5 +100,11 @@ public class DiaryTableDataModel extends AbstractTableModel {
         
         return "";
     }
-
+    
+    
+    @Override
+    public void setValueAt(Object value, int row, int col) {
+        super.setValueAt(value, row, col);
+        fireTableCellUpdated(row, col);
+    }
 }
