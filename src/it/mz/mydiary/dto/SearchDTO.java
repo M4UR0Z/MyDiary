@@ -14,8 +14,9 @@ public class SearchDTO {
     private String noteText;
     private Date lastUpdateFrom;
     private Date lastUpdateTo;
-    private boolean limitToCurrentYear;
+    private String orderResultsBy;
 
+    private boolean limitToCurrentYear;
     private boolean matchWord;
 
     public Date getCreationDateFrom() {
@@ -76,16 +77,13 @@ public class SearchDTO {
     }
     
 
-    public boolean isEmpty() {
-        return getCreationDateFrom() != null
-              ||
-               getCreationDateTo() != null
-              ||
-               getNoteText() != null
-              ||
-               getLastUpdateFrom() != null
-              || 
-               getLastUpdateTo() != null;
+    public String getOrderResultsBy() {
+        return orderResultsBy;
     }
 
+    public void setOrderResultsBy(String orderResultsBy) {
+        this.orderResultsBy = orderResultsBy;
+    }
+    
+    
 }

@@ -40,6 +40,8 @@ public class DiaryFrame extends javax.swing.JFrame implements KeyListener {
 
     private final DiaryController guiListener;
 
+    private final java.awt.Font TAHOMA_12 = new java.awt.Font("Tahoma", 0, 12);
+    
     /**
      * Creates the main frame for MyDiary
      *
@@ -212,9 +214,16 @@ public class DiaryFrame extends javax.swing.JFrame implements KeyListener {
         chkMatchWord = new javax.swing.JCheckBox();
         otherSearchOptionPanel = new javax.swing.JPanel();
         chkLimitToCurrentYear = new javax.swing.JCheckBox();
-        cmbSearchOrderBy = new javax.swing.JComboBox<>( new String[] {"ID", "CREATED_DATE", "NOTE_TEXT"});
+        cmbSearchOrderBy = new javax.swing.JComboBox<>( new String[] {"ID", "CREATION_DATE", "NOTE_TEXT"});
+        cmbSearchOrderBy.setFont(TAHOMA_12);
+        cmbSearchOrderBy.setSelectedIndex(1);
 
+        labSearchOrderBy = new javax.swing.JLabel(" Order results by: ");
+        labSearchOrderBy.setFont(TAHOMA_12); 
+        labSearchOrderBy.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        
         filler2 = new javax.swing.Box.Filler(new java.awt.Dimension(0, 0), new java.awt.Dimension(200, 0), new java.awt.Dimension(32767, 0));
+        
         dateRangeSearchPanel = new javax.swing.JPanel();
         datePanel = new javax.swing.JPanel();
         labSearchFrom = new javax.swing.JLabel();
@@ -269,14 +278,14 @@ public class DiaryFrame extends javax.swing.JFrame implements KeyListener {
         textToFindPanel.setRequestFocusEnabled(false);
         textToFindPanel.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT));
 
-        labTextToFind1.setFont(new java.awt.Font("Tahoma", 0, 12)); // NOI18N
+        labTextToFind1.setFont(TAHOMA_12); 
         labTextToFind1.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         labTextToFind1.setText("Text to find:  ");
         textToFindPanel.add(labTextToFind1);
 
         tfSearch.setColumns(30);
         tfSearch.setAutoscrolls(false);
-        tfSearch.setMaximumSize(null);
+        tfSearch.setFont(TAHOMA_12);
         tfSearch.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyPressed(java.awt.event.KeyEvent evt) {
                 tfSearchKeyPressed(evt);
@@ -284,7 +293,7 @@ public class DiaryFrame extends javax.swing.JFrame implements KeyListener {
         });
         textToFindPanel.add(tfSearch);
 
-        chkMatchWord.setFont(new java.awt.Font("Tahoma", 0, 12)); // NOI18N
+        chkMatchWord.setFont(TAHOMA_12); 
         chkMatchWord.setText("Match  word");
         chkMatchWord.setBorder(null);
         chkMatchWord.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
@@ -297,7 +306,7 @@ public class DiaryFrame extends javax.swing.JFrame implements KeyListener {
 
         otherSearchOptionPanel.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT));
 
-        chkLimitToCurrentYear.setFont(new java.awt.Font("Tahoma", 0, 12)); // NOI18N
+        chkLimitToCurrentYear.setFont(TAHOMA_12); 
         chkLimitToCurrentYear.setSelected(true);
         chkLimitToCurrentYear.setText("Auto limit to current year");
         chkLimitToCurrentYear.setToolTipText("<html>If selected, the search is limited to those records created in the current year. <br> The option is ignored if 'From'  and/or 'To' date is provided.</html>");
@@ -306,8 +315,11 @@ public class DiaryFrame extends javax.swing.JFrame implements KeyListener {
         chkLimitToCurrentYear.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         chkLimitToCurrentYear.setHorizontalTextPosition(javax.swing.SwingConstants.LEFT);
         chkLimitToCurrentYear.setIconTextGap(8);
+        
+        javax.swing.Box.Filler otherOptionFiller = new javax.swing.Box.Filler(new java.awt.Dimension(20, 0), new java.awt.Dimension(25, 0), new java.awt.Dimension(0, 32767));
         otherSearchOptionPanel.add(chkLimitToCurrentYear);
-
+        otherSearchOptionPanel.add( otherOptionFiller );
+        otherSearchOptionPanel.add( labSearchOrderBy );
         otherSearchOptionPanel.add(cmbSearchOrderBy);
 
         searchInputPanel.add(otherSearchOptionPanel);
@@ -316,7 +328,7 @@ public class DiaryFrame extends javax.swing.JFrame implements KeyListener {
         dateRangeSearchPanel.setPreferredSize(new java.awt.Dimension(515, 120));
         dateRangeSearchPanel.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 2, 5));
 
-        datePanel.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Creation date", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Tahoma", 1, 12))); // NOI18N
+        datePanel.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Creation date", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Tahoma", 1, 12))); 
         datePanel.setPreferredSize(new java.awt.Dimension(475, 110));
         datePanel.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
@@ -332,7 +344,7 @@ public class DiaryFrame extends javax.swing.JFrame implements KeyListener {
 
         searchCmdPanel.setLayout(new javax.swing.BoxLayout(searchCmdPanel, javax.swing.BoxLayout.Y_AXIS));
 
-        btDoSearch.setIcon(new javax.swing.ImageIcon(getClass().getResource("/icons/active-search-2-128.gif"))); // NOI18N
+        btDoSearch.setIcon(new javax.swing.ImageIcon(getClass().getResource("/icons/active-search-2-128.gif"))); 
         btDoSearch.setActionCommand("DO_SEARCH");
         btDoSearch.setMargin(new java.awt.Insets(2, 2, 2, 2));
         btDoSearch.setMaximumSize(null);
@@ -347,7 +359,7 @@ public class DiaryFrame extends javax.swing.JFrame implements KeyListener {
 
         searchDialog.getContentPane().add(searchInputPanel, java.awt.BorderLayout.NORTH);
 
-        resultsTable.setFont(new java.awt.Font("Tahoma", 0, 12)); // NOI18N
+        resultsTable.setFont(TAHOMA_12); 
         resultsTable.setModel(new DiaryTableDataModel());
         resultsTable.setFocusable(false);
         resultsTable.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
@@ -361,26 +373,26 @@ public class DiaryFrame extends javax.swing.JFrame implements KeyListener {
                                                                                javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, 
                                                                                javax.swing.border.TitledBorder.DEFAULT_POSITION, 
                                                                                new java.awt.Font("Tahoma", 1, 12))
-        ); // NOI18N
+        ); 
         tableScrollPane.setHorizontalScrollBarPolicy(javax.swing.ScrollPaneConstants.HORIZONTAL_SCROLLBAR_ALWAYS);
         tableScrollPane.setVerticalScrollBarPolicy(javax.swing.ScrollPaneConstants.VERTICAL_SCROLLBAR_ALWAYS);
         tableScrollPane.setFocusable(false);
         searchDialog.getContentPane().add(tableScrollPane, java.awt.BorderLayout.CENTER);
 
-        labCounter.setFont(new java.awt.Font("Tahoma", 1, 10)); // NOI18N
+        labCounter.setFont(new java.awt.Font("Tahoma", 1, 10)); 
         labCounter.setForeground(new java.awt.Color(0, 51, 204));
         labCounter.setText("Records found: ");
         cmPanel.add(labCounter);
         cmPanel.add(searchCmdFiller);
 
-        btClearSearch.setIcon(new javax.swing.ImageIcon(getClass().getResource("/icons/x-mark-24.png"))); // NOI18N
+        btClearSearch.setIcon(new javax.swing.ImageIcon(getClass().getResource("/icons/x-mark-24.png"))); 
         btClearSearch.setToolTipText("Clear search form");
         btClearSearch.setActionCommand("CLEAR_SEARCH");
         btClearSearch.setMinimumSize(null);
         btClearSearch.setPreferredSize(null);
         cmPanel.add(btClearSearch);
 
-        btDeleteRecord.setIcon(new javax.swing.ImageIcon(getClass().getResource("/icons/trash-9-24.png"))); // NOI18N
+        btDeleteRecord.setIcon(new javax.swing.ImageIcon(getClass().getResource("/icons/trash-9-24.png"))); 
         btDeleteRecord.setToolTipText("Delete selected record");
         btDeleteRecord.setActionCommand("DEL_ROW");
         btDeleteRecord.addActionListener(guiListener);
@@ -401,8 +413,8 @@ public class DiaryFrame extends javax.swing.JFrame implements KeyListener {
         northPanel.setBorder(javax.swing.BorderFactory.createEtchedBorder());
         northPanel.setLayout(new java.awt.GridLayout(1, 0));
 
-        calendarPanel.setFont(new java.awt.Font("Verdana", 0, 12)); // NOI18N
-        calendarPanel.setName("DatePanel"); // NOI18N
+        calendarPanel.setFont(new java.awt.Font("Verdana", 0, 12)); 
+        calendarPanel.setName("DatePanel"); 
         calendarPanel.setPreferredSize(null);
         northPanel.add(calendarPanel);
 
@@ -410,7 +422,7 @@ public class DiaryFrame extends javax.swing.JFrame implements KeyListener {
         logoPanel.setMinimumSize(new java.awt.Dimension(100, 180));
         logoPanel.setPreferredSize(new java.awt.Dimension(256, 180));
 
-        labMiniLogo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/icons/MyDiaryAppLogo256.png"))); // NOI18N
+        labMiniLogo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/icons/MyDiaryAppLogo256.png"))); 
         labMiniLogo.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
         labMiniLogo.setPreferredSize(null);
         logoPanel.add(labMiniLogo);
@@ -423,7 +435,7 @@ public class DiaryFrame extends javax.swing.JFrame implements KeyListener {
         southPanel.setBorder(javax.swing.BorderFactory.createEtchedBorder());
 
         tfStatus.setBackground(new java.awt.Color(143, 180, 209));
-        tfStatus.setFont(new java.awt.Font("Verdana", 1, 12)); // NOI18N
+        tfStatus.setFont(new java.awt.Font("Verdana", 1, 12)); 
         tfStatus.setHorizontalAlignment(javax.swing.JTextField.CENTER);
         tfStatus.setAutoscrolls(false);
         tfStatus.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(204, 204, 204), 1, true));
@@ -433,18 +445,18 @@ public class DiaryFrame extends javax.swing.JFrame implements KeyListener {
         tfStatus.setRequestFocusEnabled(false);
         southPanel.add(tfStatus);
 
-        statusSeparator.setFont(new java.awt.Font("Verdana", 0, 12)); // NOI18N
+        statusSeparator.setFont(new java.awt.Font("Verdana", 0, 12)); 
         statusSeparator.setMinimumSize(new java.awt.Dimension(130, 5));
         statusSeparator.setPreferredSize(new java.awt.Dimension(130, 5));
         southPanel.add(statusSeparator);
 
-        btSave.setFont(new java.awt.Font("Tahoma", 1, 12)); // NOI18N
+        btSave.setFont(new java.awt.Font("Tahoma", 1, 12)); 
         btSave.setForeground(new java.awt.Color(0, 204, 0));
-        btSave.setIcon(new javax.swing.ImageIcon(getClass().getResource("/icons/save-128.png"))); // NOI18N
+        btSave.setIcon(new javax.swing.ImageIcon(getClass().getResource("/icons/save-128.png"))); 
         btSave.setText("Save");
         btSave.setActionCommand("SAVE");
         btSave.setMinimumSize(new java.awt.Dimension(60, 25));
-        btSave.setName(""); // NOI18N
+        btSave.setName(""); 
         southPanel.add(btSave);
 
         southButtonsSeparator.setForeground(new java.awt.Color(0, 153, 204));
@@ -452,9 +464,9 @@ public class DiaryFrame extends javax.swing.JFrame implements KeyListener {
         southButtonsSeparator.setPreferredSize(new java.awt.Dimension(30, 3));
         southPanel.add(southButtonsSeparator);
 
-        btSearch.setFont(new java.awt.Font("Tahoma", 1, 12)); // NOI18N
+        btSearch.setFont(new java.awt.Font("Tahoma", 1, 12)); 
         btSearch.setForeground(new java.awt.Color(51, 0, 255));
-        btSearch.setIcon(new javax.swing.ImageIcon(getClass().getResource("/icons/search-icon-png-9983.png"))); // NOI18N
+        btSearch.setIcon(new javax.swing.ImageIcon(getClass().getResource("/icons/search-icon-png-9983.png"))); 
         btSearch.setText("Search");
         btSearch.setMinimumSize(new java.awt.Dimension(95, 25));
         btSearch.addActionListener(new java.awt.event.ActionListener() {
@@ -469,8 +481,8 @@ public class DiaryFrame extends javax.swing.JFrame implements KeyListener {
         southButtonsSeparator1.setPreferredSize(new java.awt.Dimension(30, 3));
         southPanel.add(southButtonsSeparator1);
 
-        btSettings.setFont(new java.awt.Font("Tahoma", 1, 12)); // NOI18N
-        btSettings.setIcon(new javax.swing.ImageIcon(getClass().getResource("/icons/settings-12-32.png"))); // NOI18N
+        btSettings.setFont(new java.awt.Font("Tahoma", 1, 12)); 
+        btSettings.setIcon(new javax.swing.ImageIcon(getClass().getResource("/icons/settings-12-32.png"))); 
         btSettings.setText("Settings");
         southPanel.add(btSettings);
 
@@ -479,9 +491,9 @@ public class DiaryFrame extends javax.swing.JFrame implements KeyListener {
         southButtonsSeparator3.setPreferredSize(new java.awt.Dimension(30, 3));
         southPanel.add(southButtonsSeparator3);
 
-        btAbout.setFont(new java.awt.Font("Tahoma", 1, 12)); // NOI18N
+        btAbout.setFont(new java.awt.Font("Tahoma", 1, 12)); 
         btAbout.setForeground(new java.awt.Color(102, 102, 102));
-        btAbout.setIcon(new javax.swing.ImageIcon(getClass().getResource("/icons/about-us-icon-34422.png"))); // NOI18N
+        btAbout.setIcon(new javax.swing.ImageIcon(getClass().getResource("/icons/about-us-icon-34422.png"))); 
         btAbout.setText("About");
         btAbout.setMinimumSize(new java.awt.Dimension(65, 25));
         btAbout.addActionListener(new java.awt.event.ActionListener() {
@@ -496,13 +508,13 @@ public class DiaryFrame extends javax.swing.JFrame implements KeyListener {
         southButtonsSeparator2.setPreferredSize(new java.awt.Dimension(30, 3));
         southPanel.add(southButtonsSeparator2);
 
-        btExit.setFont(new java.awt.Font("Tahoma", 1, 12)); // NOI18N
-        btExit.setIcon(new javax.swing.ImageIcon(getClass().getResource("/icons/exit-64.png"))); // NOI18N
+        btExit.setFont(new java.awt.Font("Tahoma", 1, 12)); 
+        btExit.setIcon(new javax.swing.ImageIcon(getClass().getResource("/icons/exit-64.png"))); 
         btExit.setText("Exit");
         btExit.setActionCommand("EXIT");
         btExit.setMaximumSize(null);
         btExit.setMinimumSize(new java.awt.Dimension(60, 25));
-        btExit.setName("Exit"); // NOI18N
+        btExit.setName("Exit"); 
         btExit.setPreferredSize(null);
         southPanel.add(btExit);
         btExit.getAccessibleContext().setAccessibleDescription("");
@@ -557,6 +569,7 @@ public class DiaryFrame extends javax.swing.JFrame implements KeyListener {
     private javax.swing.JLabel labSearchFrom;
     private javax.swing.JLabel labSearchTo;
     private javax.swing.JLabel labTextToFind1;
+    private javax.swing.JLabel labSearchOrderBy;
     private javax.swing.JPanel logoPanel;
     private javax.swing.JPanel northPanel;
     private javax.swing.JPanel otherSearchOptionPanel;
@@ -610,7 +623,8 @@ public class DiaryFrame extends javax.swing.JFrame implements KeyListener {
         searchDto.setNoteText(tfSearch.getText());
         searchDto.setMatchWord(chkMatchWord.isSelected());
         searchDto.setLimitToCurrentYear(chkLimitToCurrentYear.isSelected());
-
+        searchDto.setOrderResultsBy( (String)cmbSearchOrderBy.getSelectedItem() );
+        
         if (datePickerFrom.getModel().getValue() != null) {
             Date from = ((java.util.Calendar) datePickerFrom.getModel().getValue()).getTime();
             searchDto.setCreationDateFrom(from);

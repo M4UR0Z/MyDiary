@@ -361,6 +361,12 @@ public class H2DiaryDAO implements IDiaryDAO {
                  .append("'");
         }
         
+        if(searchData.getOrderResultsBy() != null) {
+            query.append(NEWLINE)
+                 .append("ORDER BY ")
+                 .append(searchData.getOrderResultsBy());
+        }
+
         List<DailyRecord> recordsList;
         try(Statement st = conn.createStatement(ResultSet.TYPE_SCROLL_INSENSITIVE, ResultSet.CONCUR_READ_ONLY) ) {
             String queryStr = query.toString();
