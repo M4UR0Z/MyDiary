@@ -24,6 +24,7 @@ import javax.swing.JDialog;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JPasswordField;
+import javax.swing.JTable;
 import javax.swing.SwingUtilities;
 import org.jdatepicker.AbstractDateModel;
 
@@ -365,8 +366,12 @@ public class DiaryFrame extends javax.swing.JFrame implements KeyListener {
         resultsTable.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
         resultsTable.setShowGrid(true);
         resultsTable.setVerifyInputWhenFocusTarget(false);
-        resultsTable.setFillsViewportHeight(rootPaneCheckingEnabled);
-        resultsTable.setPreferredSize( new Dimension(550, 1200) );
+        resultsTable.setFillsViewportHeight(true);
+        resultsTable.setPreferredSize( new Dimension(600, 1200) );
+        resultsTable.setAutoResizeMode(JTable.AUTO_RESIZE_NEXT_COLUMN);
+        resultsTable.getTableHeader().setResizingAllowed(true);
+        
+        resultsTable.setAutoCreateRowSorter(true);
         
 	tableScrollPane = new javax.swing.JScrollPane(resultsTable);
         tableScrollPane.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Results", 
