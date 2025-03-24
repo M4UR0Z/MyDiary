@@ -44,24 +44,36 @@ public class OptionsDialog extends javax.swing.JDialog {
     private void initComponents() {
 
         optionsPanel = new javax.swing.JPanel();
+
         labCleanDb = new javax.swing.JLabel();
         chkCleanDbOnStartup = new javax.swing.JCheckBox();
+
         labBackupDb = new javax.swing.JLabel();
         chkBackupDb = new javax.swing.JCheckBox();
+
         labShowWatch = new javax.swing.JLabel();
         chkShowWatch = new javax.swing.JCheckBox();
+
         labLogStacktrace = new javax.swing.JLabel();
         chkLogStackTrace = new javax.swing.JCheckBox();
+
         labLogToFile = new javax.swing.JLabel();
         chkLogToFile = new javax.swing.JCheckBox();
+
+        labDeleteOldLogFiles = new javax.swing.JLabel();
+        cmbDaysToDeleteOldLog = new javax.swing.JComboBox();
+
         labLaf = new javax.swing.JLabel();
         cmbLaf = new javax.swing.JComboBox<>();
+
         labLogLevel = new javax.swing.JLabel();
         cmbLogLevel = new javax.swing.JComboBox<>();
+
         labFrameW = new javax.swing.JLabel();
         tfFrameWidth = new javax.swing.JTextField();
         labFrameH = new javax.swing.JLabel();
         tfFrameHeight = new javax.swing.JTextField();
+
         jPanel2 = new javax.swing.JPanel();
         btSave = new javax.swing.JButton();
         btReloadCurrent = new javax.swing.JButton();
@@ -70,15 +82,15 @@ public class OptionsDialog extends javax.swing.JDialog {
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setMaximumSize(null);
-        setMinimumSize(new java.awt.Dimension(420, 320));
+        setMinimumSize(new java.awt.Dimension(420, 360));
         setName("OptionDialog"); // NOI18N
         // setPreferredSize(new java.awt.Dimension(420, 320));
-        setSize(new java.awt.Dimension(420, 300));
+        setSize(new java.awt.Dimension(420, 360));
 
         optionsPanel.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Options", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Tahoma", 1, 12))); // NOI18N
         optionsPanel.setMaximumSize(new java.awt.Dimension(270, 270));
         optionsPanel.setMinimumSize(new java.awt.Dimension(270, 270));
-        optionsPanel.setLayout(new java.awt.GridLayout(9, 2, 0, 5));
+        optionsPanel.setLayout(new java.awt.GridLayout(10, 2, 0, 5));
 
         labCleanDb.setFont(new java.awt.Font("Tahoma", 0, 14)); // NOI18N
         labCleanDb.setText("Clean db on start-up");
@@ -116,6 +128,17 @@ public class OptionsDialog extends javax.swing.JDialog {
 
         chkLogToFile.setToolTipText("Redirect console log to a file (mydiary.log)");
         optionsPanel.add(chkLogToFile);
+
+        labDeleteOldLogFiles.setFont(new java.awt.Font("Tahoma", 0, 14)); // NOI18N
+        labDeleteOldLogFiles.setText("Delete old log after (days)");
+        labDeleteOldLogFiles.setToolTipText("Log files older than selected value (in days) will be deleted on start up.");
+        optionsPanel.add(labDeleteOldLogFiles);
+
+        cmbDaysToDeleteOldLog.setToolTipText("Log files older than selected value (in days) will be deleted on start up.");
+        cmbDaysToDeleteOldLog.setFont(new java.awt.Font("Tahoma", 0, 12));
+        cmbDaysToDeleteOldLog.setModel( new javax.swing.DefaultComboBoxModel<>(MyDiary.DAY_BACK_FOR_LOG_FILES.toArray(String[]::new)) );
+        
+        optionsPanel.add(cmbDaysToDeleteOldLog);
 
         labLaf.setFont(new java.awt.Font("Tahoma", 0, 14)); // NOI18N
         labLaf.setText("Look and Feel");
@@ -230,7 +253,7 @@ public class OptionsDialog extends javax.swing.JDialog {
             props.put("app.log.level", (String) cmbLogLevel.getSelectedItem() );
             props.put("app.log.stacktrace", (chkLogStackTrace.isSelected() ? "1" :"0") );
             props.put("app.watch", (chkShowWatch.isSelected() ? "1" :"0") );
-            
+            props.put("app.log.removeOlderThanDays", cmbDaysToDeleteOldLog.getSelectedItem() );
             RuntimeContext.getInstance().saveProperties(props);
 
             ((DiaryFrame) getParent()).status("Optiond saved");
@@ -247,6 +270,7 @@ public class OptionsDialog extends javax.swing.JDialog {
     private javax.swing.JCheckBox chkCleanDbOnStartup;
     private javax.swing.JCheckBox chkLogStackTrace;
     private javax.swing.JCheckBox chkLogToFile;
+    private javax.swing.JComboBox<String> cmbDaysToDeleteOldLog;
     private javax.swing.JCheckBox chkShowWatch;
     private javax.swing.JComboBox<String> cmbLaf;
     private javax.swing.JComboBox<String> cmbLogLevel;
@@ -259,6 +283,7 @@ public class OptionsDialog extends javax.swing.JDialog {
     private javax.swing.JLabel labLogLevel;
     private javax.swing.JLabel labLogStacktrace;
     private javax.swing.JLabel labLogToFile;
+    private javax.swing.JLabel labDeleteOldLogFiles;
     private javax.swing.JLabel labShowWatch;
     private javax.swing.JPanel optionsPanel;
     private javax.swing.JTextField tfFrameHeight;
@@ -299,9 +324,19 @@ public class OptionsDialog extends javax.swing.JDialog {
         chkBackupDb.setSelected( RuntimeContext.getInstance().onExitBackupDB() );
         chkLogStackTrace.setSelected( RuntimeContext.getInstance().logStackTrace() );
         chkLogToFile.setSelected( RuntimeContext.getInstance().isLogRedirected() );
+        
         cmbLogLevel.setSelectedItem(RuntimeContext.getInstance().getLogLevelName() );
         chkShowWatch.setSelected( RuntimeContext.getInstance().showWatch() );
         cmbLaf.setSelectedItem( RuntimeContext.getInstance().getLookAndFeel() );
+
+        int dayBack = RuntimeContext.getInstance().getDaysToDeleteLogFiles();
+        if(dayBack < 0) {
+            cmbDaysToDeleteOldLog.setSelectedIndex(0);
+        }
+        else {
+            cmbDaysToDeleteOldLog.setSelectedItem( String.valueOf(dayBack) );
+        }
+
     }
 
     

@@ -18,7 +18,7 @@ app.db.pwd=czNjcjN0IGYwZw
 #  |_ WindowsClassic
 app.laf = Windows
 
-#Can assume classical DEBUG, INFO and ERROR.
+#Uses classical values: DEBUG, INFO and ERROR.
 app.logLevel=INFO
 
 app.watch = 1

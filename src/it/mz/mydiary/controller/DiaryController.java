@@ -16,6 +16,10 @@ import java.awt.event.MouseListener;
 import java.io.File;
 import java.io.IOException;
 import java.io.PrintStream;
+import java.nio.file.Files;
+import java.nio.file.attribute.BasicFileAttributes;
+import java.time.Instant;
+import java.time.temporal.ChronoUnit;
 import java.util.List;
 import javax.swing.JOptionPane;
 
@@ -153,6 +157,58 @@ public class DiaryController implements java.awt.event.ActionListener, MouseList
     }
 
 
+    /**
+     * If user chosen the <code>app.log.removeOlderThanDays</code>, 
+     * deletes the log file older than <code>app.log.removeOlderThanDays</code> days.<br>
+     * The file_created info will be used.
+     * @return
+     * @throws Exception 
+     */
+    public int cleanOldLog() throws Exception {
+        int logDeleted = 0;
+        int daysBack = RuntimeContext.getInstance().getDaysToDeleteLogFiles();
+
+        if (RuntimeContext.getInstance().getDaysToDeleteLogFiles() > 0) {
+            MyDiary.logDebug("Cleaning old files...");
+
+            File logDir = new File("log");
+            if(!logDir.exists()) {
+                MyDiary.logInfo("Logging dir does not exist. Task ended");
+                return 0;
+            }
+            
+            File[] logFiles = logDir.listFiles(
+                (File dir, String name) -> name.endsWith("log")
+            );
+            
+            for(File file: logFiles) {
+                if(file.exists()) {
+                    BasicFileAttributes attrs = Files.readAttributes(file.toPath(), BasicFileAttributes.class);
+                    Instant lastModifiedTime = attrs.lastModifiedTime().toInstant();
+                    Instant currentTime = Instant.now();
+
+                    // Calcola la differenza in giorni tra l'ultima modifica e la data attuale
+                    long giorniDifferenza = ChronoUnit.DAYS.between(lastModifiedTime, currentTime);
+                    if (giorniDifferenza > daysBack) {
+                        if (file.delete()) {
+                            logDeleted++;
+                        } 
+                        else {
+                            MyDiary.logError("Error occurred on deleting log file: " + file.getName(), null);
+                        }
+                    }
+                }
+                else {
+                    MyDiary.logWarn("Log File does NOT exist: " + file.getName());
+                }
+            }
+            MyDiary.logInfo("Cleaning older log task has deleted [" + logDeleted + "] log file(s).");
+        }
+
+        return logDeleted;
+    }
+    
+    
     public String getDatabaseInfo() {
         return dao.getDatabaseInfo();
     }

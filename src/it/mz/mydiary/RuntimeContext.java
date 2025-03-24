@@ -111,6 +111,27 @@ public class RuntimeContext {
         return evaluateBoolean(prop);
     }
 
+        
+    public int getDaysToDeleteLogFiles() {
+        String prop = appPropertiesProperties.getProperty("app.log.removeOlderThanDays");
+        if(prop.equalsIgnoreCase("Never")) {
+            return -1;
+        }
+        
+        if(!MyDiary.DAY_BACK_FOR_LOG_FILES.contains(prop) ) {
+            MyDiary.logError("Error reading property [app.log.removeOlderThanDays]. Setting default: 7", null);
+            return 7;
+        }
+
+        try {
+            return Integer.parseInt(prop);
+        }
+        catch(NumberFormatException nfEx) {
+            MyDiary.logError("Error parsing property [app.log.removeOlderThanDays]. Setting default: 7", nfEx);
+            return 7;
+        }
+    }
+
     public boolean onErrorExit() {
         String prop = appPropertiesProperties.getProperty("app.onErrorExit");
         return evaluateBoolean(prop);
@@ -192,19 +213,18 @@ public class RuntimeContext {
      * @param newValuesMap
      */
     public void saveProperties(Properties newValuesMap) {
-        // TODO: onErrorExit impl.
         // these values comes from OptionDialog gui, when the user press the button 'Save'
         if(newValuesMap != null && !newValuesMap.isEmpty()) {
             appPropertiesProperties.putAll(newValuesMap);
         }
         try (FileOutputStream propStream = new FileOutputStream(Thread.currentThread().getContextClassLoader().getResource(CONFIGURATION).getFile())) {
             appPropertiesProperties.store(propStream, 
-                                     String.format(PROP_HEADER, 
-                                                            MyDiary.DATE_FORMAT.format( new java.util.Date())) 
+                                          String.format(PROP_HEADER, MyDiary.DATE_FORMAT.format( new java.util.Date())
+                                         ) 
                                     );
-        } 
+        }
         catch (IOException ioEx) {
-            MyDiary.logError("Cannot save app properties: " + ioEx.toString(), ioEx);
+            MyDiary.logError("Cannot save appl. properties: " + ioEx.toString(), ioEx);
         }
     }
 
@@ -224,8 +244,9 @@ public class RuntimeContext {
         appPropertiesProperties.put("app.log.level", "INFO");
         appPropertiesProperties.put("app.log.stacktrace", "1");
         appPropertiesProperties.put("app.log.redirectToFile", "1");
+        appPropertiesProperties.put("app.log.removeOlderThanDays", "7");
+        appPropertiesProperties.put("app.onErrorExit", "1");
         appPropertiesProperties.put("app.watch", "1");
-        appPropertiesProperties.put("app.onErrorExit", "0");
     }
 
 
@@ -258,7 +279,7 @@ public class RuntimeContext {
             logLevelName = appPropertiesProperties.getProperty("app.log.level");
         } 
         catch (IOException ioEx) {
-            MyDiary.logError("Cannot load app properties: " + ioEx.toString(), ioEx);
+            MyDiary.logError("Cannot load application properties: " + ioEx.toString(), ioEx);
         }
     }
 

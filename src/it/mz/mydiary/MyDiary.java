@@ -4,6 +4,7 @@ import it.mz.mydiary.controller.DiaryController;
 import it.mz.mydiary.gui.DiaryFrame;
 import java.text.SimpleDateFormat;
 import java.util.Date;
+import java.util.List;
 
 import javax.swing.SwingUtilities;
 import javax.swing.UIManager;
@@ -13,39 +14,44 @@ import javax.swing.UnsupportedLookAndFeelException;
  * Main class
  *
  * @author M4UR0Z
- * @version 1.0 - Build 202412.121040
+ * @version 1.0 - Build 202503.241410
  *
  * Icons: https://www.iconsdb.com/
  */
 public class MyDiary {
 
-    public static final String VERSION = "MyDiary 1.0 - Build 202412.121040";
+    public static final String VERSION = "MyDiary 1.0 - Build 202503.241410";
     public static final String JAVA_VERSION = System.getProperty("java.version");
     public static final String JAVA_VENDOR = System.getProperty("java.vendor");
     public static final SimpleDateFormat DATE_FORMAT = new SimpleDateFormat("dd/MM/yyyy HH:mm");
     public static final SimpleDateFormat SMART_DF = new SimpleDateFormat("yyyy-MM-dd");
 
+    public static final List<String> DAY_BACK_FOR_LOG_FILES = List.of("Never", "1", "3", "7", "15", "30", "60", "90" );
+    
     /**
      * @param args the command line arguments
      */
     public static void main(String[] args) {
+        logInfo("Starting MyDiary...");
+
         DiaryFrame df = null;
         try {
-            logInfo("Creating controller...");
+            logDebug("Creating controller...");
             DiaryController controller = new DiaryController();
 
-            logInfo("Initializing ui...");
+            logDebug("Initializing ui...");
             df = new DiaryFrame(VERSION, controller, RuntimeContext.getInstance().showWatch());
 
             applyLaf(df);
 
-            logDebug("Initializing controller: registering ui to controller instance, dao/db connection...");
+            logDebug("Setting up controller instance: referencing UI, db connection...");
             controller.setup(df);
 
+            controller.cleanOldLog();
             df.setVisible(true);
             
             controller.cleanDb();
-            
+
             logInfo(MyDiary.VERSION + " ready.");
         }
         catch (Exception _ex) {
