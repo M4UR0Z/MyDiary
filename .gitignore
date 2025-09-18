@@ -1,3 +1,10 @@
 ﻿nbproject/private/private.xml
 dist/backup
 dist/log
+nbproject/private
+build/classes
+*.log
+build/classes
+lib/maven
+build
+build

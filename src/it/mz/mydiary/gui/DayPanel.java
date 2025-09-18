@@ -37,6 +37,7 @@ public class DayPanel extends javax.swing.JPanel {
         labelMonth = new javax.swing.JLabel();
         labelDay = new javax.swing.JLabel();
         btReloadDay = new javax.swing.JButton();
+        labSpirale = new javax.swing.JLabel();
 
         setLayout(new java.awt.BorderLayout());
 
@@ -63,6 +64,10 @@ public class DayPanel extends javax.swing.JPanel {
         panelDate.add(btReloadDay);
 
         add(panelDate, java.awt.BorderLayout.NORTH);
+
+        labSpirale.setIcon(new javax.swing.ImageIcon(getClass().getResource("/icons/spirale.jpg")));
+        add(labSpirale, java.awt.BorderLayout.LINE_END);
+
     }// </editor-fold>//GEN-END:initComponents
 
 
@@ -73,6 +78,7 @@ public class DayPanel extends javax.swing.JPanel {
     private javax.swing.JLabel labelMonth;
     private javax.swing.JPanel panelDate;
     private javax.swing.JTextArea taDayText;
+    private javax.swing.JLabel labSpirale;
     // End of variables declaration//GEN-END:variables
 
 

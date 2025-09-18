@@ -36,7 +36,7 @@ public class SpiralDayPanel extends javax.swing.JPanel {
         btReloadDay = new javax.swing.JButton();
         jScrollPane1 = new javax.swing.JScrollPane();
         taDayText = new javax.swing.JTextArea();
-        labSpirale = new javax.swing.JLabel();
+        //labSpirale = new javax.swing.JLabel();
 
         setLayout(new java.awt.BorderLayout());
 
@@ -65,15 +65,15 @@ public class SpiralDayPanel extends javax.swing.JPanel {
 
         add(jScrollPane1, java.awt.BorderLayout.CENTER);
 
-        labSpirale.setIcon(new javax.swing.ImageIcon(getClass().getResource("/icons/spirale.jpg")));
-        add(labSpirale, java.awt.BorderLayout.LINE_START);
+        //labSpirale.setIcon(new javax.swing.ImageIcon(getClass().getResource("/icons/spirale.jpg")));
+        //add(labSpirale, java.awt.BorderLayout.LINE_START);
     }// </editor-fold>//GEN-END:initComponents
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btReloadDay;
     private javax.swing.JScrollPane jScrollPane1;
-    private javax.swing.JLabel labSpirale;
+    //private javax.swing.JLabel labSpirale;
     private javax.swing.JLabel labelDay;
     private javax.swing.JLabel labelMonth;
     private javax.swing.JPanel panelDate;

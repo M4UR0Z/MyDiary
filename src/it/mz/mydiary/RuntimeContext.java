@@ -11,7 +11,7 @@ import java.util.Properties;
 
 /**
  * @author M4UR0Z
- * @version 202405.01 (Bill Pugh implemetation removed)
+ * @version 202405.01 (Bill Pugh implementation removed)
  */
 public class RuntimeContext {
 

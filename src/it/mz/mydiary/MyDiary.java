@@ -14,13 +14,13 @@ import javax.swing.UnsupportedLookAndFeelException;
  * Main class
  *
  * @author M4UR0Z
- * @version 1.0 - Build 202503.241410
+ * @version 1.0 - Build 202508.211013
  *
  * Icons: https://www.iconsdb.com/
  */
 public class MyDiary {
 
-    public static final String VERSION = "MyDiary 1.0 - Build 202503.241410";
+    public static final String VERSION = "MyDiary 1.0 - Build 202508.211013";
     public static final String JAVA_VERSION = System.getProperty("java.version");
     public static final String JAVA_VENDOR = System.getProperty("java.vendor");
     public static final SimpleDateFormat DATE_FORMAT = new SimpleDateFormat("dd/MM/yyyy HH:mm");
@@ -54,11 +54,11 @@ public class MyDiary {
 
             logInfo(MyDiary.VERSION + " ready.");
         }
-        catch (Exception _ex) {
+        catch (Exception ex) {
             if (df != null) {
-                df.showError(_ex.getMessage());
+                df.showError(ex.getMessage());
             }
-            logError("Error: " + _ex.toString(), _ex);
+            logError("Error: " + ex.toString(), ex);
             System.exit(1);
         }
     }
@@ -113,5 +113,4 @@ public class MyDiary {
         SwingUtilities.updateComponentTreeUI(df);
     }
 
-   
 }

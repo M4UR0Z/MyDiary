@@ -5,7 +5,7 @@
 #On application starts, empty records on db will be deleted. A record is empty if note is empty
 app.cleanDBOnStart=true
 
-app.db.url = jdbc:h2:file:./data/mydiary;CIPHER=FOG
+app.db.url = jdbc:h2:file:./data/mydiary
 app.db.username = sa
 app.db.pwd=czNjcjN0IGYwZw
 
