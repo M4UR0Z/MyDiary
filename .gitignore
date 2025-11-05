@@ -9,3 +9,5 @@ lib/maven
 build
 build
 build/classes
+build/built-jar.properties
+data/mydiary.trace.db
