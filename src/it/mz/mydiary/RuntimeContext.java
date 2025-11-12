@@ -199,6 +199,15 @@ public class RuntimeContext {
         return LAF.get(propValue);
     }
 
+
+    /**
+     * Returns the tab size characters dimension
+     * @return 
+     */
+    public int getTabSize() {
+        String tabSize = appPropertiesProperties.getProperty("app.diary.page.tabsize");
+        return Integer.parseInt(tabSize);
+    }
     
     /**
      * The public API to (re)loads properties file.
@@ -224,7 +233,7 @@ public class RuntimeContext {
                                     );
         }
         catch (IOException ioEx) {
-            MyDiary.logError("Cannot save appl. properties: " + ioEx.toString(), ioEx);
+            MyDiary.logError("Cannot save application properties: " + ioEx.toString(), ioEx);
         }
     }
 
@@ -235,8 +244,8 @@ public class RuntimeContext {
     public void defaults() {
         appPropertiesProperties.put("app.db.backupOnExit", "1");
         appPropertiesProperties.put("app.db.cleanOnStart", "1");
-        appPropertiesProperties.put("app.db.pwd", "czNjcjN0IGYwZw");
-        appPropertiesProperties.put("app.db.url", "jdbc:h2:file:./data/mydiary;CIPHER=FOG");
+        appPropertiesProperties.put("app.db.pwd", "");
+        appPropertiesProperties.put("app.db.url", "jdbc:h2:file:./data/mydiary");
         appPropertiesProperties.put("app.db.username", "sa");
         appPropertiesProperties.put("app.frame.width", "1200");
         appPropertiesProperties.put("app.frame.height", "800");
@@ -247,17 +256,20 @@ public class RuntimeContext {
         appPropertiesProperties.put("app.log.removeOlderThanDays", "7");
         appPropertiesProperties.put("app.onErrorExit", "1");
         appPropertiesProperties.put("app.watch", "1");
+        appPropertiesProperties.put("app.diary.page.tabsize", "2");
     }
 
 
     /**
-     * Returns a copy of current properties, used to up
+     * Returns a copy of current properties, used to update the file properties
      * @return A copy of application properties
      */
     public Properties currentProps() {
-        Properties props = new Properties();
-        props.putAll(appPropertiesProperties);
-        return props;
+        //Properties props = new Properties();
+        //props.putAll(appPropertiesProperties);
+        // return props;
+        return appPropertiesProperties;
+        
     }
 
     

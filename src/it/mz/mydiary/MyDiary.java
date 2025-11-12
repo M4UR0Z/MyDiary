@@ -14,13 +14,13 @@ import javax.swing.UnsupportedLookAndFeelException;
  * Main class
  *
  * @author M4UR0Z
- * @version 1.0 - Build 202508.211013
+ * @version 1.0 - Build 202511.121142
  *
  * Icons: https://www.iconsdb.com/
  */
 public class MyDiary {
 
-    public static final String VERSION = "MyDiary 1.0 - Build 202508.211013";
+    public static final String VERSION = "MyDiary 1.0 - Build 202511.121142";
     public static final String JAVA_VERSION = System.getProperty("java.version");
     public static final String JAVA_VENDOR = System.getProperty("java.vendor");
     public static final SimpleDateFormat DATE_FORMAT = new SimpleDateFormat("dd/MM/yyyy HH:mm");

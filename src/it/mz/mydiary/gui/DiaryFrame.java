@@ -25,6 +25,7 @@ import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JPasswordField;
 import javax.swing.JTable;
+import javax.swing.ScrollPaneConstants;
 import javax.swing.SwingUtilities;
 import org.jdatepicker.AbstractDateModel;
 
@@ -102,7 +103,7 @@ public class DiaryFrame extends javax.swing.JFrame implements KeyListener {
      *
      * @return
      */
-    public List<DailyRecord> getViewDailyRecord() {
+    public List<DailyRecord> getDailyRecordInMainView() {
         return records;
     }
 
@@ -111,7 +112,7 @@ public class DiaryFrame extends javax.swing.JFrame implements KeyListener {
      *
      * @param recordsToDisplay
      */
-    public void setViewDailyRecord(List<DailyRecord> recordsToDisplay) {
+    public void setDailyRecordInMainView(List<DailyRecord> recordsToDisplay) {
         records = recordsToDisplay;
     }
 
@@ -135,14 +136,13 @@ public class DiaryFrame extends javax.swing.JFrame implements KeyListener {
     public void setSearchResult(List<DailyRecord> records) {
         DiaryTableDataModel tabModel = (DiaryTableDataModel) resultsTable.getModel();
         tabModel.setDataModel(records);
-        resultsTable.doLayout();
 
         labCounter.setText("Records found: " + 
                             ( records != null ? Integer.toString( records.size() ) : "0") );
 
         SwingUtilities.invokeLater( () -> { 
-            //resultsTable.repaint(); 
-            tableScrollPane.repaint();
+            resultsTable.repaint(); 
+            //tableScrollPane.repaint();
         } );
 
     }
@@ -219,7 +219,12 @@ public class DiaryFrame extends javax.swing.JFrame implements KeyListener {
         cmbSearchOrderBy.setFont(TAHOMA_12);
         cmbSearchOrderBy.setSelectedIndex(1);
 
-        labSearchOrderBy = new javax.swing.JLabel(" Order results by: ");
+        cmbSearchSortDirection = new javax.swing.JComboBox<>( new String[] {"ASC", "DESC"});
+        cmbSearchSortDirection.setFont(TAHOMA_12);
+        cmbSearchSortDirection.setForeground(Color.BLUE.darker());
+        cmbSearchSortDirection.setSelectedIndex(0);
+
+        labSearchOrderBy = new javax.swing.JLabel(" Order by: ");
         labSearchOrderBy.setFont(TAHOMA_12); 
         labSearchOrderBy.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         
@@ -322,6 +327,7 @@ public class DiaryFrame extends javax.swing.JFrame implements KeyListener {
         otherSearchOptionPanel.add( otherOptionFiller );
         otherSearchOptionPanel.add( labSearchOrderBy );
         otherSearchOptionPanel.add(cmbSearchOrderBy);
+        otherSearchOptionPanel.add(cmbSearchSortDirection);
 
         searchInputPanel.add(otherSearchOptionPanel);
         searchInputPanel.add(filler2);
@@ -367,17 +373,20 @@ public class DiaryFrame extends javax.swing.JFrame implements KeyListener {
         resultsTable.setShowGrid(true);
         resultsTable.setVerifyInputWhenFocusTarget(false);
         resultsTable.setFillsViewportHeight(true);
-        resultsTable.setPreferredSize( new Dimension(600, 1200) );
-        resultsTable.setAutoResizeMode(JTable.AUTO_RESIZE_NEXT_COLUMN);
+        resultsTable.setMinimumSize(new Dimension(600, 1200) );
+        resultsTable.setPreferredSize(null);
+        resultsTable.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
         resultsTable.getTableHeader().setResizingAllowed(true);
         
-        resultsTable.setAutoCreateRowSorter(true);
+        //resultsTable.setAutoCreateRowSorter(true);
         
-	tableScrollPane = new javax.swing.JScrollPane(resultsTable);
+	tableScrollPane = new javax.swing.JScrollPane(resultsTable, 
+                                                     ScrollPaneConstants.VERTICAL_SCROLLBAR_AS_NEEDED, 
+                                                     ScrollPaneConstants.HORIZONTAL_SCROLLBAR_AS_NEEDED);
         tableScrollPane.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Results", 
                                                                                javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, 
                                                                                javax.swing.border.TitledBorder.DEFAULT_POSITION, 
-                                                                               new java.awt.Font("Tahoma", 1, 12))
+                                                                               new java.awt.Font("Tahoma", Font.BOLD, 12))
         ); 
         tableScrollPane.setHorizontalScrollBarPolicy(javax.swing.ScrollPaneConstants.HORIZONTAL_SCROLLBAR_ALWAYS);
         tableScrollPane.setVerticalScrollBarPolicy(javax.swing.ScrollPaneConstants.VERTICAL_SCROLLBAR_ALWAYS);
@@ -446,13 +455,13 @@ public class DiaryFrame extends javax.swing.JFrame implements KeyListener {
         tfStatus.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(204, 204, 204), 1, true));
         tfStatus.setFocusable(false);
         tfStatus.setMinimumSize(new java.awt.Dimension(65, 22));
-        tfStatus.setPreferredSize(new java.awt.Dimension(120, 22));
+        tfStatus.setPreferredSize(new java.awt.Dimension(220, 22));
         tfStatus.setRequestFocusEnabled(false);
         southPanel.add(tfStatus);
 
         statusSeparator.setFont(new java.awt.Font("Verdana", 0, 12)); 
-        statusSeparator.setMinimumSize(new java.awt.Dimension(130, 5));
-        statusSeparator.setPreferredSize(new java.awt.Dimension(130, 5));
+        statusSeparator.setMinimumSize(new java.awt.Dimension(30, 5));
+        statusSeparator.setPreferredSize(new java.awt.Dimension(30, 5));
         southPanel.add(statusSeparator);
 
         btSave.setFont(new java.awt.Font("Tahoma", 1, 12)); 
@@ -474,10 +483,8 @@ public class DiaryFrame extends javax.swing.JFrame implements KeyListener {
         btSearch.setIcon(new javax.swing.ImageIcon(getClass().getResource("/icons/search-icon-png-9983.png"))); 
         btSearch.setText("Search");
         btSearch.setMinimumSize(new java.awt.Dimension(95, 25));
-        btSearch.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                btSearchActionPerformed(evt);
-            }
+        btSearch.addActionListener((java.awt.event.ActionEvent evt) -> {
+            btSearchActionPerformed(evt);
         });
         southPanel.add(btSearch);
 
@@ -563,6 +570,7 @@ public class DiaryFrame extends javax.swing.JFrame implements KeyListener {
     private javax.swing.JCheckBox chkLimitToCurrentYear;
     private javax.swing.JCheckBox chkMatchWord;
     private javax.swing.JComboBox<String> cmbSearchOrderBy;
+    private javax.swing.JComboBox<String> cmbSearchSortDirection;
     private javax.swing.JPanel cmPanel;
     private javax.swing.JPanel datePanel;
     private org.jdatepicker.JDatePicker datePickerFrom;
@@ -628,7 +636,8 @@ public class DiaryFrame extends javax.swing.JFrame implements KeyListener {
         searchDto.setNoteText(tfSearch.getText());
         searchDto.setMatchWord(chkMatchWord.isSelected());
         searchDto.setLimitToCurrentYear(chkLimitToCurrentYear.isSelected());
-        searchDto.setOrderResultsBy( (String)cmbSearchOrderBy.getSelectedItem() );
+        searchDto.setOrderResultsBy( cmbSearchOrderBy.getModel().getElementAt( cmbSearchOrderBy.getSelectedIndex()) );
+        searchDto.setSortType(cmbSearchSortDirection.getModel().getElementAt( cmbSearchSortDirection.getSelectedIndex()) );
         
         if (datePickerFrom.getModel().getValue() != null) {
             Date from = ((java.util.Calendar) datePickerFrom.getModel().getValue()).getTime();
@@ -720,6 +729,7 @@ public class DiaryFrame extends javax.swing.JFrame implements KeyListener {
             + "<hr>"
             + "<br> Powered by: <b>Java " + MyDiary.JAVA_VERSION + " - " + MyDiary.JAVA_VENDOR + "</b>"
             + "<br> Powered by: <b>" + guiListener.getDatabaseInfo() + "</b>"
+            + "<br> Date picker by <b>Juan Heyns</b>"
             + "<br> Icons: <a href=\"#\">www.iconsdb.com/</a>"
             + "</body></html>");
     }

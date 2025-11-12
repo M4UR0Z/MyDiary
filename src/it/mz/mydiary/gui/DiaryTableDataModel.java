@@ -70,6 +70,9 @@ public class DiaryTableDataModel extends AbstractTableModel {
             return null;
         }
 
+        // Fix for  strange behaviour that could cause ArrayIndexOutOfBoundException
+        rowIndex = Math.min(rowIndex, dataModel.size());
+
         DailyRecord row = dataModel.get(rowIndex);
         if(row == null) {
             return null;
@@ -98,7 +101,7 @@ public class DiaryTableDataModel extends AbstractTableModel {
                 break;
         }
         
-        return "";
+        return null;
     }
     
     

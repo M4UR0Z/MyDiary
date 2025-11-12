@@ -1,7 +1,11 @@
 package it.mz.mydiary.gui;
 
+import it.mz.mydiary.RuntimeContext;
+import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.awt.event.KeyListener;
+import javax.swing.AbstractAction;
+import javax.swing.KeyStroke;
 import javax.swing.undo.UndoManager;
 
 /**
@@ -15,10 +19,23 @@ public class DayPanel extends javax.swing.JPanel {
      * Creates new form DayPanel
      */
     public DayPanel() {
+        int tabSize = RuntimeContext.getInstance().getTabSize();
         initComponents();
         setName("YESTERDAY_PANEL");
         taDayText.setName("YESTERDAY_AREA");
         taDayText.getDocument().addUndoableEditListener(manager);
+        
+        taDayText.getInputMap().put(KeyStroke.getKeyStroke("TAB"), "insert-spaces");
+
+        // Definiamo l’azione da eseguire
+        taDayText.getActionMap().put("insert-spaces", new AbstractAction() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                int pos = taDayText.getCaretPosition();
+                String spaces = " ".repeat(tabSize);
+                taDayText.insert(spaces, pos);
+            }
+        });
     }
 
 

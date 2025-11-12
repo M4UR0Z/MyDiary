@@ -3,7 +3,7 @@ package it.mz.mydiary.dto;
 import java.util.Date;
 
 /**
- * A simple Data Transfer Object representing a the search form single row in diary table.
+ * A simple Data Transfer Object representing both the search criteria and a single row found database.
  *
  * @author M4UR0Z
  */
@@ -15,6 +15,7 @@ public class SearchDTO {
     private Date lastUpdateFrom;
     private Date lastUpdateTo;
     private String orderResultsBy;
+    private String sortType;
 
     private boolean limitToCurrentYear;
     private boolean matchWord;
@@ -86,4 +87,11 @@ public class SearchDTO {
     }
     
     
+    public String getSortType() {
+        return sortType;
+    }
+
+    public void setSortType(String sortType) {
+        this.sortType = sortType;
+    }
 }

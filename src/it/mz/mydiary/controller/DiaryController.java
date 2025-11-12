@@ -128,7 +128,7 @@ public class DiaryController implements java.awt.event.ActionListener, MouseList
         TrayController trayCtrl = new TrayController(this);
 
         diaryGui.setSize( diaryGui.getFrameDimensionProperties() );
-        diaryGui.setViewDailyRecord( dao.getTodayAndYesterday() );
+        diaryGui.setDailyRecordInMainView( dao.getTodayAndYesterday() );
         diaryGui.updateTodayView();
         diaryGui.updateYesterdayView();
         
@@ -238,7 +238,7 @@ public class DiaryController implements java.awt.event.ActionListener, MouseList
     private void _doSave() {
         diaryGui.updateData();
         
-        List<DailyRecord> displayed = diaryGui.getViewDailyRecord();
+        List<DailyRecord> displayed = diaryGui.getDailyRecordInMainView();
         try {
             if (displayed.get(1).isNewRecord() && displayed.get(1).isFilled()) {
                 MyDiary.logDebug("Record[1] (DAY-1) marked as 'new' and filled: proceeding with INSERT [text: " + Utils.left(displayed.get(1).getNoteText(), 10) + "]");
@@ -306,7 +306,7 @@ public class DiaryController implements java.awt.event.ActionListener, MouseList
         try {
             List<DailyRecord> recList = dao.getByDay(searchRecord);
 
-            diaryGui.setViewDailyRecord(recList);
+            diaryGui.setDailyRecordInMainView(recList);
             diaryGui.updateTodayView();
             diaryGui.updateYesterdayView();
         }
@@ -318,24 +318,24 @@ public class DiaryController implements java.awt.event.ActionListener, MouseList
     
     
     private void _reloadDay(String panelName) {
-        if(diaryGui.getViewDailyRecord() == null || diaryGui.getViewDailyRecord().isEmpty()) {
+        if(diaryGui.getDailyRecordInMainView() == null || diaryGui.getDailyRecordInMainView().isEmpty()) {
             return;
         }
 
         try {
-            List<DailyRecord> currentDays  = diaryGui.getViewDailyRecord();
+            List<DailyRecord> currentDays  = diaryGui.getDailyRecordInMainView();
             if(currentDays == null || currentDays.isEmpty()) {
                 return;
             }
 
             switch(panelName){
                 case "TODAY_AREA":
-                    diaryGui.getViewDailyRecord().set(0, currentDays.get(0));
+                    diaryGui.getDailyRecordInMainView().set(0, currentDays.get(0));
                     diaryGui.updateTodayView();
                 break;
 
                 case "YESTERDAY_AREA":
-                    diaryGui.getViewDailyRecord().set(1, currentDays.get(1));
+                    diaryGui.getDailyRecordInMainView().set(1, currentDays.get(1));
                     diaryGui.updateYesterdayView();
                     break;
 
@@ -418,7 +418,7 @@ public class DiaryController implements java.awt.event.ActionListener, MouseList
             DailyRecord foundRec = diaryGui.getSelectedRecordInSearchDialog();
             if(foundRec != null) {
                 List<DailyRecord> recList = dao.getByDay(foundRec);
-                diaryGui.setViewDailyRecord(recList);
+                diaryGui.setDailyRecordInMainView(recList);
                 diaryGui.updateTodayView();
                 diaryGui.updateYesterdayView();
                 
