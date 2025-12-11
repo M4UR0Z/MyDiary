@@ -14,19 +14,19 @@ import javax.swing.UnsupportedLookAndFeelException;
  * Main class
  *
  * @author M4UR0Z
- * @version 1.0 - Build 202511.121142
+ * @version 1.0 - Build 202512.101015
  *
  * Icons: https://www.iconsdb.com/
  */
 public class MyDiary {
 
-    public static final String VERSION = "MyDiary 1.0 - Build 202511.121142";
+    public static final String VERSION = "MyDiary 1.0 - Build 202512.101015";
     public static final String JAVA_VERSION = System.getProperty("java.version");
     public static final String JAVA_VENDOR = System.getProperty("java.vendor");
     public static final SimpleDateFormat DATE_FORMAT = new SimpleDateFormat("dd/MM/yyyy HH:mm");
     public static final SimpleDateFormat SMART_DF = new SimpleDateFormat("yyyy-MM-dd");
 
-    public static final List<String> DAY_BACK_FOR_LOG_FILES = List.of("Never", "1", "3", "7", "15", "30", "60", "90" );
+    public static final List<String> DAY_BACK_FOR_LOG_FILES = List.of("Never", "1", "2", "3", "7", "15", "30", "45", "60", "90" );
     
     /**
      * @param args the command line arguments

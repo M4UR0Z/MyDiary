@@ -166,18 +166,14 @@ private final byte[] CLEAR = {
             popupButtonIcon = null;
         }
         catch (IOException e) {
-            e.printStackTrace();
+            System.err.println("Error: " + e.getMessage());
         }
     }
 
     private static Icon loadIcon(byte[] data) throws IOException {
-        
-        InputStream stream = new ByteArrayInputStream(data);
-        try {
+        try(InputStream stream = new ByteArrayInputStream(data) ) {
             BufferedImage image = ImageIO.read(stream);
             return new ImageIcon(image);
-        } finally {
-            stream.close();
         }
     }
 

@@ -72,7 +72,7 @@ public class DailyRecord implements Cloneable {
      * But when a record is retrieved, it is marked as 'not new', so that if
      * <code>|Save|</code> button is pressed, an UPDATE will be performed.
      *
-     * @return
+     * @return  <code>true</code> if this record is still marked as 'new'; 
      */
     public boolean isNewRecord() {
         return isNew;
@@ -88,9 +88,11 @@ public class DailyRecord implements Cloneable {
      * By default, a new object or a cloned one is always marked as <code>new</code>.
      * 
      * @param marker
+     * @return this object
      */
-    public void setNewRecord(boolean marker) {
+    public DailyRecord setNewRecord(boolean marker) {
         this.isNew = marker;
+        return this;
     }
     
 
@@ -124,10 +126,11 @@ public class DailyRecord implements Cloneable {
      * @return 
      */
     public static DailyRecord ofDay(Calendar aDate) {
-        DailyRecord record = new DailyRecord();
-            record.setNoteText("");
-            record.setCreationDate(aDate.getTime());
-            record.setLastUpdate(aDate.getTime());
+        DailyRecord record = new DailyRecord()
+                            .setNoteText("")
+                            .setCreationDate(aDate.getTime())
+                            .setLastUpdate(aDate.getTime())
+                            .setNewRecord(true);
 
             return record;
     }

@@ -251,8 +251,8 @@ public class OptionsDialog extends javax.swing.JDialog {
             props.put("app.db.cleanOnStart", (chkCleanDbOnStartup.isSelected() ? "1" :"0") );
             props.put("app.frame.width", tfFrameWidth.getText() );
             props.put("app.frame.height", tfFrameHeight.getText() );
-            props.put("app.laf", (String) cmbLaf.getSelectedItem() );
-            props.put("app.log.level", (String) cmbLogLevel.getSelectedItem() );
+            props.put("app.laf",  cmbLaf.getSelectedItem() );
+            props.put("app.log.level",  cmbLogLevel.getSelectedItem() );
             props.put("app.log.stacktrace", (chkLogStackTrace.isSelected() ? "1" :"0") );
             props.put("app.watch", (chkShowWatch.isSelected() ? "1" :"0") );
             props.put("app.log.removeOlderThanDays", cmbDaysToDeleteOldLog.getSelectedItem() );

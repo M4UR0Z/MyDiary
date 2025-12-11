@@ -29,7 +29,7 @@ package org.jdatepicker;
 
 import java.text.DateFormat;
 import java.text.SimpleDateFormat;
-import java.util.HashMap;
+import java.util.EnumMap;
 import java.util.Map;
 
 public final class ComponentFormatDefaults {
@@ -53,11 +53,11 @@ public final class ComponentFormatDefaults {
     private Map<Key, DateFormat> formats;
 
     private ComponentFormatDefaults() {
-        formats = new HashMap<Key, DateFormat>();
-        formats.put(Key.TODAY_SELECTOR, SimpleDateFormat.getDateInstance(SimpleDateFormat.MEDIUM));
+        formats = new EnumMap<>(Key.class);
+        formats.put(Key.TODAY_SELECTOR, DateFormat.getDateInstance(DateFormat.MEDIUM));
         formats.put(Key.DOW_HEADER, new SimpleDateFormat("EE"));
         formats.put(Key.MONTH_SELECTOR, new SimpleDateFormat("MMMM"));
-        formats.put(Key.SELECTED_DATE_FIELD, SimpleDateFormat.getDateInstance(SimpleDateFormat.MEDIUM));
+        formats.put(Key.SELECTED_DATE_FIELD, DateFormat.getDateInstance(DateFormat.MEDIUM));
     }
 
     public DateFormat getFormat(Key key) {

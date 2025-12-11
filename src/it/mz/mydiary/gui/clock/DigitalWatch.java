@@ -14,8 +14,7 @@ import java.util.*;
  */
 public class DigitalWatch extends JLabel implements Runnable {
 
-    private Thread thread = null;
-    private int hours = 0, minutes = 0;
+    private Thread thread;
     private String timeString = "";
 
     private final SimpleDateFormat timeFormatter;
@@ -23,7 +22,7 @@ public class DigitalWatch extends JLabel implements Runnable {
     public DigitalWatch() {
         super();
         setFont(new Font("Verdana", Font.BOLD, 18));
-        setHorizontalAlignment(JLabel.CENTER);
+        setHorizontalAlignment(SwingConstants.CENTER);
 
         timeFormatter = new SimpleDateFormat("HH:mm");
         thread = new Thread(this);
@@ -58,7 +57,7 @@ public class DigitalWatch extends JLabel implements Runnable {
      */
     public static void main(String[] args) {
         JFrame frame = new JFrame("Watch");
-        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        frame.setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);
         frame.getContentPane().add(new DigitalWatch(), BorderLayout.CENTER);
         frame.setBounds(100, 100, 300, 400);
         frame.setVisible(true);

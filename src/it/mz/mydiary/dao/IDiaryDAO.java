@@ -75,17 +75,9 @@ public interface IDiaryDAO {
      */
     public int clean() throws SQLException;
 
-    
-    /**
-     * Returns the most recent row in table <code>DAILYNOTE</code>
-     * @return
-     * @throws SQLException 
-     */
-    public DailyRecord getLastRecord() throws SQLException;
-
 
     /**
-     * Returns the records identified by provided <code>id<code>
+     * Returns the records identified by provided <code>id</code>
      * @return
      * @throws SQLException 
      */
@@ -93,7 +85,7 @@ public interface IDiaryDAO {
 
 
     /**
-     * Returns the record identified by provided <code>id<code>
+     * Returns the record identified by provided <code>id</code>
      * @param inputRec
      * @return
      * @throws SQLException 

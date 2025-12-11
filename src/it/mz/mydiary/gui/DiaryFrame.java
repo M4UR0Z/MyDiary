@@ -293,6 +293,7 @@ public class DiaryFrame extends javax.swing.JFrame implements KeyListener {
         tfSearch.setAutoscrolls(false);
         tfSearch.setFont(TAHOMA_12);
         tfSearch.addKeyListener(new java.awt.event.KeyAdapter() {
+            @Override
             public void keyPressed(java.awt.event.KeyEvent evt) {
                 tfSearchKeyPressed(evt);
             }
@@ -378,8 +379,6 @@ public class DiaryFrame extends javax.swing.JFrame implements KeyListener {
         resultsTable.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
         resultsTable.getTableHeader().setResizingAllowed(true);
         
-        //resultsTable.setAutoCreateRowSorter(true);
-        
 	tableScrollPane = new javax.swing.JScrollPane(resultsTable, 
                                                      ScrollPaneConstants.VERTICAL_SCROLLBAR_AS_NEEDED, 
                                                      ScrollPaneConstants.HORIZONTAL_SCROLLBAR_AS_NEEDED);
@@ -450,7 +449,7 @@ public class DiaryFrame extends javax.swing.JFrame implements KeyListener {
 
         tfStatus.setBackground(new java.awt.Color(143, 180, 209));
         tfStatus.setFont(new java.awt.Font("Verdana", 1, 12)); 
-        tfStatus.setHorizontalAlignment(javax.swing.JTextField.CENTER);
+        tfStatus.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         tfStatus.setAutoscrolls(false);
         tfStatus.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(204, 204, 204), 1, true));
         tfStatus.setFocusable(false);

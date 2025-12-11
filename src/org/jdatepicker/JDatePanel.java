@@ -132,10 +132,6 @@ public class JDatePanel extends JComponent implements DatePanel {
         return new UtilCalendarModel();
     }
 
-    private static DateModel<Calendar> createModel(Calendar value) {
-        return new UtilCalendarModel(value);
-    }
-
     private static DateModel<?> createModelFromValue(Object value) {
         if (value instanceof java.util.Calendar) {
             return new UtilCalendarModel((Calendar) value);
@@ -723,6 +719,7 @@ public class JDatePanel extends JComponent implements DatePanel {
 
         private static final long serialVersionUID = -2341614459632756921L;
 
+        @Override
         public Component getTableCellRendererComponent(JTable table, Object value, boolean isSelected, boolean hasFocus, int row, int column) {
             // Exit this method if the value is null, encountered from JTable#AccessibleJTable
             if (value == null) {
@@ -730,12 +727,12 @@ public class JDatePanel extends JComponent implements DatePanel {
             }
 
             JLabel label = (JLabel) super.getTableCellRendererComponent(table, value, isSelected, hasFocus, row, column);
-            label.setHorizontalAlignment(JLabel.CENTER);
+            label.setHorizontalAlignment(SwingConstants.CENTER);
 
             if (row == -1) {
                 label.setForeground(getColors().getColor(ComponentColorDefaults.Key.FG_GRID_HEADER));
                 label.setBackground(getColors().getColor(ComponentColorDefaults.Key.BG_GRID_HEADER));
-                label.setHorizontalAlignment(JLabel.CENTER);
+                label.setHorizontalAlignment(SwingConstants.CENTER);
                 return label;
             }
 

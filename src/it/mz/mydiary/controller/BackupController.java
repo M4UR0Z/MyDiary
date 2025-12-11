@@ -10,17 +10,18 @@ import java.util.zip.ZipOutputStream;
 
 /**
  * @author  M4UR0Z
- * @version 202405.01
+ * @version 202512.01
  */
 public class BackupController {
 
-    private final static File BACKUP_DIR  =  new File("backup/");
+    private static final  File BACKUP_DIR  =  new File("backup/");
+    private static final String DB_DIR      = "data/";
+    
+    private BackupController() {
+        throw new IllegalStateException("Utility class: do not instantiate.");
+    }
+    
 
-    private final static String DB_DIR      = "data/";
-    private final static String DB_FILE     = "mydiary.mv.db";
-    private final static String TRACE_FILE  = "mydiary.trace.db";
-    
-    
     public static void doBackup() throws IOException {
         if(!BACKUP_DIR.exists() ) {
             BACKUP_DIR.mkdir();
@@ -79,28 +80,17 @@ public class BackupController {
             return;
         }
         
-        FileInputStream fis = new FileInputStream(fileToZip);
-        ZipEntry zipEntry = new ZipEntry(entryName);
-        zipOut.putNextEntry(zipEntry);
-        byte[] bytes = new byte[1024*8];
-        int length;
-     
-        MyDiary.logDebug("Reading " + fileToZip.getName() );
-        while ((length = fis.read(bytes)) >= 0) {
-            zipOut.write(bytes, 0, length);
+        try (FileInputStream fis = new FileInputStream(fileToZip)) {
+            ZipEntry zipEntry = new ZipEntry(entryName);
+            zipOut.putNextEntry(zipEntry);
+            byte[] bytes = new byte[1024*8];
+            int length;
+            
+            MyDiary.logDebug("Reading " + fileToZip.getName() );
+            while ((length = fis.read(bytes)) >= 0) {
+                zipOut.write(bytes, 0, length);
+            }
         }
-        fis.close();
     }
 }
-
-/*
-public class ZipDirectory {
-    public static void main(String[] args) throws IOException {
-        String sourceFile = "zipTest";
-        File fileToZip = new File(sourceFile);
-        zipFile(fileToZip, fileToZip.getName(), zipOut);
-        zipOut.close();
-        fos.close();
-    }
-*/
 
