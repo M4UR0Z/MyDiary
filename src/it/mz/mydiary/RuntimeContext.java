@@ -261,15 +261,11 @@ public class RuntimeContext {
 
 
     /**
-     * Returns a copy of current properties, used to update the file properties
-     * @return A copy of application properties
+     * Returns the current application properties, used to update the file properties
+     * @return The application properties, as {@link Properties} object
      */
     public Properties currentProps() {
-        //Properties props = new Properties();
-        //props.putAll(appPropertiesProperties);
-        // return props;
         return appPropertiesProperties;
-        
     }
 
     

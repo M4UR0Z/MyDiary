@@ -36,6 +36,7 @@ public class H2DiaryDAO implements IDiaryDAO {
     private static final String BASE_SELECT = "SELECT * FROM DAILYNOTE WHERE 1 = 1";
     private static final String NEXT_VAL = "SELECT NEXT VALUE FOR PUBLIC.DAILYNOTE_SEQ";
 
+    private static final String CHANGE_PWD = "ALTER USER sa SET PASSWORD ?";
     private Connection conn;
     
 
@@ -163,7 +164,6 @@ public class H2DiaryDAO implements IDiaryDAO {
         MyDiary.logDebug("Executing: [" + UPDATE  + "] for ID: " + aRecord.getId());
 
         try (PreparedStatement ps = conn.prepareStatement(UPDATE)) {
-
             ps.setString(1, aRecord.getNoteText());
             ps.setLong(2,  aRecord.getId());
         
@@ -477,6 +477,30 @@ public class H2DiaryDAO implements IDiaryDAO {
         return records;
     }
 
+
+    @Override
+    public boolean changePassword(String newPassword) {
+        if(newPassword == null) {
+            return false;
+        }
+        
+        if(newPassword.trim().length() == 0) {
+            return false;
+        }
+        
+        try (PreparedStatement ps = conn.prepareStatement(CHANGE_PWD)) {
+            ps.setString(1, newPassword);
+            ps.executeUpdate();
+        }
+        catch(SQLException sqlEx) {
+            MyDiary.logWarn("Error occurred: " + sqlEx.getMessage() );
+            return false;
+        }
+
+        return true;
+    }
+
+    
     @Override
     public String getDatabaseInfo() {
         try {

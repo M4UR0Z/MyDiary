@@ -27,9 +27,12 @@
  */
 package org.jdatepicker;
 
-import org.jdatepicker.constraints.DateSelectionConstraint;
-
+import java.awt.*;
+import java.awt.event.*;
+import java.text.DateFormat;
+import java.util.*;
 import javax.swing.*;
+import javax.swing.border.LineBorder;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
 import javax.swing.event.TableModelEvent;
@@ -38,11 +41,7 @@ import javax.swing.table.DefaultTableCellRenderer;
 import javax.swing.table.JTableHeader;
 import javax.swing.table.TableColumn;
 import javax.swing.table.TableModel;
-import java.awt.*;
-import java.awt.event.*;
-import java.text.DateFormat;
-import java.util.*;
-import javax.swing.border.LineBorder;
+import org.jdatepicker.constraints.DateSelectionConstraint;
 
 /**
  * Created on 26 Mar 2004

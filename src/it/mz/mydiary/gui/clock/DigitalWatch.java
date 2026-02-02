@@ -3,9 +3,9 @@ package it.mz.mydiary.gui.clock;
 import it.mz.mydiary.MyDiary;
 import java.awt.BorderLayout;
 import java.awt.Font;
-import javax.swing.*;
 import java.text.*;
 import java.util.*;
+import javax.swing.*;
 
 /**
  * A simple digital watch, simplified to the max

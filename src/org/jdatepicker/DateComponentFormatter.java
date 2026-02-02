@@ -27,11 +27,11 @@
  */
 package org.jdatepicker;
 
-import javax.swing.*;
 import java.text.DateFormat;
 import java.text.ParseException;
 import java.util.Calendar;
 import java.util.Date;
+import javax.swing.*;
 
 public class DateComponentFormatter extends JFormattedTextField.AbstractFormatter {
 

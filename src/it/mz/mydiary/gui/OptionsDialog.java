@@ -2,26 +2,64 @@ package it.mz.mydiary.gui;
 
 import it.mz.mydiary.MyDiary;
 import it.mz.mydiary.RuntimeContext;
+import it.mz.mydiary.controller.DiaryController;
+import java.awt.Color;
 import java.awt.Dimension;
 import java.util.Properties;
+import javax.swing.JButton;
 import javax.swing.JOptionPane;
 import javax.swing.SpinnerNumberModel;
 
 /**
  * @author  M4UR0Z
- * @version 202511.01
+ * @version 202512.15
  */
 public class OptionsDialog extends javax.swing.JDialog {
 
     private final java.awt.Font TAHOMA_14 = new java.awt.Font("Tahoma", 0, 14);
 
+    private DiaryController controller;
+    private ChangePasswordDialog chgPwdDialog; 
+    private javax.swing.JButton btChangePwd;
+    private javax.swing.JButton btClose;
+    private javax.swing.JButton btDefaults;
+    private javax.swing.JButton btReloadCurrent;
+    private javax.swing.JButton btSave;
+    private javax.swing.JCheckBox chkBackupDb;
+    private javax.swing.JCheckBox chkCleanDbOnStartup;
+    private javax.swing.JCheckBox chkLogStackTrace;
+    private javax.swing.JCheckBox chkLogToFile;
+    private javax.swing.JComboBox<String> cmbDaysToDeleteOldLog;
+    private javax.swing.JCheckBox chkShowWatch;
+    private javax.swing.JComboBox<String> cmbLaf;
+    private javax.swing.JComboBox<String> cmbLogLevel;
+    private javax.swing.JPanel commandsPanel;
+    private javax.swing.JLabel labBackupDb;
+    private javax.swing.JLabel labCleanDb;
+    private javax.swing.JLabel labFrameH;
+    private javax.swing.JLabel labFrameW;
+    private javax.swing.JLabel labLaf;
+    private javax.swing.JLabel labLogLevel;
+    private javax.swing.JLabel labLogStacktrace;
+    private javax.swing.JLabel labLogToFile;
+    private javax.swing.JLabel labDeleteOldLogFiles;
+    private javax.swing.JLabel labShowWatch;
+    private javax.swing.JLabel labTabSize;
+    private javax.swing.JLabel labChangePwd;
+    private javax.swing.JPanel optionsPanel;
+    private javax.swing.JTextField tfFrameHeight;
+    private javax.swing.JTextField tfFrameWidth;
+    private javax.swing.JSpinner   spinTabSize;
+    
+    
     /**
      * Creates new form OptionsDialog
      * @param parent
      * @param modal 
      */
-    public OptionsDialog(java.awt.Frame parent, boolean modal) {
+    public OptionsDialog(java.awt.Frame parent, boolean modal, DiaryController ctrl) {
         super(parent, modal);
+        controller = ctrl;
         initComponents();
         postInit();
     }
@@ -78,7 +116,16 @@ public class OptionsDialog extends javax.swing.JDialog {
         spinTabSize = new javax.swing.JSpinner();
         spinTabSize.setModel(new SpinnerNumberModel(tabSize, 2, 8, 1) );
 
-        jPanel2 = new javax.swing.JPanel();
+        labChangePwd = new javax.swing.JLabel();
+        btChangePwd = new JButton();
+        btChangePwd.setFont( new java.awt.Font("Tahoma", 1, 12) );
+        btChangePwd.setForeground(Color.BLUE);
+        btChangePwd.setText("Change Password");
+        btChangePwd.addActionListener((java.awt.event.ActionEvent evt) -> {
+            chgPwdDialog.showDialogForChangePwd();
+        });
+        
+        commandsPanel = new javax.swing.JPanel();
         btSave = new javax.swing.JButton();
         btReloadCurrent = new javax.swing.JButton();
         btDefaults = new javax.swing.JButton();
@@ -92,8 +139,8 @@ public class OptionsDialog extends javax.swing.JDialog {
 
         optionsPanel.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Options", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Tahoma", 1, 12))); // NOI18N
         optionsPanel.setMaximumSize(new java.awt.Dimension(300, 270));
-        optionsPanel.setMinimumSize(new java.awt.Dimension(300, 270));
-        optionsPanel.setLayout(new java.awt.GridLayout(11, 2, 0, 5));
+        optionsPanel.setMinimumSize(new java.awt.Dimension(300, 270)); 
+        optionsPanel.setLayout(new java.awt.GridLayout(12, 2, 0, 5));
 
         labCleanDb.setFont(TAHOMA_14);
         labCleanDb.setText("Clean db on start-up");
@@ -156,93 +203,101 @@ public class OptionsDialog extends javax.swing.JDialog {
                     "Motif",
                     "Windows",
                     "Windows Classic"
-                }));
-                cmbLaf.setPreferredSize(new java.awt.Dimension(72, 20));
-                optionsPanel.add(cmbLaf);
+                })
+        );
+        
+        cmbLaf.setPreferredSize(new java.awt.Dimension(72, 20));
+        optionsPanel.add(cmbLaf);
 
-                labLogLevel.setFont(TAHOMA_14);
-                labLogLevel.setText("Log level");
-                optionsPanel.add(labLogLevel);
+        labLogLevel.setFont(TAHOMA_14);
+        labLogLevel.setText("Log level");
+        optionsPanel.add(labLogLevel);
 
-                cmbLogLevel.setFont(new java.awt.Font("Tahoma", 0, 12)); // NOI18N
-                cmbLogLevel.setModel(new javax.swing.DefaultComboBoxModel<>(
-                    new String[] { "DEBUG", "INFO", "WARNING", "ERROR" })
-            );
-            optionsPanel.add(cmbLogLevel);
+        cmbLogLevel.setFont(new java.awt.Font("Tahoma", 0, 12)); // NOI18N
+        cmbLogLevel.setModel(new javax.swing.DefaultComboBoxModel<>(
+            new String[] { "DEBUG", "INFO", "WARNING", "ERROR" })
+        );
 
-            labFrameW.setFont(TAHOMA_14);
-            labFrameW.setText("Frame width");
-            optionsPanel.add(labFrameW);
-            optionsPanel.add(tfFrameWidth);
+        optionsPanel.add(cmbLogLevel);
 
-            labFrameH.setFont(TAHOMA_14);
-            labFrameH.setText("Frame height");
-            optionsPanel.add(labFrameH);
-            optionsPanel.add(tfFrameHeight);
+        labFrameW.setFont(TAHOMA_14);
+        labFrameW.setText("Frame width");
+        optionsPanel.add(labFrameW);
+        optionsPanel.add(tfFrameWidth);
 
-            labTabSize.setFont(TAHOMA_14);
-            labTabSize.setText("Tab size");
-            spinTabSize.setFont(TAHOMA_14);
-            optionsPanel.add(labTabSize);
-            optionsPanel.add(spinTabSize);
-            
-            getContentPane().add(optionsPanel, java.awt.BorderLayout.CENTER);
+        labFrameH.setFont(TAHOMA_14);
+        labFrameH.setText("Frame height");
+        optionsPanel.add(labFrameH);
+        optionsPanel.add(tfFrameHeight);
 
-            btSave.setFont(new java.awt.Font("Tahoma", 1, 12)); // NOI18N
-            btSave.setForeground(new java.awt.Color(0, 51, 255));
-            btSave.setText("Save");
-            btSave.addActionListener((java.awt.event.ActionEvent evt) -> {
-                btSaveActionPerformed(evt);
-            });
-            jPanel2.add(btSave);
+        labTabSize.setFont(TAHOMA_14);
+        labTabSize.setText("Tab size");
+        spinTabSize.setFont(TAHOMA_14);
+        optionsPanel.add(labTabSize);
+        optionsPanel.add(spinTabSize);
 
-            btReloadCurrent.setFont(new java.awt.Font("Tahoma", 1, 12)); // NOI18N
-            btReloadCurrent.setForeground(new java.awt.Color(255, 204, 0));
-            btReloadCurrent.setText("Refresh");
-            btReloadCurrent.setToolTipText("Reloads current properties file");
-            btReloadCurrent.addActionListener( (java.awt.event.ActionEvent evt) -> {
-                btReloadCurrentActionPerformed(evt);
-            });
-            jPanel2.add(btReloadCurrent);
+        labChangePwd.setFont(TAHOMA_14);
+        labChangePwd.setText("DB password");
+        optionsPanel.add(labChangePwd);
+        optionsPanel.add(btChangePwd);
 
-            btDefaults.setFont(new java.awt.Font("Tahoma", 1, 12)); // NOI18N
-            btDefaults.setForeground(new java.awt.Color(0, 153, 153));
-            btDefaults.setText("Defaults");
-            btDefaults.setToolTipText("Reload factory defaults");
-            btDefaults.addActionListener((java.awt.event.ActionEvent evt) -> {
-                btDefaultsActionPerformed(evt);
-            });
-            jPanel2.add(btDefaults);
+        getContentPane().add(optionsPanel, java.awt.BorderLayout.CENTER);
 
-            btClose.setFont(new java.awt.Font("Tahoma", 1, 12)); // NOI18N
-            btClose.setForeground(new java.awt.Color(255, 51, 51));
-            btClose.setText("Close");
-            btClose.addActionListener((java.awt.event.ActionEvent evt) -> {
-                btCloseActionPerformed(evt);
-            });
-            jPanel2.add(btClose);
+        btSave.setFont(new java.awt.Font("Tahoma", 1, 12)); // NOI18N
+        btSave.setForeground(new java.awt.Color(0, 51, 255));
+        btSave.setText("Save");
+        btSave.addActionListener((java.awt.event.ActionEvent evt) -> {
+            btSaveActionPerformed(evt);
+        });
+        commandsPanel.add(btSave);
 
-            getContentPane().add(jPanel2, java.awt.BorderLayout.SOUTH);
+        btReloadCurrent.setFont(new java.awt.Font("Tahoma", 1, 12)); // NOI18N
+        btReloadCurrent.setForeground(new java.awt.Color(255, 204, 0));
+        btReloadCurrent.setText("Refresh");
+        btReloadCurrent.setToolTipText("Reloads current properties file");
+        btReloadCurrent.addActionListener( (java.awt.event.ActionEvent evt) -> {
+            btReloadCurrentActionPerformed(evt);
+        });
+        commandsPanel.add(btReloadCurrent);
 
-            pack();
-        }
+        btDefaults.setFont(new java.awt.Font("Tahoma", 1, 12)); // NOI18N
+        btDefaults.setForeground(new java.awt.Color(0, 153, 153));
+        btDefaults.setText("Defaults");
+        btDefaults.setToolTipText("Reload factory defaults");
+        btDefaults.addActionListener((java.awt.event.ActionEvent evt) -> {
+            btDefaultsActionPerformed(evt);
+        });
+        commandsPanel.add(btDefaults);
+
+        btClose.setFont(new java.awt.Font("Tahoma", 1, 12)); // NOI18N
+        btClose.setForeground(new java.awt.Color(255, 51, 51));
+        btClose.setText("Close");
+        btClose.addActionListener((java.awt.event.ActionEvent evt) -> {
+            btCloseActionPerformed();
+        });
+        commandsPanel.add(btClose);
+
+        getContentPane().add(commandsPanel, java.awt.BorderLayout.SOUTH);
+
+        chgPwdDialog = new ChangePasswordDialog(this, controller );
+        pack();
+    }
 
     private void btDefaultsActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btDefaultsActionPerformed
         _reloadDefaults();
         updateGuiWithProperties();
-    }//GEN-LAST:event_btDefaultsActionPerformed
-
+    }
     
-    private void btCloseActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btCloseActionPerformed
+    
+    private void btCloseActionPerformed() {//GEN-FIRST:event_btCloseActionPerformed
         setVisible(false);
-    }//GEN-LAST:event_btCloseActionPerformed
-
+    }
+    
     
     private void btReloadCurrentActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btReloadCurrentActionPerformed
         _reloadProperties();
         updateGuiWithProperties();
-    }//GEN-LAST:event_btReloadCurrentActionPerformed
-
+    }
     
     private void btSaveActionPerformed(java.awt.event.ActionEvent evt) {
         Properties props = RuntimeContext.getInstance().currentProps();
@@ -262,40 +317,7 @@ public class OptionsDialog extends javax.swing.JDialog {
             ((DiaryFrame) getParent()).status("Optiond saved (Restart to apply).");
     }
 
-
-
-    // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton btClose;
-    private javax.swing.JButton btDefaults;
-    private javax.swing.JButton btReloadCurrent;
-    private javax.swing.JButton btSave;
-    private javax.swing.JCheckBox chkBackupDb;
-    private javax.swing.JCheckBox chkCleanDbOnStartup;
-    private javax.swing.JCheckBox chkLogStackTrace;
-    private javax.swing.JCheckBox chkLogToFile;
-    private javax.swing.JComboBox<String> cmbDaysToDeleteOldLog;
-    private javax.swing.JCheckBox chkShowWatch;
-    private javax.swing.JComboBox<String> cmbLaf;
-    private javax.swing.JComboBox<String> cmbLogLevel;
-    private javax.swing.JPanel jPanel2;
-    private javax.swing.JLabel labBackupDb;
-    private javax.swing.JLabel labCleanDb;
-    private javax.swing.JLabel labFrameH;
-    private javax.swing.JLabel labFrameW;
-    private javax.swing.JLabel labLaf;
-    private javax.swing.JLabel labLogLevel;
-    private javax.swing.JLabel labLogStacktrace;
-    private javax.swing.JLabel labLogToFile;
-    private javax.swing.JLabel labDeleteOldLogFiles;
-    private javax.swing.JLabel labShowWatch;
-    private javax.swing.JLabel labTabSize;
-    private javax.swing.JPanel optionsPanel;
-    private javax.swing.JTextField tfFrameHeight;
-    private javax.swing.JTextField tfFrameWidth;
-    private javax.swing.JSpinner   spinTabSize;
-    // End of variables declaration//GEN-END:variables
-
-    
+  
     /**
      * Asks to user if he wants to reload current property file
      */

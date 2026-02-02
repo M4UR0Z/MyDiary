@@ -104,6 +104,17 @@ public interface IDiaryDAO {
 
     
     /**
+     * Allows user to change db password.
+     * @param newPassword   A new Password value
+     * @return A boolean value indicating the password has been successfully changed.  <br>
+     *         Depending of DB in use, the new password could be require disconnecting and reconnecting to the db.
+     * after 
+     * @throws SQLException 
+     */
+    public boolean changePassword(String newPassword) throws SQLException;
+    
+
+    /**
      * Just closes the current DB connection.
      * @throws SQLException 
      */

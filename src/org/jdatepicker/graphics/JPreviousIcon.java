@@ -27,8 +27,8 @@
  */
 package org.jdatepicker.graphics;
 
-import javax.swing.*;
 import java.awt.*;
+import javax.swing.*;
 
 /**
  * Created on 26 Mar 2004

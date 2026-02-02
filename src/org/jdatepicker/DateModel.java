@@ -27,8 +27,8 @@
  */
 package org.jdatepicker;
 
-import javax.swing.event.ChangeListener;
 import java.beans.PropertyChangeListener;
+import javax.swing.event.ChangeListener;
 
 /**
  * Created 18 April 2010

@@ -124,7 +124,7 @@ public class DiaryController implements java.awt.event.ActionListener, MouseList
             dao.initDb();
         }
 
-        optionsGui = new OptionsDialog(diaryGui, true);
+        optionsGui = new OptionsDialog(diaryGui, true, this);
         TrayController trayCtrl = new TrayController(this);
 
         diaryGui.setSize( diaryGui.getFrameDimensionProperties() );
@@ -213,6 +213,17 @@ public class DiaryController implements java.awt.event.ActionListener, MouseList
         return dao.getDatabaseInfo();
     }
     
+
+    public boolean changePassword(String newPwd) {
+        try {
+            return dao.changePassword(newPwd);
+        }
+        catch (java.sql.SQLException ex) {
+            MyDiary.logError("Error (SQL) occurred in DiaryController: " + ex.getMessage(), ex);
+        }
+        return false;
+    }
+
 
     private void _doSearch() {
         SearchDTO searchData = diaryGui.getSearchFormData();

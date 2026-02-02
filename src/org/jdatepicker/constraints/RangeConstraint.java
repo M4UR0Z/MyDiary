@@ -27,10 +27,9 @@
  */
 package org.jdatepicker.constraints;
 
-import org.jdatepicker.DateModel;
-
 import java.util.Calendar;
 import java.util.Date;
+import org.jdatepicker.DateModel;
 
 /**
  * This class provides a simple constraint to limit the selectable date to be inside a given range.
