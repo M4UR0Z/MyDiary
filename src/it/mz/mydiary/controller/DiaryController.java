@@ -147,7 +147,7 @@ public class DiaryController implements java.awt.event.ActionListener, MouseList
     public int cleanDb() throws Exception {
         int rowCleaned = 0;
         if (RuntimeContext.getInstance().onStartCleanEmptyRecords()) {
-            MyDiary.logDebug("Cleaning database...");
+            MyDiary.logDebug(DiaryController.class, "Cleaning database...");
             rowCleaned = dao.clean();
 
             MyDiary.logInfo("Cleaning task has deleted [" + rowCleaned + "] empty records.");
@@ -169,7 +169,7 @@ public class DiaryController implements java.awt.event.ActionListener, MouseList
         int daysBack = RuntimeContext.getInstance().getDaysToDeleteLogFiles();
 
         if (RuntimeContext.getInstance().getDaysToDeleteLogFiles() > 0) {
-            MyDiary.logDebug("Cleaning old files...");
+            MyDiary.logDebug(DiaryController.class, "Cleaning old files...");
 
             File logDir = new File("log");
             if(!logDir.exists()) {
@@ -252,20 +252,20 @@ public class DiaryController implements java.awt.event.ActionListener, MouseList
         List<DailyRecord> displayed = diaryGui.getDailyRecordInMainView();
         try {
             if (displayed.get(1).isNewRecord() && displayed.get(1).isFilled()) {
-                MyDiary.logDebug("Record[1] (DAY-1) marked as 'new' and filled: proceeding with INSERT [text: " + Utils.left(displayed.get(1).getNoteText(), 10) + "]");
+                MyDiary.logDebug(DiaryController.class, "Record[1] (DAY-1) marked as 'new' and filled: proceeding with INSERT [text: " + Utils.left(displayed.get(1).getNoteText(), 10) + "]");
                 dao.insert(displayed.get(1));
             }
             else {
-                MyDiary.logDebug("Record[1] marked (DAY-1) as 'NOT new'; proceeding with UPDATE..");
+                MyDiary.logDebug(DiaryController.class, "Record[1] (DAY-1) marked as 'NOT new'; proceeding with UPDATE..");
                 dao.update(displayed.get(1));
             }
 
             if (displayed.get(0).isNewRecord() && displayed.get(0).isFilled() ) {
-                MyDiary.logDebug("Record[0] (DAY) marked as 'new' and filled: proceeding with INSERT..");
+                MyDiary.logDebug(DiaryController.class, "Record[0] (DAY) marked as 'new' and filled: proceeding with INSERT..");
                 dao.insert(displayed.get(0));
             }
             else {
-                MyDiary.logDebug("Record[0] (DAY) marked as 'NOT new'; proceeding with UPDATE..");
+                MyDiary.logDebug(DiaryController.class, "Record[0] (DAY) marked as 'NOT new'; proceeding with UPDATE..");
                 dao.update(displayed.get(0));
             }
         } 
@@ -405,7 +405,7 @@ public class DiaryController implements java.awt.event.ActionListener, MouseList
 
         File logPath = new File("log", fileName);
 
-        MyDiary.logDebug("Redirecting console on file: " + logPath.getCanonicalPath());
+        MyDiary.logDebug(DiaryController.class, "Redirecting console on file: " + logPath.getCanonicalPath());
 
         if(!logPath.getParentFile().exists()) {
             logPath.getParentFile().mkdir();

@@ -13,13 +13,13 @@ import javax.swing.UnsupportedLookAndFeelException;
  * Main class
  *
  * @author M4UR0Z
- * @version 1.0 - Build 202602.021225
+ * @version 1.0 - Build 202602.040936
  *
  * Icons: https://www.iconsdb.com/
  */
 public class MyDiary {
 
-    public static final String VERSION = "MyDiary 1.0 - Build 202602.021225";
+    public static final String VERSION = "MyDiary 1.0 - Build 202602.040936";
     public static final String JAVA_VERSION = System.getProperty("java.version");
     public static final String JAVA_VENDOR = System.getProperty("java.vendor");
     public static final SimpleDateFormat DATE_FORMAT = new SimpleDateFormat("dd/MM/yyyy HH:mm");
@@ -35,15 +35,15 @@ public class MyDiary {
 
         DiaryFrame df = null;
         try {
-            logDebug("Creating controller...");
+            logDebug(MyDiary.class, "Creating controller...");
             DiaryController controller = new DiaryController();
 
-            logDebug("Initializing ui...");
+            logDebug(MyDiary.class, "Initializing ui...");
             df = new DiaryFrame(VERSION, controller, RuntimeContext.getInstance().showWatch());
 
             applyLaf(df);
 
-            logDebug("Setting up controller instance: referencing UI, db connection...");
+            logDebug(MyDiary.class, "Setting up controller instance: referencing UI, db connection...");
             controller.setup(df);
 
             controller.cleanOldLog();
@@ -63,9 +63,13 @@ public class MyDiary {
     }
 
     
-    public static final void logDebug(String message) {
+    public static final void logDebug(Class caller, String message) {
         if(RuntimeContext.getInstance().getLogLevel() <= RuntimeContext.DEBUG_LEVEL) {
-            System.out.println(DATE_FORMAT.format(new Date()) + " - [DEBUG]: " + message);
+            String msg = String.format("%s - [DEBUG] - %s: %s", 
+                    DATE_FORMAT.format(new Date()), 
+                    caller.getSimpleName(), message);
+                    
+            System.out.println(msg);
         }
     }
 
@@ -96,7 +100,7 @@ public class MyDiary {
     private static void applyLaf(DiaryFrame df) {
         String logicalLaf = RuntimeContext.getInstance().getLookAndFeel();
         try {
-            logDebug("Applying L&F to ui: ");
+            logDebug(MyDiary.class, "Applying L&F to ui: ");
             UIManager.setLookAndFeel(RuntimeContext.getInstance().getLafClassName(logicalLaf));
         } 
         catch (ClassNotFoundException | IllegalAccessException | InstantiationException | UnsupportedLookAndFeelException cfe) {

@@ -98,7 +98,7 @@ public class H2DiaryDAO implements IDiaryDAO {
      * @throws SQLException     If any error occurs
      */
     public long createPKey() throws SQLException {
-        MyDiary.logDebug("Generating pKey from sequence...");
+        MyDiary.logDebug(H2DiaryDAO.class, "Generating pKey from sequence...");
         long pKey = -1L;
         try ( Statement ps = conn.createStatement() )  {
             ResultSet cursor = ps.executeQuery(NEXT_VAL);
@@ -108,7 +108,7 @@ public class H2DiaryDAO implements IDiaryDAO {
             cursor.close();
         }
         finally {
-            MyDiary.logDebug("Generated pKey: "  +pKey);
+            MyDiary.logDebug(H2DiaryDAO.class, "Generated pKey: "  +pKey);
         }
 
         return pKey;
@@ -123,7 +123,7 @@ public class H2DiaryDAO implements IDiaryDAO {
      */
     @Override
     public DailyRecord insert(DailyRecord aRecord) throws SQLException  {
-        MyDiary.logDebug("Executing: [" + INSERT  + "] for text: \n" + aRecord.getNoteText() ) ;
+        MyDiary.logDebug(H2DiaryDAO.class, "Executing: [" + INSERT  + "] for text: \n" + aRecord.getNoteText() ) ;
 
         int rowsAffected;
         long newPkey =  createPKey();
@@ -139,7 +139,7 @@ public class H2DiaryDAO implements IDiaryDAO {
             aRecord.setId(newPkey)
                    .setNewRecord(false);
 
-            MyDiary.logDebug("Created record with id: " + aRecord.getId() );
+            MyDiary.logDebug(H2DiaryDAO.class, "Created record with id: " + aRecord.getId() );
 
             return aRecord;
         }
@@ -161,7 +161,7 @@ public class H2DiaryDAO implements IDiaryDAO {
     public DailyRecord update(DailyRecord aRecord) throws SQLException  {
         int rowsAffected;
         
-        MyDiary.logDebug("Executing: [" + UPDATE  + "] for ID: " + aRecord.getId());
+        MyDiary.logDebug(H2DiaryDAO.class, "Executing: [" + UPDATE  + "] for ID: " + aRecord.getId());
 
         try (PreparedStatement ps = conn.prepareStatement(UPDATE)) {
             ps.setString(1, aRecord.getNoteText());
@@ -192,11 +192,11 @@ public class H2DiaryDAO implements IDiaryDAO {
         try (PreparedStatement ps = conn.prepareStatement(DELETE)) {
             ps.setLong(1, aRecord.getId() );
 
-            MyDiary.logDebug("Executing: [" + DELETE + "] for ID: " + aRecord.getId());
+            MyDiary.logDebug(H2DiaryDAO.class, "Executing: [" + DELETE + "] for ID: " + aRecord.getId());
             rowsAffected = ps.executeUpdate();
         }
         finally {
-            MyDiary.logDebug("delete(): returning affectedRow: " + rowsAffected );
+            MyDiary.logDebug(H2DiaryDAO.class, "delete(): returning affectedRow: " + rowsAffected );
         }
 
         return rowsAffected;
@@ -212,7 +212,7 @@ public class H2DiaryDAO implements IDiaryDAO {
     public int clean() throws SQLException  {
         int rowsAffected;
         try (Statement st = conn.createStatement()) {
-            MyDiary.logDebug("Executing cleaning query: " + CLEAN );
+            MyDiary.logDebug(H2DiaryDAO.class, "Executing cleaning query: " + CLEAN );
             rowsAffected = st.executeUpdate(CLEAN);
         }
 
@@ -353,7 +353,7 @@ public class H2DiaryDAO implements IDiaryDAO {
         try(Statement st = conn.createStatement(ResultSet.TYPE_SCROLL_INSENSITIVE, ResultSet.CONCUR_READ_ONLY) ) {
             String queryStr = query.toString();
 
-            MyDiary.logDebug("Executing query: \n" + queryStr);
+            MyDiary.logDebug(H2DiaryDAO.class, "Executing query: \n" + queryStr);
             ResultSet cursor = st.executeQuery(queryStr);
         
             recordsList = fetchRows(cursor);
@@ -384,7 +384,7 @@ public class H2DiaryDAO implements IDiaryDAO {
         String usr = RuntimeContext.getInstance().getDbUsername();
         String pwd = RuntimeContext.getInstance().getDbPassword();
 
-        MyDiary.logDebug("Connecting to H2 Database...");
+        MyDiary.logDebug(H2DiaryDAO.class, "Connecting to H2 Database...");
         conn = DriverManager.getConnection(url, usr, pwd);
         
         MyDiary.logInfo("Connected to: " + url );
@@ -417,7 +417,7 @@ public class H2DiaryDAO implements IDiaryDAO {
             aRecord.setLastUpdate( cursor.getDate(COLUMN_LAST_UPDATE) ) ;
             aRecord.setNewRecord(false);
 
-            MyDiary.logDebug("Successfully fetched record with ID: " + aRecord.getId() );
+            MyDiary.logDebug(H2DiaryDAO.class, "Successfully fetched record with ID: " + aRecord.getId() );
         }
                
         return aRecord;
@@ -449,7 +449,7 @@ public class H2DiaryDAO implements IDiaryDAO {
                 aRecord.setLastUpdate( cursor.getDate(COLUMN_LAST_UPDATE) ) ;
                 aRecord.setNewRecord(false);
 
-                MyDiary.logDebug("fetchRows(): extracted record with ID: " + aRecord.getId() );
+                MyDiary.logDebug(H2DiaryDAO.class, "fetchRows(): extracted record with ID: " + aRecord.getId() );
 
             recordList.add(aRecord);
         }

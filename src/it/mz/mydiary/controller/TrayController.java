@@ -25,7 +25,7 @@ public class TrayController {
     }
 
     public void setupSystemTray() {
-        MyDiary.logDebug("Initializing TrayController...");
+        MyDiary.logDebug(TrayController.class, "Initializing TrayController...");
         try {
             if (SystemTray.isSupported()) {
                 SystemTray tray = SystemTray.getSystemTray();

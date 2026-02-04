@@ -381,6 +381,6 @@ public class OptionsDialog extends javax.swing.JDialog {
         
         setLocation(x, y);
 
-        MyDiary.logDebug("OptionDialog created");
+        MyDiary.logDebug(OptionsDialog.class, "OptionDialog created");
     }
 }

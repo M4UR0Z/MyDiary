@@ -393,7 +393,7 @@ public class JDatePanel extends JComponent implements DatePanel {
                 southPanel.setBackground(getColors().getColor(ComponentColorDefaults.Key.BG_TODAY_SELECTOR));
                 southPanel.setBorder(javax.swing.BorderFactory.createEmptyBorder(3, 3, 3, 3));
                 southPanel.add(getTodayLabel(), java.awt.BorderLayout.WEST);
-                southPanel.add(getNoneLabel(), java.awt.BorderLayout.EAST);
+                // southPanel.add(getNoneLabel(), java.awt.BorderLayout.EAST);
             }
             return southPanel;
         }
@@ -880,7 +880,8 @@ public class JDatePanel extends JComponent implements DatePanel {
 
                     fireActionPerformed();
                 }
-            } 
+            }
+/*
             else if (arg0.getSource() == internalView.getNoneLabel()) {
                 internalModel.getModel().setSelected(false);
 
@@ -891,6 +892,7 @@ public class JDatePanel extends JComponent implements DatePanel {
                     fireActionPerformed();
                 }
             }
+*/
         }
 
         public void mouseClicked(MouseEvent arg0) {
