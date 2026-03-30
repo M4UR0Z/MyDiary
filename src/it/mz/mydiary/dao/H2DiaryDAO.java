@@ -509,7 +509,7 @@ public class H2DiaryDAO implements IDiaryDAO {
                   .append(conn.getMetaData().getDatabaseProductVersion());
         }
         catch (SQLException _sqlEx) {
-            dbInfo.append("Unknown");
+            dbInfo.append("[Unknown]");
         }
         
         return dbInfo.toString();
