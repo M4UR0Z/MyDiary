@@ -11,4 +11,4 @@ REM To force a specific locale, use: -Duser.language=[lang]; eg: -Duser.language
 REM To force a specific LaF, use: -Dswing.defaultlaf=[laf class]; e.g.:  java -Dswing.defaultlaf=com.sun.java.swing.plaf.windows.WindowsLookAndFeel -jar .\dist\MyDiary.jar
 REM java -Dswing.defaultlaf=com.sun.java.swing.plaf.windows.WindowsLookAndFeel -Duser.language=en -jar .\dist\MyDiary.jar
 
-java -Duser.language=en -jar .\dist\MyDiary.jar
+java -Duser.language=en -jar MyDiary.jar

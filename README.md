@@ -1,4 +1,5 @@
 
+
 ## MyDiary
 
 MyDiary is a simple program for managing a personal diary, written entirely in Java.
@@ -18,3 +19,32 @@ from the bottom command bar.
 The program will prompts for a password upon startup, required to connect to the internal database,
 *but keep in mind that it is not designed to secure data*, but rather as an **utility** 
 (personal diary, activity log and so on).
+
+
+#### Configuration example 
+*[NOTE: managed by apps. Do not edit if you don't know why)]*
+On application starts, empty records on db will be deleted. A record is empty if note is empty
+>app.cleanDBOnStart=true
+
+H2 db parameters: do not edit if you don't really need or you don't know about meaning
+>app.db.url = jdbc:h2:file:./data/mydiary
+>app.db.username = sa
+
+ Available Look and Feel. Restarting needed is updated. 
+  |_ Metal,
+  |_ Nimbus
+  |_ Motif
+  |_ Windows
+  |_ WindowsClassic
+Note: Case is important!!
+>app.laf = Windows
+
+Log level:  use classical level names: DEBUG, INFO and ERROR.
+>app.logLevel=INFO
+
+Show a simple digital watch in the bottom right corner
+>app.watch = 1
+
+Main window dimension
+>app.frame.width=1200
+>app.frame.height=800

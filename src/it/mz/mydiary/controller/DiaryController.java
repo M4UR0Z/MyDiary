@@ -405,7 +405,7 @@ public class DiaryController implements java.awt.event.ActionListener, MouseList
 
         File logPath = new File("log", fileName);
 
-        MyDiary.logDebug(DiaryController.class, "Redirecting console on file: " + logPath.getCanonicalPath());
+        MyDiary.logInfo("DiaryController: Redirecting console on file: " + logPath.getCanonicalPath());
 
         if(!logPath.getParentFile().exists()) {
             logPath.getParentFile().mkdir();
