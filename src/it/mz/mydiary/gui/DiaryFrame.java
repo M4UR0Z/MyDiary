@@ -31,7 +31,7 @@ import org.jdatepicker.AbstractDateModel;
 
 /**
  * @author M4UR0Z
- * @version 2024.11
+ * @version 2026.11
  */
 public class DiaryFrame extends javax.swing.JFrame implements KeyListener {
 
