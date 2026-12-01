@@ -12,3 +12,5 @@ build/classes
 build/built-jar.properties
 data/mydiary.trace.db
 resources/pwd.clear.txt
+/out/
+dist/data/mydiary.mv.db
