@@ -1,5 +1,6 @@
 
 
+
 ## MyDiary
 
 MyDiary is a simple program for managing a personal diary, written entirely in Java.
@@ -48,3 +49,17 @@ Show a simple digital watch in the bottom right corner
 Main window dimension
 >app.frame.width=1200
 >app.frame.height=800
+
+
+If you want to create a running script, here is an example:
+
+    echo off
+    cls
+    REM Metal LaF:    javax.swing.plaf.metal.MetalLookAndFeel,
+    REM Nimbus Laf:   javax.swing.plaf.nimbus.NimbusLookAndFeel
+    REM Motif LaF:    com.sun.java.swing.plaf.motif.MotifLookAndFeel
+    REM Win (modern): com.sun.java.swing.plaf.windows.WindowsLookAndFeel
+    REM Wi (classic): com.sun.java.swing.plaf.windows.WindowsClassicLookAndFeel
+    REM To force a specific locale, use: -Duser.language=[lang]; eg: -Duser.language=en
+    
+    java -Duser.language=en -jar MyDiary.jar
